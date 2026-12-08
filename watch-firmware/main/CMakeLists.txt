@@ -1,3 +1,13 @@
-idf_component_register(SRCS "main.c" "drivers/axp2101.c" "drivers/qmi8658.c"
-                       INCLUDE_DIRS "."
-                       REQUIRES core esp_driver_gpio esp_driver_i2c esp_psram spi_flash)
+idf_component_register(
+    SRCS "main.c" "board.c" "audio.c" "storage.c" "net.c" "settings.c" "ui.c"
+         "drivers/axp2101.c" "drivers/qmi8658.c"
+         "fonts/font_baloo_150.c" "fonts/font_baloo_64.c" "fonts/font_baloo_44.c"
+    INCLUDE_DIRS "."
+    EMBED_TXTFILES "setup_page.html"
+    REQUIRES core dns_server esp_driver_gpio esp_driver_i2c esp_psram spi_flash nvs_flash esp_wifi esp_netif
+             esp_http_server esp_timer app_update json)
+
+# LittleFS image from fs_image/ (staged by scripts/build_fs.py), flashed together with the app
+if(EXISTS ${PROJECT_DIR}/fs_image)
+    littlefs_create_partition_image(storage ${PROJECT_DIR}/fs_image FLASH_IN_PROJECT)
+endif()
