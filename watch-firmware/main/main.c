@@ -1,5 +1,6 @@
 // Talking watch for a child who can't read yet: tap -> a Hebrew voice says the time.
-// Milestone 2: Wi-Fi setup portal, SNTP (Israel time), big digits, tap -> time clip.
+// Milestone 3: screens + princess moods, driven by a demo flow (milestone 4 drives them from the schedule).
+#include <string.h>
 #include <time.h>
 
 #include "audio.h"
@@ -9,31 +10,139 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_ota_ops.h"
+#include "esp_random.h"
 #include "esp_system.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 #include "freertos/task.h"
 #include "net.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #include "settings.h"
+#include "sticker_pick.h"
 #include "storage.h"
 #include "ui.h"
 
 static const char *TAG = "app";
 static settings_t s_settings;
 
-// Parent page "test speak" (milestone 4 adds the PIN check). Plays a fixed task clip.
-static esp_err_t test_speak_get(httpd_req_t *req)
+// ---- demo flow (milestone 3). UI callbacks run inside the LVGL task, so they only post events here.
+typedef enum { EV_NOW_TAP, EV_DONE, EV_SKIP, EV_DEMO } app_event_t;
+typedef struct {
+    app_event_t ev;
+    char arg[16];
+} app_msg_t;
+static QueueHandle_t s_events;
+
+#define DEMO_ICON "toothbrush"
+#define DEMO_TASK "brush_teeth"
+static int64_t s_doing_end_ms, s_return_ms;  // 0 = not running
+static int s_doing_total_s = 180;
+static uint16_t s_sticker_counts[STICKER_COUNT];
+
+static int64_t now_ms(void) { return esp_timer_get_time() / 1000; }
+
+static void post(app_event_t ev, const char *arg)
 {
-    const char *seq[] = {"task/brush_teeth_now.mp3"};
-    bool ok = audio_play(seq, 1);
-    httpd_resp_sendstr(req, ok ? "speaking" : "busy");
+    app_msg_t m = {.ev = ev};
+    if (arg) {
+        strlcpy(m.arg, arg, sizeof m.arg);
+    }
+    xQueueSend(s_events, &m, 0);
+}
+
+static void on_now_tap(void) { post(EV_NOW_TAP, NULL); }
+static void on_done(void) { post(EV_DONE, NULL); }
+static void on_skip(void) { post(EV_SKIP, NULL); }
+
+static void play_task_clip(const char *task, bool now)
+{
+    char clip[40];
+    if (clip_task_path(task, now, clip, sizeof clip) == 0) {
+        const char *seq[] = {clip};
+        audio_play(seq, 1);
+    }
+}
+
+static void sync_sticker_ui(void)
+{
+    uint8_t c[STICKER_COUNT];
+    for (int i = 0; i < STICKER_COUNT; i++) {
+        c[i] = s_sticker_counts[i] > 255 ? 255 : s_sticker_counts[i];
+    }
+    ui_set_sticker_counts(c);
+}
+
+static void handle(const app_msg_t *m)
+{
+    switch (m->ev) {
+    case EV_NOW_TAP:
+        s_doing_total_s = 180;
+        s_doing_end_ms = now_ms() + s_doing_total_s * 1000LL;
+        ui_show_doing(DEMO_ICON, s_doing_total_s);
+        break;
+    case EV_DONE: {
+        s_doing_end_ms = 0;
+        int k = sticker_pick(s_sticker_counts, STICKER_COUNT, esp_random());
+        s_sticker_counts[k]++;
+        sync_sticker_ui();
+        ui_show_done(k);
+        s_return_ms = now_ms() + 8000;
+        break;
+    }
+    case EV_SKIP:
+        s_doing_end_ms = 0;
+        ui_show_skipped();
+        s_return_ms = now_ms() + 3000;
+        break;
+    case EV_DEMO: {
+        const char *a = m->arg;
+        s_doing_end_ms = s_return_ms = 0;
+        if (!strcmp(a, "soon")) {
+            ui_show_clock();
+            ui_set_soon(DEMO_ICON);
+            play_task_clip(DEMO_TASK, false);
+        } else if (!strcmp(a, "now")) {
+            ui_set_soon(NULL);
+            ui_show_now(DEMO_ICON);
+            play_task_clip(DEMO_TASK, true);
+        } else if (!strcmp(a, "doing")) {
+            post(EV_NOW_TAP, NULL);
+        } else if (!strcmp(a, "done")) {
+            post(EV_DONE, NULL);
+        } else if (!strcmp(a, "skipped")) {
+            post(EV_SKIP, NULL);
+        } else if (!strcmp(a, "missed")) {
+            ui_show_missed(DEMO_ICON);
+            s_return_ms = now_ms() + 4000;
+        } else if (!strcmp(a, "night") || !strcmp(a, "day")) {
+            ui_set_night(a[0] == 'n');
+            ui_show_clock();
+        } else {
+            ui_set_soon(NULL);
+            ui_show_clock();
+        }
+        break;
+    }
+    }
+}
+
+// GET /api/demo?s=soon|now|doing|done|skipped|missed|night|day|clock  (milestone 4 adds the PIN check)
+static esp_err_t demo_get(httpd_req_t *req)
+{
+    char q[48] = "", v[16] = "clock";
+    if (httpd_req_get_url_query_str(req, q, sizeof q) == ESP_OK) {
+        httpd_query_key_value(q, "s", v, sizeof v);
+    }
+    post(EV_DEMO, v);
+    httpd_resp_sendstr(req, v);
     return ESP_OK;
 }
 
 static void http_ready(httpd_handle_t server)
 {
-    httpd_uri_t u = {.uri = "/api/test_speak", .method = HTTP_GET, .handler = test_speak_get};
+    httpd_uri_t u = {.uri = "/api/demo", .method = HTTP_GET, .handler = demo_get};
     httpd_register_uri_handler(server, &u);
 }
 
@@ -94,6 +203,26 @@ static void app_task(void *arg)
             localtime_r(&now, &tm);
             ui_update_clock(net_time_valid(), tm.tm_hour, tm.tm_min);
         }
+        app_msg_t m;
+        while (xQueueReceive(s_events, &m, 0)) {
+            handle(&m);
+        }
+        int64_t t = now_ms();
+        if (s_doing_end_ms) {
+            int left = (int)((s_doing_end_ms - t) / 1000);
+            if (tick % 10 == 0) {
+                ui_update_doing(left);
+            }
+            if (left <= 0) {  // ran out: counts as missed (milestone 4 uses the schedule's expiry)
+                s_doing_end_ms = 0;
+                ui_show_missed(DEMO_ICON);
+                s_return_ms = t + 4000;
+            }
+        }
+        if (s_return_ms && t >= s_return_ms) {
+            s_return_ms = 0;
+            ui_show_clock();
+        }
         ui_set_speaking(audio_busy(), audio_level());
         if (tick % 200 == 0) {  // every 10 s
             axp2101_status_t st;
@@ -120,7 +249,9 @@ void app_main(void)
 
     bsp_display_start();
     ESP_LOGI(TAG, "display started");
-    ui_init(speak_time);
+    s_events = xQueueCreate(8, sizeof(app_msg_t));
+    ui_callbacks_t cb = {.on_clock_tap = speak_time, .on_now_tap = on_now_tap, .on_done = on_done, .on_skip = on_skip};
+    ui_init(&cb);
     ui_set_brightness(s_settings.brightness);
     ESP_LOGI(TAG, "ui built; internal free %u KB (largest %u KB), PSRAM free %u KB",
              (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024),

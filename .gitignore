@@ -11,3 +11,6 @@ sdkconfig
 sdkconfig.old
 .DS_Store
 **/.venv/
+watch-firmware/fs_image/
+watch-firmware/assets/img/
+watch-firmware/.venv/

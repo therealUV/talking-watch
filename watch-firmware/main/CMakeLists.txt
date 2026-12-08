@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "main.c" "board.c" "audio.c" "storage.c" "net.c" "settings.c" "ui.c"
+    SRCS "main.c" "board.c" "audio.c" "storage.c" "net.c" "settings.c" "ui.c" "assets.c" "character.c"
          "drivers/axp2101.c" "drivers/qmi8658.c"
          "fonts/font_baloo_150.c" "fonts/font_baloo_64.c" "fonts/font_baloo_44.c"
     INCLUDE_DIRS "."

@@ -12,6 +12,7 @@
 #include "esp_audio_simple_dec_default.h"
 #include "esp_codec_dev.h"
 #include "esp_heap_caps.h"
+#include "decoder/esp_audio_dec_default.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -149,7 +150,8 @@ static void audio_task(void *arg)
 
 void audio_init(int volume_percent)
 {
-    esp_audio_simple_dec_register_default();
+    esp_audio_dec_register_default();         // the MP3 decoder itself
+    esp_audio_simple_dec_register_default();  // the stream parsers on top of it
     s_spk = bsp_audio_codec_speaker_init();
     if (!s_spk) {
         ESP_LOGE(TAG, "speaker init failed");
