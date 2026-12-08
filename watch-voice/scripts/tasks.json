@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "tasks": [
+    {"id": "brush_teeth",  "he": "לצחצח שיניים",     "icon": "toothbrush", "default_duration_minutes": 3},
+    {"id": "get_dressed",  "he": "להתלבש",           "icon": "shirt",      "default_duration_minutes": 5},
+    {"id": "shoes",        "he": "לנעול נעליים",      "icon": "shoes",      "default_duration_minutes": 3},
+    {"id": "breakfast",    "he": "לאכול ארוחת בוקר",   "icon": "plate",      "default_duration_minutes": 15},
+    {"id": "kindergarten", "he": "ללכת לגן",          "icon": "backpack",   "default_duration_minutes": 5},
+    {"id": "tidy_toys",    "he": "לסדר צעצועים",      "icon": "toybox",     "default_duration_minutes": 5},
+    {"id": "dinner",       "he": "לאכול ארוחת ערב",    "icon": "dinner",     "default_duration_minutes": 20},
+    {"id": "bath",         "he": "להיכנס לאמבטיה",     "icon": "bathtub",    "default_duration_minutes": 15},
+    {"id": "pajamas",      "he": "ללבוש פיג'מה",       "icon": "pajamas",    "default_duration_minutes": 3},
+    {"id": "story",        "he": "לקרוא סיפור",       "icon": "book",       "default_duration_minutes": 10},
+    {"id": "sleep",        "he": "ללכת לישון",        "icon": "moon",       "default_duration_minutes": 3}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "provider": "higgsfield",
+  "model": "elevenlabs_v4",
+  "voice_name": "Luna",
+  "voice_type": "preset",
+  "voice_id": "375a3398-e3b4-4f91-845d-42181e352899",
+  "stability": 0.6,
+  "similarity_boost": 0.75
+}

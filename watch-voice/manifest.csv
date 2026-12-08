@@ -1,0 +1,743 @@
+id,folder,filename,hebrew_text,status
+brush_teeth_soon,task,task/brush_teeth_soon.mp3,עוד מעט זמן לצחצח שיניים.,done
+brush_teeth_now,task,task/brush_teeth_now.mp3,הגיע הזמן לצחצח שיניים.,done
+get_dressed_soon,task,task/get_dressed_soon.mp3,עוד מעט זמן להתלבש.,done
+get_dressed_now,task,task/get_dressed_now.mp3,הגיע הזמן להתלבש.,done
+shoes_soon,task,task/shoes_soon.mp3,עוד מעט זמן לנעול נעליים.,done
+shoes_now,task,task/shoes_now.mp3,הגיע הזמן לנעול נעליים.,done
+breakfast_soon,task,task/breakfast_soon.mp3,עוד מעט זמן לאכול ארוחת בוקר.,done
+breakfast_now,task,task/breakfast_now.mp3,הגיע הזמן לאכול ארוחת בוקר.,done
+kindergarten_soon,task,task/kindergarten_soon.mp3,עוד מעט זמן ללכת לגן.,done
+kindergarten_now,task,task/kindergarten_now.mp3,הגיע הזמן ללכת לגן.,done
+tidy_toys_soon,task,task/tidy_toys_soon.mp3,עוד מעט זמן לסדר צעצועים.,done
+tidy_toys_now,task,task/tidy_toys_now.mp3,הגיע הזמן לסדר צעצועים.,done
+dinner_soon,task,task/dinner_soon.mp3,עוד מעט זמן לאכול ארוחת ערב.,done
+dinner_now,task,task/dinner_now.mp3,הגיע הזמן לאכול ארוחת ערב.,done
+bath_soon,task,task/bath_soon.mp3,עוד מעט זמן להיכנס לאמבטיה.,done
+bath_now,task,task/bath_now.mp3,הגיע הזמן להיכנס לאמבטיה.,done
+pajamas_soon,task,task/pajamas_soon.mp3,עוד מעט זמן ללבוש פיג'מה.,done
+pajamas_now,task,task/pajamas_now.mp3,הגיע הזמן ללבוש פיג'מה.,done
+story_soon,task,task/story_soon.mp3,עוד מעט זמן לקרוא סיפור.,done
+story_now,task,task/story_now.mp3,הגיע הזמן לקרוא סיפור.,done
+sleep_soon,task,task/sleep_soon.mp3,עוד מעט זמן ללכת לישון.,done
+sleep_now,task,task/sleep_now.mp3,הגיע הזמן ללכת לישון.,done
+h01_m00,time,time/h01_m00.mp3,השעה אחת.,done
+h01_m01,time,time/h01_m01.mp3,השעה אחת ודקה אחת.,done
+h01_m02,time,time/h01_m02.mp3,השעה אחת ושתי דקות.,done
+h01_m03,time,time/h01_m03.mp3,השעה אחת ושלוש דקות.,done
+h01_m04,time,time/h01_m04.mp3,השעה אחת וארבע דקות.,done
+h01_m05,time,time/h01_m05.mp3,השעה אחת וחמש דקות.,done
+h01_m06,time,time/h01_m06.mp3,השעה אחת ושש דקות.,done
+h01_m07,time,time/h01_m07.mp3,השעה אחת ושבע דקות.,done
+h01_m08,time,time/h01_m08.mp3,השעה אחת ושמונה דקות.,done
+h01_m09,time,time/h01_m09.mp3,השעה אחת ותשע דקות.,done
+h01_m10,time,time/h01_m10.mp3,השעה אחת ועשר דקות.,done
+h01_m11,time,time/h01_m11.mp3,השעה אחת ואחת עשרה דקות.,done
+h01_m12,time,time/h01_m12.mp3,השעה אחת ושתים עשרה דקות.,done
+h01_m13,time,time/h01_m13.mp3,השעה אחת ושלוש עשרה דקות.,done
+h01_m14,time,time/h01_m14.mp3,השעה אחת וארבע עשרה דקות.,done
+h01_m15,time,time/h01_m15.mp3,השעה אחת וחמש עשרה דקות.,done
+h01_m16,time,time/h01_m16.mp3,השעה אחת ושש עשרה דקות.,done
+h01_m17,time,time/h01_m17.mp3,השעה אחת ושבע עשרה דקות.,done
+h01_m18,time,time/h01_m18.mp3,השעה אחת ושמונה עשרה דקות.,done
+h01_m19,time,time/h01_m19.mp3,השעה אחת ותשע עשרה דקות.,done
+h01_m20,time,time/h01_m20.mp3,השעה אחת ועשרים דקות.,done
+h01_m21,time,time/h01_m21.mp3,השעה אחת ועשרים ואחת דקות.,done
+h01_m22,time,time/h01_m22.mp3,השעה אחת ועשרים ושתיים דקות.,done
+h01_m23,time,time/h01_m23.mp3,השעה אחת ועשרים ושלוש דקות.,done
+h01_m24,time,time/h01_m24.mp3,השעה אחת ועשרים וארבע דקות.,done
+h01_m25,time,time/h01_m25.mp3,השעה אחת ועשרים וחמש דקות.,done
+h01_m26,time,time/h01_m26.mp3,השעה אחת ועשרים ושש דקות.,done
+h01_m27,time,time/h01_m27.mp3,השעה אחת ועשרים ושבע דקות.,done
+h01_m28,time,time/h01_m28.mp3,השעה אחת ועשרים ושמונה דקות.,done
+h01_m29,time,time/h01_m29.mp3,השעה אחת ועשרים ותשע דקות.,done
+h01_m30,time,time/h01_m30.mp3,השעה אחת ושלושים דקות.,done
+h01_m31,time,time/h01_m31.mp3,השעה אחת ושלושים ואחת דקות.,done
+h01_m32,time,time/h01_m32.mp3,השעה אחת ושלושים ושתיים דקות.,done
+h01_m33,time,time/h01_m33.mp3,השעה אחת ושלושים ושלוש דקות.,done
+h01_m34,time,time/h01_m34.mp3,השעה אחת ושלושים וארבע דקות.,done
+h01_m35,time,time/h01_m35.mp3,השעה אחת ושלושים וחמש דקות.,done
+h01_m36,time,time/h01_m36.mp3,השעה אחת ושלושים ושש דקות.,done
+h01_m37,time,time/h01_m37.mp3,השעה אחת ושלושים ושבע דקות.,done
+h01_m38,time,time/h01_m38.mp3,השעה אחת ושלושים ושמונה דקות.,pending
+h01_m39,time,time/h01_m39.mp3,השעה אחת ושלושים ותשע דקות.,pending
+h01_m40,time,time/h01_m40.mp3,השעה אחת וארבעים דקות.,pending
+h01_m41,time,time/h01_m41.mp3,השעה אחת וארבעים ואחת דקות.,pending
+h01_m42,time,time/h01_m42.mp3,השעה אחת וארבעים ושתיים דקות.,pending
+h01_m43,time,time/h01_m43.mp3,השעה אחת וארבעים ושלוש דקות.,pending
+h01_m44,time,time/h01_m44.mp3,השעה אחת וארבעים וארבע דקות.,pending
+h01_m45,time,time/h01_m45.mp3,השעה אחת וארבעים וחמש דקות.,pending
+h01_m46,time,time/h01_m46.mp3,השעה אחת וארבעים ושש דקות.,pending
+h01_m47,time,time/h01_m47.mp3,השעה אחת וארבעים ושבע דקות.,pending
+h01_m48,time,time/h01_m48.mp3,השעה אחת וארבעים ושמונה דקות.,pending
+h01_m49,time,time/h01_m49.mp3,השעה אחת וארבעים ותשע דקות.,pending
+h01_m50,time,time/h01_m50.mp3,השעה אחת וחמישים דקות.,pending
+h01_m51,time,time/h01_m51.mp3,השעה אחת וחמישים ואחת דקות.,pending
+h01_m52,time,time/h01_m52.mp3,השעה אחת וחמישים ושתיים דקות.,pending
+h01_m53,time,time/h01_m53.mp3,השעה אחת וחמישים ושלוש דקות.,pending
+h01_m54,time,time/h01_m54.mp3,השעה אחת וחמישים וארבע דקות.,pending
+h01_m55,time,time/h01_m55.mp3,השעה אחת וחמישים וחמש דקות.,pending
+h01_m56,time,time/h01_m56.mp3,השעה אחת וחמישים ושש דקות.,pending
+h01_m57,time,time/h01_m57.mp3,השעה אחת וחמישים ושבע דקות.,pending
+h01_m58,time,time/h01_m58.mp3,השעה אחת וחמישים ושמונה דקות.,pending
+h01_m59,time,time/h01_m59.mp3,השעה אחת וחמישים ותשע דקות.,pending
+h02_m00,time,time/h02_m00.mp3,השעה שתיים.,pending
+h02_m01,time,time/h02_m01.mp3,השעה שתיים ודקה אחת.,pending
+h02_m02,time,time/h02_m02.mp3,השעה שתיים ושתי דקות.,pending
+h02_m03,time,time/h02_m03.mp3,השעה שתיים ושלוש דקות.,pending
+h02_m04,time,time/h02_m04.mp3,השעה שתיים וארבע דקות.,pending
+h02_m05,time,time/h02_m05.mp3,השעה שתיים וחמש דקות.,pending
+h02_m06,time,time/h02_m06.mp3,השעה שתיים ושש דקות.,pending
+h02_m07,time,time/h02_m07.mp3,השעה שתיים ושבע דקות.,pending
+h02_m08,time,time/h02_m08.mp3,השעה שתיים ושמונה דקות.,pending
+h02_m09,time,time/h02_m09.mp3,השעה שתיים ותשע דקות.,pending
+h02_m10,time,time/h02_m10.mp3,השעה שתיים ועשר דקות.,pending
+h02_m11,time,time/h02_m11.mp3,השעה שתיים ואחת עשרה דקות.,pending
+h02_m12,time,time/h02_m12.mp3,השעה שתיים ושתים עשרה דקות.,pending
+h02_m13,time,time/h02_m13.mp3,השעה שתיים ושלוש עשרה דקות.,pending
+h02_m14,time,time/h02_m14.mp3,השעה שתיים וארבע עשרה דקות.,pending
+h02_m15,time,time/h02_m15.mp3,השעה שתיים וחמש עשרה דקות.,pending
+h02_m16,time,time/h02_m16.mp3,השעה שתיים ושש עשרה דקות.,pending
+h02_m17,time,time/h02_m17.mp3,השעה שתיים ושבע עשרה דקות.,pending
+h02_m18,time,time/h02_m18.mp3,השעה שתיים ושמונה עשרה דקות.,pending
+h02_m19,time,time/h02_m19.mp3,השעה שתיים ותשע עשרה דקות.,pending
+h02_m20,time,time/h02_m20.mp3,השעה שתיים ועשרים דקות.,pending
+h02_m21,time,time/h02_m21.mp3,השעה שתיים ועשרים ואחת דקות.,pending
+h02_m22,time,time/h02_m22.mp3,השעה שתיים ועשרים ושתיים דקות.,pending
+h02_m23,time,time/h02_m23.mp3,השעה שתיים ועשרים ושלוש דקות.,pending
+h02_m24,time,time/h02_m24.mp3,השעה שתיים ועשרים וארבע דקות.,pending
+h02_m25,time,time/h02_m25.mp3,השעה שתיים ועשרים וחמש דקות.,pending
+h02_m26,time,time/h02_m26.mp3,השעה שתיים ועשרים ושש דקות.,pending
+h02_m27,time,time/h02_m27.mp3,השעה שתיים ועשרים ושבע דקות.,pending
+h02_m28,time,time/h02_m28.mp3,השעה שתיים ועשרים ושמונה דקות.,pending
+h02_m29,time,time/h02_m29.mp3,השעה שתיים ועשרים ותשע דקות.,pending
+h02_m30,time,time/h02_m30.mp3,השעה שתיים ושלושים דקות.,pending
+h02_m31,time,time/h02_m31.mp3,השעה שתיים ושלושים ואחת דקות.,pending
+h02_m32,time,time/h02_m32.mp3,השעה שתיים ושלושים ושתיים דקות.,pending
+h02_m33,time,time/h02_m33.mp3,השעה שתיים ושלושים ושלוש דקות.,pending
+h02_m34,time,time/h02_m34.mp3,השעה שתיים ושלושים וארבע דקות.,pending
+h02_m35,time,time/h02_m35.mp3,השעה שתיים ושלושים וחמש דקות.,pending
+h02_m36,time,time/h02_m36.mp3,השעה שתיים ושלושים ושש דקות.,pending
+h02_m37,time,time/h02_m37.mp3,השעה שתיים ושלושים ושבע דקות.,pending
+h02_m38,time,time/h02_m38.mp3,השעה שתיים ושלושים ושמונה דקות.,pending
+h02_m39,time,time/h02_m39.mp3,השעה שתיים ושלושים ותשע דקות.,pending
+h02_m40,time,time/h02_m40.mp3,השעה שתיים וארבעים דקות.,pending
+h02_m41,time,time/h02_m41.mp3,השעה שתיים וארבעים ואחת דקות.,pending
+h02_m42,time,time/h02_m42.mp3,השעה שתיים וארבעים ושתיים דקות.,pending
+h02_m43,time,time/h02_m43.mp3,השעה שתיים וארבעים ושלוש דקות.,pending
+h02_m44,time,time/h02_m44.mp3,השעה שתיים וארבעים וארבע דקות.,pending
+h02_m45,time,time/h02_m45.mp3,השעה שתיים וארבעים וחמש דקות.,pending
+h02_m46,time,time/h02_m46.mp3,השעה שתיים וארבעים ושש דקות.,pending
+h02_m47,time,time/h02_m47.mp3,השעה שתיים וארבעים ושבע דקות.,pending
+h02_m48,time,time/h02_m48.mp3,השעה שתיים וארבעים ושמונה דקות.,pending
+h02_m49,time,time/h02_m49.mp3,השעה שתיים וארבעים ותשע דקות.,pending
+h02_m50,time,time/h02_m50.mp3,השעה שתיים וחמישים דקות.,pending
+h02_m51,time,time/h02_m51.mp3,השעה שתיים וחמישים ואחת דקות.,pending
+h02_m52,time,time/h02_m52.mp3,השעה שתיים וחמישים ושתיים דקות.,pending
+h02_m53,time,time/h02_m53.mp3,השעה שתיים וחמישים ושלוש דקות.,pending
+h02_m54,time,time/h02_m54.mp3,השעה שתיים וחמישים וארבע דקות.,pending
+h02_m55,time,time/h02_m55.mp3,השעה שתיים וחמישים וחמש דקות.,pending
+h02_m56,time,time/h02_m56.mp3,השעה שתיים וחמישים ושש דקות.,pending
+h02_m57,time,time/h02_m57.mp3,השעה שתיים וחמישים ושבע דקות.,pending
+h02_m58,time,time/h02_m58.mp3,השעה שתיים וחמישים ושמונה דקות.,pending
+h02_m59,time,time/h02_m59.mp3,השעה שתיים וחמישים ותשע דקות.,pending
+h03_m00,time,time/h03_m00.mp3,השעה שלוש.,pending
+h03_m01,time,time/h03_m01.mp3,השעה שלוש ודקה אחת.,pending
+h03_m02,time,time/h03_m02.mp3,השעה שלוש ושתי דקות.,pending
+h03_m03,time,time/h03_m03.mp3,השעה שלוש ושלוש דקות.,pending
+h03_m04,time,time/h03_m04.mp3,השעה שלוש וארבע דקות.,pending
+h03_m05,time,time/h03_m05.mp3,השעה שלוש וחמש דקות.,pending
+h03_m06,time,time/h03_m06.mp3,השעה שלוש ושש דקות.,pending
+h03_m07,time,time/h03_m07.mp3,השעה שלוש ושבע דקות.,pending
+h03_m08,time,time/h03_m08.mp3,השעה שלוש ושמונה דקות.,pending
+h03_m09,time,time/h03_m09.mp3,השעה שלוש ותשע דקות.,pending
+h03_m10,time,time/h03_m10.mp3,השעה שלוש ועשר דקות.,pending
+h03_m11,time,time/h03_m11.mp3,השעה שלוש ואחת עשרה דקות.,pending
+h03_m12,time,time/h03_m12.mp3,השעה שלוש ושתים עשרה דקות.,pending
+h03_m13,time,time/h03_m13.mp3,השעה שלוש ושלוש עשרה דקות.,pending
+h03_m14,time,time/h03_m14.mp3,השעה שלוש וארבע עשרה דקות.,pending
+h03_m15,time,time/h03_m15.mp3,השעה שלוש וחמש עשרה דקות.,pending
+h03_m16,time,time/h03_m16.mp3,השעה שלוש ושש עשרה דקות.,pending
+h03_m17,time,time/h03_m17.mp3,השעה שלוש ושבע עשרה דקות.,pending
+h03_m18,time,time/h03_m18.mp3,השעה שלוש ושמונה עשרה דקות.,pending
+h03_m19,time,time/h03_m19.mp3,השעה שלוש ותשע עשרה דקות.,pending
+h03_m20,time,time/h03_m20.mp3,השעה שלוש ועשרים דקות.,pending
+h03_m21,time,time/h03_m21.mp3,השעה שלוש ועשרים ואחת דקות.,pending
+h03_m22,time,time/h03_m22.mp3,השעה שלוש ועשרים ושתיים דקות.,pending
+h03_m23,time,time/h03_m23.mp3,השעה שלוש ועשרים ושלוש דקות.,pending
+h03_m24,time,time/h03_m24.mp3,השעה שלוש ועשרים וארבע דקות.,pending
+h03_m25,time,time/h03_m25.mp3,השעה שלוש ועשרים וחמש דקות.,pending
+h03_m26,time,time/h03_m26.mp3,השעה שלוש ועשרים ושש דקות.,pending
+h03_m27,time,time/h03_m27.mp3,השעה שלוש ועשרים ושבע דקות.,pending
+h03_m28,time,time/h03_m28.mp3,השעה שלוש ועשרים ושמונה דקות.,pending
+h03_m29,time,time/h03_m29.mp3,השעה שלוש ועשרים ותשע דקות.,pending
+h03_m30,time,time/h03_m30.mp3,השעה שלוש ושלושים דקות.,pending
+h03_m31,time,time/h03_m31.mp3,השעה שלוש ושלושים ואחת דקות.,pending
+h03_m32,time,time/h03_m32.mp3,השעה שלוש ושלושים ושתיים דקות.,pending
+h03_m33,time,time/h03_m33.mp3,השעה שלוש ושלושים ושלוש דקות.,pending
+h03_m34,time,time/h03_m34.mp3,השעה שלוש ושלושים וארבע דקות.,pending
+h03_m35,time,time/h03_m35.mp3,השעה שלוש ושלושים וחמש דקות.,pending
+h03_m36,time,time/h03_m36.mp3,השעה שלוש ושלושים ושש דקות.,pending
+h03_m37,time,time/h03_m37.mp3,השעה שלוש ושלושים ושבע דקות.,pending
+h03_m38,time,time/h03_m38.mp3,השעה שלוש ושלושים ושמונה דקות.,pending
+h03_m39,time,time/h03_m39.mp3,השעה שלוש ושלושים ותשע דקות.,pending
+h03_m40,time,time/h03_m40.mp3,השעה שלוש וארבעים דקות.,pending
+h03_m41,time,time/h03_m41.mp3,השעה שלוש וארבעים ואחת דקות.,pending
+h03_m42,time,time/h03_m42.mp3,השעה שלוש וארבעים ושתיים דקות.,pending
+h03_m43,time,time/h03_m43.mp3,השעה שלוש וארבעים ושלוש דקות.,pending
+h03_m44,time,time/h03_m44.mp3,השעה שלוש וארבעים וארבע דקות.,pending
+h03_m45,time,time/h03_m45.mp3,השעה שלוש וארבעים וחמש דקות.,pending
+h03_m46,time,time/h03_m46.mp3,השעה שלוש וארבעים ושש דקות.,pending
+h03_m47,time,time/h03_m47.mp3,השעה שלוש וארבעים ושבע דקות.,pending
+h03_m48,time,time/h03_m48.mp3,השעה שלוש וארבעים ושמונה דקות.,pending
+h03_m49,time,time/h03_m49.mp3,השעה שלוש וארבעים ותשע דקות.,pending
+h03_m50,time,time/h03_m50.mp3,השעה שלוש וחמישים דקות.,pending
+h03_m51,time,time/h03_m51.mp3,השעה שלוש וחמישים ואחת דקות.,pending
+h03_m52,time,time/h03_m52.mp3,השעה שלוש וחמישים ושתיים דקות.,pending
+h03_m53,time,time/h03_m53.mp3,השעה שלוש וחמישים ושלוש דקות.,pending
+h03_m54,time,time/h03_m54.mp3,השעה שלוש וחמישים וארבע דקות.,pending
+h03_m55,time,time/h03_m55.mp3,השעה שלוש וחמישים וחמש דקות.,pending
+h03_m56,time,time/h03_m56.mp3,השעה שלוש וחמישים ושש דקות.,pending
+h03_m57,time,time/h03_m57.mp3,השעה שלוש וחמישים ושבע דקות.,pending
+h03_m58,time,time/h03_m58.mp3,השעה שלוש וחמישים ושמונה דקות.,pending
+h03_m59,time,time/h03_m59.mp3,השעה שלוש וחמישים ותשע דקות.,pending
+h04_m00,time,time/h04_m00.mp3,השעה ארבע.,pending
+h04_m01,time,time/h04_m01.mp3,השעה ארבע ודקה אחת.,pending
+h04_m02,time,time/h04_m02.mp3,השעה ארבע ושתי דקות.,pending
+h04_m03,time,time/h04_m03.mp3,השעה ארבע ושלוש דקות.,pending
+h04_m04,time,time/h04_m04.mp3,השעה ארבע וארבע דקות.,pending
+h04_m05,time,time/h04_m05.mp3,השעה ארבע וחמש דקות.,pending
+h04_m06,time,time/h04_m06.mp3,השעה ארבע ושש דקות.,pending
+h04_m07,time,time/h04_m07.mp3,השעה ארבע ושבע דקות.,pending
+h04_m08,time,time/h04_m08.mp3,השעה ארבע ושמונה דקות.,pending
+h04_m09,time,time/h04_m09.mp3,השעה ארבע ותשע דקות.,pending
+h04_m10,time,time/h04_m10.mp3,השעה ארבע ועשר דקות.,pending
+h04_m11,time,time/h04_m11.mp3,השעה ארבע ואחת עשרה דקות.,pending
+h04_m12,time,time/h04_m12.mp3,השעה ארבע ושתים עשרה דקות.,pending
+h04_m13,time,time/h04_m13.mp3,השעה ארבע ושלוש עשרה דקות.,pending
+h04_m14,time,time/h04_m14.mp3,השעה ארבע וארבע עשרה דקות.,pending
+h04_m15,time,time/h04_m15.mp3,השעה ארבע וחמש עשרה דקות.,pending
+h04_m16,time,time/h04_m16.mp3,השעה ארבע ושש עשרה דקות.,pending
+h04_m17,time,time/h04_m17.mp3,השעה ארבע ושבע עשרה דקות.,pending
+h04_m18,time,time/h04_m18.mp3,השעה ארבע ושמונה עשרה דקות.,pending
+h04_m19,time,time/h04_m19.mp3,השעה ארבע ותשע עשרה דקות.,pending
+h04_m20,time,time/h04_m20.mp3,השעה ארבע ועשרים דקות.,pending
+h04_m21,time,time/h04_m21.mp3,השעה ארבע ועשרים ואחת דקות.,pending
+h04_m22,time,time/h04_m22.mp3,השעה ארבע ועשרים ושתיים דקות.,pending
+h04_m23,time,time/h04_m23.mp3,השעה ארבע ועשרים ושלוש דקות.,pending
+h04_m24,time,time/h04_m24.mp3,השעה ארבע ועשרים וארבע דקות.,pending
+h04_m25,time,time/h04_m25.mp3,השעה ארבע ועשרים וחמש דקות.,pending
+h04_m26,time,time/h04_m26.mp3,השעה ארבע ועשרים ושש דקות.,pending
+h04_m27,time,time/h04_m27.mp3,השעה ארבע ועשרים ושבע דקות.,pending
+h04_m28,time,time/h04_m28.mp3,השעה ארבע ועשרים ושמונה דקות.,pending
+h04_m29,time,time/h04_m29.mp3,השעה ארבע ועשרים ותשע דקות.,pending
+h04_m30,time,time/h04_m30.mp3,השעה ארבע ושלושים דקות.,pending
+h04_m31,time,time/h04_m31.mp3,השעה ארבע ושלושים ואחת דקות.,pending
+h04_m32,time,time/h04_m32.mp3,השעה ארבע ושלושים ושתיים דקות.,pending
+h04_m33,time,time/h04_m33.mp3,השעה ארבע ושלושים ושלוש דקות.,pending
+h04_m34,time,time/h04_m34.mp3,השעה ארבע ושלושים וארבע דקות.,pending
+h04_m35,time,time/h04_m35.mp3,השעה ארבע ושלושים וחמש דקות.,pending
+h04_m36,time,time/h04_m36.mp3,השעה ארבע ושלושים ושש דקות.,pending
+h04_m37,time,time/h04_m37.mp3,השעה ארבע ושלושים ושבע דקות.,pending
+h04_m38,time,time/h04_m38.mp3,השעה ארבע ושלושים ושמונה דקות.,pending
+h04_m39,time,time/h04_m39.mp3,השעה ארבע ושלושים ותשע דקות.,pending
+h04_m40,time,time/h04_m40.mp3,השעה ארבע וארבעים דקות.,pending
+h04_m41,time,time/h04_m41.mp3,השעה ארבע וארבעים ואחת דקות.,pending
+h04_m42,time,time/h04_m42.mp3,השעה ארבע וארבעים ושתיים דקות.,pending
+h04_m43,time,time/h04_m43.mp3,השעה ארבע וארבעים ושלוש דקות.,pending
+h04_m44,time,time/h04_m44.mp3,השעה ארבע וארבעים וארבע דקות.,pending
+h04_m45,time,time/h04_m45.mp3,השעה ארבע וארבעים וחמש דקות.,pending
+h04_m46,time,time/h04_m46.mp3,השעה ארבע וארבעים ושש דקות.,pending
+h04_m47,time,time/h04_m47.mp3,השעה ארבע וארבעים ושבע דקות.,pending
+h04_m48,time,time/h04_m48.mp3,השעה ארבע וארבעים ושמונה דקות.,pending
+h04_m49,time,time/h04_m49.mp3,השעה ארבע וארבעים ותשע דקות.,pending
+h04_m50,time,time/h04_m50.mp3,השעה ארבע וחמישים דקות.,pending
+h04_m51,time,time/h04_m51.mp3,השעה ארבע וחמישים ואחת דקות.,pending
+h04_m52,time,time/h04_m52.mp3,השעה ארבע וחמישים ושתיים דקות.,pending
+h04_m53,time,time/h04_m53.mp3,השעה ארבע וחמישים ושלוש דקות.,pending
+h04_m54,time,time/h04_m54.mp3,השעה ארבע וחמישים וארבע דקות.,pending
+h04_m55,time,time/h04_m55.mp3,השעה ארבע וחמישים וחמש דקות.,pending
+h04_m56,time,time/h04_m56.mp3,השעה ארבע וחמישים ושש דקות.,pending
+h04_m57,time,time/h04_m57.mp3,השעה ארבע וחמישים ושבע דקות.,pending
+h04_m58,time,time/h04_m58.mp3,השעה ארבע וחמישים ושמונה דקות.,pending
+h04_m59,time,time/h04_m59.mp3,השעה ארבע וחמישים ותשע דקות.,pending
+h05_m00,time,time/h05_m00.mp3,השעה חמש.,pending
+h05_m01,time,time/h05_m01.mp3,השעה חמש ודקה אחת.,pending
+h05_m02,time,time/h05_m02.mp3,השעה חמש ושתי דקות.,pending
+h05_m03,time,time/h05_m03.mp3,השעה חמש ושלוש דקות.,pending
+h05_m04,time,time/h05_m04.mp3,השעה חמש וארבע דקות.,pending
+h05_m05,time,time/h05_m05.mp3,השעה חמש וחמש דקות.,pending
+h05_m06,time,time/h05_m06.mp3,השעה חמש ושש דקות.,pending
+h05_m07,time,time/h05_m07.mp3,השעה חמש ושבע דקות.,pending
+h05_m08,time,time/h05_m08.mp3,השעה חמש ושמונה דקות.,pending
+h05_m09,time,time/h05_m09.mp3,השעה חמש ותשע דקות.,pending
+h05_m10,time,time/h05_m10.mp3,השעה חמש ועשר דקות.,pending
+h05_m11,time,time/h05_m11.mp3,השעה חמש ואחת עשרה דקות.,pending
+h05_m12,time,time/h05_m12.mp3,השעה חמש ושתים עשרה דקות.,pending
+h05_m13,time,time/h05_m13.mp3,השעה חמש ושלוש עשרה דקות.,pending
+h05_m14,time,time/h05_m14.mp3,השעה חמש וארבע עשרה דקות.,pending
+h05_m15,time,time/h05_m15.mp3,השעה חמש וחמש עשרה דקות.,pending
+h05_m16,time,time/h05_m16.mp3,השעה חמש ושש עשרה דקות.,pending
+h05_m17,time,time/h05_m17.mp3,השעה חמש ושבע עשרה דקות.,pending
+h05_m18,time,time/h05_m18.mp3,השעה חמש ושמונה עשרה דקות.,pending
+h05_m19,time,time/h05_m19.mp3,השעה חמש ותשע עשרה דקות.,pending
+h05_m20,time,time/h05_m20.mp3,השעה חמש ועשרים דקות.,pending
+h05_m21,time,time/h05_m21.mp3,השעה חמש ועשרים ואחת דקות.,pending
+h05_m22,time,time/h05_m22.mp3,השעה חמש ועשרים ושתיים דקות.,pending
+h05_m23,time,time/h05_m23.mp3,השעה חמש ועשרים ושלוש דקות.,pending
+h05_m24,time,time/h05_m24.mp3,השעה חמש ועשרים וארבע דקות.,pending
+h05_m25,time,time/h05_m25.mp3,השעה חמש ועשרים וחמש דקות.,pending
+h05_m26,time,time/h05_m26.mp3,השעה חמש ועשרים ושש דקות.,pending
+h05_m27,time,time/h05_m27.mp3,השעה חמש ועשרים ושבע דקות.,pending
+h05_m28,time,time/h05_m28.mp3,השעה חמש ועשרים ושמונה דקות.,pending
+h05_m29,time,time/h05_m29.mp3,השעה חמש ועשרים ותשע דקות.,pending
+h05_m30,time,time/h05_m30.mp3,השעה חמש ושלושים דקות.,pending
+h05_m31,time,time/h05_m31.mp3,השעה חמש ושלושים ואחת דקות.,pending
+h05_m32,time,time/h05_m32.mp3,השעה חמש ושלושים ושתיים דקות.,pending
+h05_m33,time,time/h05_m33.mp3,השעה חמש ושלושים ושלוש דקות.,pending
+h05_m34,time,time/h05_m34.mp3,השעה חמש ושלושים וארבע דקות.,pending
+h05_m35,time,time/h05_m35.mp3,השעה חמש ושלושים וחמש דקות.,pending
+h05_m36,time,time/h05_m36.mp3,השעה חמש ושלושים ושש דקות.,pending
+h05_m37,time,time/h05_m37.mp3,השעה חמש ושלושים ושבע דקות.,pending
+h05_m38,time,time/h05_m38.mp3,השעה חמש ושלושים ושמונה דקות.,pending
+h05_m39,time,time/h05_m39.mp3,השעה חמש ושלושים ותשע דקות.,pending
+h05_m40,time,time/h05_m40.mp3,השעה חמש וארבעים דקות.,pending
+h05_m41,time,time/h05_m41.mp3,השעה חמש וארבעים ואחת דקות.,pending
+h05_m42,time,time/h05_m42.mp3,השעה חמש וארבעים ושתיים דקות.,pending
+h05_m43,time,time/h05_m43.mp3,השעה חמש וארבעים ושלוש דקות.,pending
+h05_m44,time,time/h05_m44.mp3,השעה חמש וארבעים וארבע דקות.,pending
+h05_m45,time,time/h05_m45.mp3,השעה חמש וארבעים וחמש דקות.,pending
+h05_m46,time,time/h05_m46.mp3,השעה חמש וארבעים ושש דקות.,pending
+h05_m47,time,time/h05_m47.mp3,השעה חמש וארבעים ושבע דקות.,pending
+h05_m48,time,time/h05_m48.mp3,השעה חמש וארבעים ושמונה דקות.,pending
+h05_m49,time,time/h05_m49.mp3,השעה חמש וארבעים ותשע דקות.,pending
+h05_m50,time,time/h05_m50.mp3,השעה חמש וחמישים דקות.,pending
+h05_m51,time,time/h05_m51.mp3,השעה חמש וחמישים ואחת דקות.,pending
+h05_m52,time,time/h05_m52.mp3,השעה חמש וחמישים ושתיים דקות.,pending
+h05_m53,time,time/h05_m53.mp3,השעה חמש וחמישים ושלוש דקות.,pending
+h05_m54,time,time/h05_m54.mp3,השעה חמש וחמישים וארבע דקות.,pending
+h05_m55,time,time/h05_m55.mp3,השעה חמש וחמישים וחמש דקות.,pending
+h05_m56,time,time/h05_m56.mp3,השעה חמש וחמישים ושש דקות.,pending
+h05_m57,time,time/h05_m57.mp3,השעה חמש וחמישים ושבע דקות.,pending
+h05_m58,time,time/h05_m58.mp3,השעה חמש וחמישים ושמונה דקות.,pending
+h05_m59,time,time/h05_m59.mp3,השעה חמש וחמישים ותשע דקות.,pending
+h06_m00,time,time/h06_m00.mp3,השעה שש.,pending
+h06_m01,time,time/h06_m01.mp3,השעה שש ודקה אחת.,pending
+h06_m02,time,time/h06_m02.mp3,השעה שש ושתי דקות.,pending
+h06_m03,time,time/h06_m03.mp3,השעה שש ושלוש דקות.,pending
+h06_m04,time,time/h06_m04.mp3,השעה שש וארבע דקות.,pending
+h06_m05,time,time/h06_m05.mp3,השעה שש וחמש דקות.,pending
+h06_m06,time,time/h06_m06.mp3,השעה שש ושש דקות.,pending
+h06_m07,time,time/h06_m07.mp3,השעה שש ושבע דקות.,pending
+h06_m08,time,time/h06_m08.mp3,השעה שש ושמונה דקות.,pending
+h06_m09,time,time/h06_m09.mp3,השעה שש ותשע דקות.,pending
+h06_m10,time,time/h06_m10.mp3,השעה שש ועשר דקות.,pending
+h06_m11,time,time/h06_m11.mp3,השעה שש ואחת עשרה דקות.,pending
+h06_m12,time,time/h06_m12.mp3,השעה שש ושתים עשרה דקות.,pending
+h06_m13,time,time/h06_m13.mp3,השעה שש ושלוש עשרה דקות.,pending
+h06_m14,time,time/h06_m14.mp3,השעה שש וארבע עשרה דקות.,pending
+h06_m15,time,time/h06_m15.mp3,השעה שש וחמש עשרה דקות.,pending
+h06_m16,time,time/h06_m16.mp3,השעה שש ושש עשרה דקות.,pending
+h06_m17,time,time/h06_m17.mp3,השעה שש ושבע עשרה דקות.,pending
+h06_m18,time,time/h06_m18.mp3,השעה שש ושמונה עשרה דקות.,pending
+h06_m19,time,time/h06_m19.mp3,השעה שש ותשע עשרה דקות.,pending
+h06_m20,time,time/h06_m20.mp3,השעה שש ועשרים דקות.,pending
+h06_m21,time,time/h06_m21.mp3,השעה שש ועשרים ואחת דקות.,pending
+h06_m22,time,time/h06_m22.mp3,השעה שש ועשרים ושתיים דקות.,pending
+h06_m23,time,time/h06_m23.mp3,השעה שש ועשרים ושלוש דקות.,pending
+h06_m24,time,time/h06_m24.mp3,השעה שש ועשרים וארבע דקות.,pending
+h06_m25,time,time/h06_m25.mp3,השעה שש ועשרים וחמש דקות.,pending
+h06_m26,time,time/h06_m26.mp3,השעה שש ועשרים ושש דקות.,pending
+h06_m27,time,time/h06_m27.mp3,השעה שש ועשרים ושבע דקות.,pending
+h06_m28,time,time/h06_m28.mp3,השעה שש ועשרים ושמונה דקות.,pending
+h06_m29,time,time/h06_m29.mp3,השעה שש ועשרים ותשע דקות.,pending
+h06_m30,time,time/h06_m30.mp3,השעה שש ושלושים דקות.,pending
+h06_m31,time,time/h06_m31.mp3,השעה שש ושלושים ואחת דקות.,pending
+h06_m32,time,time/h06_m32.mp3,השעה שש ושלושים ושתיים דקות.,pending
+h06_m33,time,time/h06_m33.mp3,השעה שש ושלושים ושלוש דקות.,pending
+h06_m34,time,time/h06_m34.mp3,השעה שש ושלושים וארבע דקות.,pending
+h06_m35,time,time/h06_m35.mp3,השעה שש ושלושים וחמש דקות.,pending
+h06_m36,time,time/h06_m36.mp3,השעה שש ושלושים ושש דקות.,pending
+h06_m37,time,time/h06_m37.mp3,השעה שש ושלושים ושבע דקות.,pending
+h06_m38,time,time/h06_m38.mp3,השעה שש ושלושים ושמונה דקות.,pending
+h06_m39,time,time/h06_m39.mp3,השעה שש ושלושים ותשע דקות.,pending
+h06_m40,time,time/h06_m40.mp3,השעה שש וארבעים דקות.,pending
+h06_m41,time,time/h06_m41.mp3,השעה שש וארבעים ואחת דקות.,pending
+h06_m42,time,time/h06_m42.mp3,השעה שש וארבעים ושתיים דקות.,pending
+h06_m43,time,time/h06_m43.mp3,השעה שש וארבעים ושלוש דקות.,pending
+h06_m44,time,time/h06_m44.mp3,השעה שש וארבעים וארבע דקות.,pending
+h06_m45,time,time/h06_m45.mp3,השעה שש וארבעים וחמש דקות.,pending
+h06_m46,time,time/h06_m46.mp3,השעה שש וארבעים ושש דקות.,pending
+h06_m47,time,time/h06_m47.mp3,השעה שש וארבעים ושבע דקות.,pending
+h06_m48,time,time/h06_m48.mp3,השעה שש וארבעים ושמונה דקות.,pending
+h06_m49,time,time/h06_m49.mp3,השעה שש וארבעים ותשע דקות.,pending
+h06_m50,time,time/h06_m50.mp3,השעה שש וחמישים דקות.,pending
+h06_m51,time,time/h06_m51.mp3,השעה שש וחמישים ואחת דקות.,pending
+h06_m52,time,time/h06_m52.mp3,השעה שש וחמישים ושתיים דקות.,pending
+h06_m53,time,time/h06_m53.mp3,השעה שש וחמישים ושלוש דקות.,pending
+h06_m54,time,time/h06_m54.mp3,השעה שש וחמישים וארבע דקות.,pending
+h06_m55,time,time/h06_m55.mp3,השעה שש וחמישים וחמש דקות.,pending
+h06_m56,time,time/h06_m56.mp3,השעה שש וחמישים ושש דקות.,pending
+h06_m57,time,time/h06_m57.mp3,השעה שש וחמישים ושבע דקות.,pending
+h06_m58,time,time/h06_m58.mp3,השעה שש וחמישים ושמונה דקות.,pending
+h06_m59,time,time/h06_m59.mp3,השעה שש וחמישים ותשע דקות.,pending
+h07_m00,time,time/h07_m00.mp3,השעה שבע.,pending
+h07_m01,time,time/h07_m01.mp3,השעה שבע ודקה אחת.,pending
+h07_m02,time,time/h07_m02.mp3,השעה שבע ושתי דקות.,pending
+h07_m03,time,time/h07_m03.mp3,השעה שבע ושלוש דקות.,pending
+h07_m04,time,time/h07_m04.mp3,השעה שבע וארבע דקות.,pending
+h07_m05,time,time/h07_m05.mp3,השעה שבע וחמש דקות.,pending
+h07_m06,time,time/h07_m06.mp3,השעה שבע ושש דקות.,pending
+h07_m07,time,time/h07_m07.mp3,השעה שבע ושבע דקות.,pending
+h07_m08,time,time/h07_m08.mp3,השעה שבע ושמונה דקות.,pending
+h07_m09,time,time/h07_m09.mp3,השעה שבע ותשע דקות.,pending
+h07_m10,time,time/h07_m10.mp3,השעה שבע ועשר דקות.,pending
+h07_m11,time,time/h07_m11.mp3,השעה שבע ואחת עשרה דקות.,pending
+h07_m12,time,time/h07_m12.mp3,השעה שבע ושתים עשרה דקות.,pending
+h07_m13,time,time/h07_m13.mp3,השעה שבע ושלוש עשרה דקות.,pending
+h07_m14,time,time/h07_m14.mp3,השעה שבע וארבע עשרה דקות.,pending
+h07_m15,time,time/h07_m15.mp3,השעה שבע וחמש עשרה דקות.,pending
+h07_m16,time,time/h07_m16.mp3,השעה שבע ושש עשרה דקות.,pending
+h07_m17,time,time/h07_m17.mp3,השעה שבע ושבע עשרה דקות.,pending
+h07_m18,time,time/h07_m18.mp3,השעה שבע ושמונה עשרה דקות.,pending
+h07_m19,time,time/h07_m19.mp3,השעה שבע ותשע עשרה דקות.,pending
+h07_m20,time,time/h07_m20.mp3,השעה שבע ועשרים דקות.,pending
+h07_m21,time,time/h07_m21.mp3,השעה שבע ועשרים ואחת דקות.,pending
+h07_m22,time,time/h07_m22.mp3,השעה שבע ועשרים ושתיים דקות.,pending
+h07_m23,time,time/h07_m23.mp3,השעה שבע ועשרים ושלוש דקות.,pending
+h07_m24,time,time/h07_m24.mp3,השעה שבע ועשרים וארבע דקות.,pending
+h07_m25,time,time/h07_m25.mp3,השעה שבע ועשרים וחמש דקות.,pending
+h07_m26,time,time/h07_m26.mp3,השעה שבע ועשרים ושש דקות.,pending
+h07_m27,time,time/h07_m27.mp3,השעה שבע ועשרים ושבע דקות.,pending
+h07_m28,time,time/h07_m28.mp3,השעה שבע ועשרים ושמונה דקות.,pending
+h07_m29,time,time/h07_m29.mp3,השעה שבע ועשרים ותשע דקות.,pending
+h07_m30,time,time/h07_m30.mp3,השעה שבע ושלושים דקות.,pending
+h07_m31,time,time/h07_m31.mp3,השעה שבע ושלושים ואחת דקות.,pending
+h07_m32,time,time/h07_m32.mp3,השעה שבע ושלושים ושתיים דקות.,pending
+h07_m33,time,time/h07_m33.mp3,השעה שבע ושלושים ושלוש דקות.,pending
+h07_m34,time,time/h07_m34.mp3,השעה שבע ושלושים וארבע דקות.,pending
+h07_m35,time,time/h07_m35.mp3,השעה שבע ושלושים וחמש דקות.,pending
+h07_m36,time,time/h07_m36.mp3,השעה שבע ושלושים ושש דקות.,pending
+h07_m37,time,time/h07_m37.mp3,השעה שבע ושלושים ושבע דקות.,pending
+h07_m38,time,time/h07_m38.mp3,השעה שבע ושלושים ושמונה דקות.,pending
+h07_m39,time,time/h07_m39.mp3,השעה שבע ושלושים ותשע דקות.,pending
+h07_m40,time,time/h07_m40.mp3,השעה שבע וארבעים דקות.,pending
+h07_m41,time,time/h07_m41.mp3,השעה שבע וארבעים ואחת דקות.,pending
+h07_m42,time,time/h07_m42.mp3,השעה שבע וארבעים ושתיים דקות.,pending
+h07_m43,time,time/h07_m43.mp3,השעה שבע וארבעים ושלוש דקות.,pending
+h07_m44,time,time/h07_m44.mp3,השעה שבע וארבעים וארבע דקות.,pending
+h07_m45,time,time/h07_m45.mp3,השעה שבע וארבעים וחמש דקות.,pending
+h07_m46,time,time/h07_m46.mp3,השעה שבע וארבעים ושש דקות.,pending
+h07_m47,time,time/h07_m47.mp3,השעה שבע וארבעים ושבע דקות.,pending
+h07_m48,time,time/h07_m48.mp3,השעה שבע וארבעים ושמונה דקות.,pending
+h07_m49,time,time/h07_m49.mp3,השעה שבע וארבעים ותשע דקות.,pending
+h07_m50,time,time/h07_m50.mp3,השעה שבע וחמישים דקות.,pending
+h07_m51,time,time/h07_m51.mp3,השעה שבע וחמישים ואחת דקות.,pending
+h07_m52,time,time/h07_m52.mp3,השעה שבע וחמישים ושתיים דקות.,pending
+h07_m53,time,time/h07_m53.mp3,השעה שבע וחמישים ושלוש דקות.,pending
+h07_m54,time,time/h07_m54.mp3,השעה שבע וחמישים וארבע דקות.,pending
+h07_m55,time,time/h07_m55.mp3,השעה שבע וחמישים וחמש דקות.,pending
+h07_m56,time,time/h07_m56.mp3,השעה שבע וחמישים ושש דקות.,pending
+h07_m57,time,time/h07_m57.mp3,השעה שבע וחמישים ושבע דקות.,pending
+h07_m58,time,time/h07_m58.mp3,השעה שבע וחמישים ושמונה דקות.,pending
+h07_m59,time,time/h07_m59.mp3,השעה שבע וחמישים ותשע דקות.,pending
+h08_m00,time,time/h08_m00.mp3,השעה שמונה.,pending
+h08_m01,time,time/h08_m01.mp3,השעה שמונה ודקה אחת.,pending
+h08_m02,time,time/h08_m02.mp3,השעה שמונה ושתי דקות.,pending
+h08_m03,time,time/h08_m03.mp3,השעה שמונה ושלוש דקות.,pending
+h08_m04,time,time/h08_m04.mp3,השעה שמונה וארבע דקות.,pending
+h08_m05,time,time/h08_m05.mp3,השעה שמונה וחמש דקות.,pending
+h08_m06,time,time/h08_m06.mp3,השעה שמונה ושש דקות.,pending
+h08_m07,time,time/h08_m07.mp3,השעה שמונה ושבע דקות.,pending
+h08_m08,time,time/h08_m08.mp3,השעה שמונה ושמונה דקות.,pending
+h08_m09,time,time/h08_m09.mp3,השעה שמונה ותשע דקות.,pending
+h08_m10,time,time/h08_m10.mp3,השעה שמונה ועשר דקות.,pending
+h08_m11,time,time/h08_m11.mp3,השעה שמונה ואחת עשרה דקות.,pending
+h08_m12,time,time/h08_m12.mp3,השעה שמונה ושתים עשרה דקות.,pending
+h08_m13,time,time/h08_m13.mp3,השעה שמונה ושלוש עשרה דקות.,pending
+h08_m14,time,time/h08_m14.mp3,השעה שמונה וארבע עשרה דקות.,pending
+h08_m15,time,time/h08_m15.mp3,השעה שמונה וחמש עשרה דקות.,pending
+h08_m16,time,time/h08_m16.mp3,השעה שמונה ושש עשרה דקות.,pending
+h08_m17,time,time/h08_m17.mp3,השעה שמונה ושבע עשרה דקות.,pending
+h08_m18,time,time/h08_m18.mp3,השעה שמונה ושמונה עשרה דקות.,pending
+h08_m19,time,time/h08_m19.mp3,השעה שמונה ותשע עשרה דקות.,pending
+h08_m20,time,time/h08_m20.mp3,השעה שמונה ועשרים דקות.,pending
+h08_m21,time,time/h08_m21.mp3,השעה שמונה ועשרים ואחת דקות.,pending
+h08_m22,time,time/h08_m22.mp3,השעה שמונה ועשרים ושתיים דקות.,pending
+h08_m23,time,time/h08_m23.mp3,השעה שמונה ועשרים ושלוש דקות.,pending
+h08_m24,time,time/h08_m24.mp3,השעה שמונה ועשרים וארבע דקות.,pending
+h08_m25,time,time/h08_m25.mp3,השעה שמונה ועשרים וחמש דקות.,pending
+h08_m26,time,time/h08_m26.mp3,השעה שמונה ועשרים ושש דקות.,pending
+h08_m27,time,time/h08_m27.mp3,השעה שמונה ועשרים ושבע דקות.,pending
+h08_m28,time,time/h08_m28.mp3,השעה שמונה ועשרים ושמונה דקות.,pending
+h08_m29,time,time/h08_m29.mp3,השעה שמונה ועשרים ותשע דקות.,pending
+h08_m30,time,time/h08_m30.mp3,השעה שמונה ושלושים דקות.,pending
+h08_m31,time,time/h08_m31.mp3,השעה שמונה ושלושים ואחת דקות.,pending
+h08_m32,time,time/h08_m32.mp3,השעה שמונה ושלושים ושתיים דקות.,pending
+h08_m33,time,time/h08_m33.mp3,השעה שמונה ושלושים ושלוש דקות.,pending
+h08_m34,time,time/h08_m34.mp3,השעה שמונה ושלושים וארבע דקות.,pending
+h08_m35,time,time/h08_m35.mp3,השעה שמונה ושלושים וחמש דקות.,pending
+h08_m36,time,time/h08_m36.mp3,השעה שמונה ושלושים ושש דקות.,pending
+h08_m37,time,time/h08_m37.mp3,השעה שמונה ושלושים ושבע דקות.,pending
+h08_m38,time,time/h08_m38.mp3,השעה שמונה ושלושים ושמונה דקות.,pending
+h08_m39,time,time/h08_m39.mp3,השעה שמונה ושלושים ותשע דקות.,pending
+h08_m40,time,time/h08_m40.mp3,השעה שמונה וארבעים דקות.,pending
+h08_m41,time,time/h08_m41.mp3,השעה שמונה וארבעים ואחת דקות.,pending
+h08_m42,time,time/h08_m42.mp3,השעה שמונה וארבעים ושתיים דקות.,pending
+h08_m43,time,time/h08_m43.mp3,השעה שמונה וארבעים ושלוש דקות.,pending
+h08_m44,time,time/h08_m44.mp3,השעה שמונה וארבעים וארבע דקות.,pending
+h08_m45,time,time/h08_m45.mp3,השעה שמונה וארבעים וחמש דקות.,pending
+h08_m46,time,time/h08_m46.mp3,השעה שמונה וארבעים ושש דקות.,pending
+h08_m47,time,time/h08_m47.mp3,השעה שמונה וארבעים ושבע דקות.,pending
+h08_m48,time,time/h08_m48.mp3,השעה שמונה וארבעים ושמונה דקות.,pending
+h08_m49,time,time/h08_m49.mp3,השעה שמונה וארבעים ותשע דקות.,pending
+h08_m50,time,time/h08_m50.mp3,השעה שמונה וחמישים דקות.,pending
+h08_m51,time,time/h08_m51.mp3,השעה שמונה וחמישים ואחת דקות.,pending
+h08_m52,time,time/h08_m52.mp3,השעה שמונה וחמישים ושתיים דקות.,pending
+h08_m53,time,time/h08_m53.mp3,השעה שמונה וחמישים ושלוש דקות.,pending
+h08_m54,time,time/h08_m54.mp3,השעה שמונה וחמישים וארבע דקות.,pending
+h08_m55,time,time/h08_m55.mp3,השעה שמונה וחמישים וחמש דקות.,pending
+h08_m56,time,time/h08_m56.mp3,השעה שמונה וחמישים ושש דקות.,pending
+h08_m57,time,time/h08_m57.mp3,השעה שמונה וחמישים ושבע דקות.,pending
+h08_m58,time,time/h08_m58.mp3,השעה שמונה וחמישים ושמונה דקות.,pending
+h08_m59,time,time/h08_m59.mp3,השעה שמונה וחמישים ותשע דקות.,pending
+h09_m00,time,time/h09_m00.mp3,השעה תשע.,pending
+h09_m01,time,time/h09_m01.mp3,השעה תשע ודקה אחת.,pending
+h09_m02,time,time/h09_m02.mp3,השעה תשע ושתי דקות.,pending
+h09_m03,time,time/h09_m03.mp3,השעה תשע ושלוש דקות.,pending
+h09_m04,time,time/h09_m04.mp3,השעה תשע וארבע דקות.,pending
+h09_m05,time,time/h09_m05.mp3,השעה תשע וחמש דקות.,pending
+h09_m06,time,time/h09_m06.mp3,השעה תשע ושש דקות.,pending
+h09_m07,time,time/h09_m07.mp3,השעה תשע ושבע דקות.,pending
+h09_m08,time,time/h09_m08.mp3,השעה תשע ושמונה דקות.,pending
+h09_m09,time,time/h09_m09.mp3,השעה תשע ותשע דקות.,pending
+h09_m10,time,time/h09_m10.mp3,השעה תשע ועשר דקות.,pending
+h09_m11,time,time/h09_m11.mp3,השעה תשע ואחת עשרה דקות.,pending
+h09_m12,time,time/h09_m12.mp3,השעה תשע ושתים עשרה דקות.,pending
+h09_m13,time,time/h09_m13.mp3,השעה תשע ושלוש עשרה דקות.,pending
+h09_m14,time,time/h09_m14.mp3,השעה תשע וארבע עשרה דקות.,pending
+h09_m15,time,time/h09_m15.mp3,השעה תשע וחמש עשרה דקות.,pending
+h09_m16,time,time/h09_m16.mp3,השעה תשע ושש עשרה דקות.,pending
+h09_m17,time,time/h09_m17.mp3,השעה תשע ושבע עשרה דקות.,pending
+h09_m18,time,time/h09_m18.mp3,השעה תשע ושמונה עשרה דקות.,pending
+h09_m19,time,time/h09_m19.mp3,השעה תשע ותשע עשרה דקות.,pending
+h09_m20,time,time/h09_m20.mp3,השעה תשע ועשרים דקות.,pending
+h09_m21,time,time/h09_m21.mp3,השעה תשע ועשרים ואחת דקות.,pending
+h09_m22,time,time/h09_m22.mp3,השעה תשע ועשרים ושתיים דקות.,pending
+h09_m23,time,time/h09_m23.mp3,השעה תשע ועשרים ושלוש דקות.,pending
+h09_m24,time,time/h09_m24.mp3,השעה תשע ועשרים וארבע דקות.,pending
+h09_m25,time,time/h09_m25.mp3,השעה תשע ועשרים וחמש דקות.,pending
+h09_m26,time,time/h09_m26.mp3,השעה תשע ועשרים ושש דקות.,pending
+h09_m27,time,time/h09_m27.mp3,השעה תשע ועשרים ושבע דקות.,pending
+h09_m28,time,time/h09_m28.mp3,השעה תשע ועשרים ושמונה דקות.,pending
+h09_m29,time,time/h09_m29.mp3,השעה תשע ועשרים ותשע דקות.,pending
+h09_m30,time,time/h09_m30.mp3,השעה תשע ושלושים דקות.,pending
+h09_m31,time,time/h09_m31.mp3,השעה תשע ושלושים ואחת דקות.,pending
+h09_m32,time,time/h09_m32.mp3,השעה תשע ושלושים ושתיים דקות.,pending
+h09_m33,time,time/h09_m33.mp3,השעה תשע ושלושים ושלוש דקות.,pending
+h09_m34,time,time/h09_m34.mp3,השעה תשע ושלושים וארבע דקות.,pending
+h09_m35,time,time/h09_m35.mp3,השעה תשע ושלושים וחמש דקות.,pending
+h09_m36,time,time/h09_m36.mp3,השעה תשע ושלושים ושש דקות.,pending
+h09_m37,time,time/h09_m37.mp3,השעה תשע ושלושים ושבע דקות.,pending
+h09_m38,time,time/h09_m38.mp3,השעה תשע ושלושים ושמונה דקות.,pending
+h09_m39,time,time/h09_m39.mp3,השעה תשע ושלושים ותשע דקות.,pending
+h09_m40,time,time/h09_m40.mp3,השעה תשע וארבעים דקות.,pending
+h09_m41,time,time/h09_m41.mp3,השעה תשע וארבעים ואחת דקות.,pending
+h09_m42,time,time/h09_m42.mp3,השעה תשע וארבעים ושתיים דקות.,pending
+h09_m43,time,time/h09_m43.mp3,השעה תשע וארבעים ושלוש דקות.,pending
+h09_m44,time,time/h09_m44.mp3,השעה תשע וארבעים וארבע דקות.,pending
+h09_m45,time,time/h09_m45.mp3,השעה תשע וארבעים וחמש דקות.,pending
+h09_m46,time,time/h09_m46.mp3,השעה תשע וארבעים ושש דקות.,pending
+h09_m47,time,time/h09_m47.mp3,השעה תשע וארבעים ושבע דקות.,pending
+h09_m48,time,time/h09_m48.mp3,השעה תשע וארבעים ושמונה דקות.,pending
+h09_m49,time,time/h09_m49.mp3,השעה תשע וארבעים ותשע דקות.,pending
+h09_m50,time,time/h09_m50.mp3,השעה תשע וחמישים דקות.,pending
+h09_m51,time,time/h09_m51.mp3,השעה תשע וחמישים ואחת דקות.,pending
+h09_m52,time,time/h09_m52.mp3,השעה תשע וחמישים ושתיים דקות.,pending
+h09_m53,time,time/h09_m53.mp3,השעה תשע וחמישים ושלוש דקות.,pending
+h09_m54,time,time/h09_m54.mp3,השעה תשע וחמישים וארבע דקות.,pending
+h09_m55,time,time/h09_m55.mp3,השעה תשע וחמישים וחמש דקות.,pending
+h09_m56,time,time/h09_m56.mp3,השעה תשע וחמישים ושש דקות.,pending
+h09_m57,time,time/h09_m57.mp3,השעה תשע וחמישים ושבע דקות.,pending
+h09_m58,time,time/h09_m58.mp3,השעה תשע וחמישים ושמונה דקות.,pending
+h09_m59,time,time/h09_m59.mp3,השעה תשע וחמישים ותשע דקות.,pending
+h10_m00,time,time/h10_m00.mp3,השעה עשר.,pending
+h10_m01,time,time/h10_m01.mp3,השעה עשר ודקה אחת.,pending
+h10_m02,time,time/h10_m02.mp3,השעה עשר ושתי דקות.,pending
+h10_m03,time,time/h10_m03.mp3,השעה עשר ושלוש דקות.,pending
+h10_m04,time,time/h10_m04.mp3,השעה עשר וארבע דקות.,pending
+h10_m05,time,time/h10_m05.mp3,השעה עשר וחמש דקות.,pending
+h10_m06,time,time/h10_m06.mp3,השעה עשר ושש דקות.,pending
+h10_m07,time,time/h10_m07.mp3,השעה עשר ושבע דקות.,pending
+h10_m08,time,time/h10_m08.mp3,השעה עשר ושמונה דקות.,pending
+h10_m09,time,time/h10_m09.mp3,השעה עשר ותשע דקות.,pending
+h10_m10,time,time/h10_m10.mp3,השעה עשר ועשר דקות.,pending
+h10_m11,time,time/h10_m11.mp3,השעה עשר ואחת עשרה דקות.,pending
+h10_m12,time,time/h10_m12.mp3,השעה עשר ושתים עשרה דקות.,pending
+h10_m13,time,time/h10_m13.mp3,השעה עשר ושלוש עשרה דקות.,pending
+h10_m14,time,time/h10_m14.mp3,השעה עשר וארבע עשרה דקות.,pending
+h10_m15,time,time/h10_m15.mp3,השעה עשר וחמש עשרה דקות.,pending
+h10_m16,time,time/h10_m16.mp3,השעה עשר ושש עשרה דקות.,pending
+h10_m17,time,time/h10_m17.mp3,השעה עשר ושבע עשרה דקות.,pending
+h10_m18,time,time/h10_m18.mp3,השעה עשר ושמונה עשרה דקות.,pending
+h10_m19,time,time/h10_m19.mp3,השעה עשר ותשע עשרה דקות.,pending
+h10_m20,time,time/h10_m20.mp3,השעה עשר ועשרים דקות.,pending
+h10_m21,time,time/h10_m21.mp3,השעה עשר ועשרים ואחת דקות.,pending
+h10_m22,time,time/h10_m22.mp3,השעה עשר ועשרים ושתיים דקות.,pending
+h10_m23,time,time/h10_m23.mp3,השעה עשר ועשרים ושלוש דקות.,pending
+h10_m24,time,time/h10_m24.mp3,השעה עשר ועשרים וארבע דקות.,pending
+h10_m25,time,time/h10_m25.mp3,השעה עשר ועשרים וחמש דקות.,pending
+h10_m26,time,time/h10_m26.mp3,השעה עשר ועשרים ושש דקות.,pending
+h10_m27,time,time/h10_m27.mp3,השעה עשר ועשרים ושבע דקות.,pending
+h10_m28,time,time/h10_m28.mp3,השעה עשר ועשרים ושמונה דקות.,pending
+h10_m29,time,time/h10_m29.mp3,השעה עשר ועשרים ותשע דקות.,pending
+h10_m30,time,time/h10_m30.mp3,השעה עשר ושלושים דקות.,pending
+h10_m31,time,time/h10_m31.mp3,השעה עשר ושלושים ואחת דקות.,pending
+h10_m32,time,time/h10_m32.mp3,השעה עשר ושלושים ושתיים דקות.,pending
+h10_m33,time,time/h10_m33.mp3,השעה עשר ושלושים ושלוש דקות.,pending
+h10_m34,time,time/h10_m34.mp3,השעה עשר ושלושים וארבע דקות.,pending
+h10_m35,time,time/h10_m35.mp3,השעה עשר ושלושים וחמש דקות.,pending
+h10_m36,time,time/h10_m36.mp3,השעה עשר ושלושים ושש דקות.,pending
+h10_m37,time,time/h10_m37.mp3,השעה עשר ושלושים ושבע דקות.,pending
+h10_m38,time,time/h10_m38.mp3,השעה עשר ושלושים ושמונה דקות.,pending
+h10_m39,time,time/h10_m39.mp3,השעה עשר ושלושים ותשע דקות.,pending
+h10_m40,time,time/h10_m40.mp3,השעה עשר וארבעים דקות.,pending
+h10_m41,time,time/h10_m41.mp3,השעה עשר וארבעים ואחת דקות.,pending
+h10_m42,time,time/h10_m42.mp3,השעה עשר וארבעים ושתיים דקות.,pending
+h10_m43,time,time/h10_m43.mp3,השעה עשר וארבעים ושלוש דקות.,pending
+h10_m44,time,time/h10_m44.mp3,השעה עשר וארבעים וארבע דקות.,pending
+h10_m45,time,time/h10_m45.mp3,השעה עשר וארבעים וחמש דקות.,pending
+h10_m46,time,time/h10_m46.mp3,השעה עשר וארבעים ושש דקות.,pending
+h10_m47,time,time/h10_m47.mp3,השעה עשר וארבעים ושבע דקות.,pending
+h10_m48,time,time/h10_m48.mp3,השעה עשר וארבעים ושמונה דקות.,pending
+h10_m49,time,time/h10_m49.mp3,השעה עשר וארבעים ותשע דקות.,pending
+h10_m50,time,time/h10_m50.mp3,השעה עשר וחמישים דקות.,pending
+h10_m51,time,time/h10_m51.mp3,השעה עשר וחמישים ואחת דקות.,pending
+h10_m52,time,time/h10_m52.mp3,השעה עשר וחמישים ושתיים דקות.,pending
+h10_m53,time,time/h10_m53.mp3,השעה עשר וחמישים ושלוש דקות.,pending
+h10_m54,time,time/h10_m54.mp3,השעה עשר וחמישים וארבע דקות.,pending
+h10_m55,time,time/h10_m55.mp3,השעה עשר וחמישים וחמש דקות.,pending
+h10_m56,time,time/h10_m56.mp3,השעה עשר וחמישים ושש דקות.,pending
+h10_m57,time,time/h10_m57.mp3,השעה עשר וחמישים ושבע דקות.,pending
+h10_m58,time,time/h10_m58.mp3,השעה עשר וחמישים ושמונה דקות.,pending
+h10_m59,time,time/h10_m59.mp3,השעה עשר וחמישים ותשע דקות.,pending
+h11_m00,time,time/h11_m00.mp3,השעה אחת עשרה.,pending
+h11_m01,time,time/h11_m01.mp3,השעה אחת עשרה ודקה אחת.,pending
+h11_m02,time,time/h11_m02.mp3,השעה אחת עשרה ושתי דקות.,pending
+h11_m03,time,time/h11_m03.mp3,השעה אחת עשרה ושלוש דקות.,pending
+h11_m04,time,time/h11_m04.mp3,השעה אחת עשרה וארבע דקות.,pending
+h11_m05,time,time/h11_m05.mp3,השעה אחת עשרה וחמש דקות.,pending
+h11_m06,time,time/h11_m06.mp3,השעה אחת עשרה ושש דקות.,pending
+h11_m07,time,time/h11_m07.mp3,השעה אחת עשרה ושבע דקות.,pending
+h11_m08,time,time/h11_m08.mp3,השעה אחת עשרה ושמונה דקות.,pending
+h11_m09,time,time/h11_m09.mp3,השעה אחת עשרה ותשע דקות.,pending
+h11_m10,time,time/h11_m10.mp3,השעה אחת עשרה ועשר דקות.,pending
+h11_m11,time,time/h11_m11.mp3,השעה אחת עשרה ואחת עשרה דקות.,pending
+h11_m12,time,time/h11_m12.mp3,השעה אחת עשרה ושתים עשרה דקות.,pending
+h11_m13,time,time/h11_m13.mp3,השעה אחת עשרה ושלוש עשרה דקות.,pending
+h11_m14,time,time/h11_m14.mp3,השעה אחת עשרה וארבע עשרה דקות.,pending
+h11_m15,time,time/h11_m15.mp3,השעה אחת עשרה וחמש עשרה דקות.,pending
+h11_m16,time,time/h11_m16.mp3,השעה אחת עשרה ושש עשרה דקות.,pending
+h11_m17,time,time/h11_m17.mp3,השעה אחת עשרה ושבע עשרה דקות.,pending
+h11_m18,time,time/h11_m18.mp3,השעה אחת עשרה ושמונה עשרה דקות.,pending
+h11_m19,time,time/h11_m19.mp3,השעה אחת עשרה ותשע עשרה דקות.,pending
+h11_m20,time,time/h11_m20.mp3,השעה אחת עשרה ועשרים דקות.,pending
+h11_m21,time,time/h11_m21.mp3,השעה אחת עשרה ועשרים ואחת דקות.,pending
+h11_m22,time,time/h11_m22.mp3,השעה אחת עשרה ועשרים ושתיים דקות.,pending
+h11_m23,time,time/h11_m23.mp3,השעה אחת עשרה ועשרים ושלוש דקות.,pending
+h11_m24,time,time/h11_m24.mp3,השעה אחת עשרה ועשרים וארבע דקות.,pending
+h11_m25,time,time/h11_m25.mp3,השעה אחת עשרה ועשרים וחמש דקות.,pending
+h11_m26,time,time/h11_m26.mp3,השעה אחת עשרה ועשרים ושש דקות.,pending
+h11_m27,time,time/h11_m27.mp3,השעה אחת עשרה ועשרים ושבע דקות.,pending
+h11_m28,time,time/h11_m28.mp3,השעה אחת עשרה ועשרים ושמונה דקות.,pending
+h11_m29,time,time/h11_m29.mp3,השעה אחת עשרה ועשרים ותשע דקות.,pending
+h11_m30,time,time/h11_m30.mp3,השעה אחת עשרה ושלושים דקות.,pending
+h11_m31,time,time/h11_m31.mp3,השעה אחת עשרה ושלושים ואחת דקות.,pending
+h11_m32,time,time/h11_m32.mp3,השעה אחת עשרה ושלושים ושתיים דקות.,pending
+h11_m33,time,time/h11_m33.mp3,השעה אחת עשרה ושלושים ושלוש דקות.,pending
+h11_m34,time,time/h11_m34.mp3,השעה אחת עשרה ושלושים וארבע דקות.,pending
+h11_m35,time,time/h11_m35.mp3,השעה אחת עשרה ושלושים וחמש דקות.,pending
+h11_m36,time,time/h11_m36.mp3,השעה אחת עשרה ושלושים ושש דקות.,pending
+h11_m37,time,time/h11_m37.mp3,השעה אחת עשרה ושלושים ושבע דקות.,pending
+h11_m38,time,time/h11_m38.mp3,השעה אחת עשרה ושלושים ושמונה דקות.,pending
+h11_m39,time,time/h11_m39.mp3,השעה אחת עשרה ושלושים ותשע דקות.,pending
+h11_m40,time,time/h11_m40.mp3,השעה אחת עשרה וארבעים דקות.,pending
+h11_m41,time,time/h11_m41.mp3,השעה אחת עשרה וארבעים ואחת דקות.,pending
+h11_m42,time,time/h11_m42.mp3,השעה אחת עשרה וארבעים ושתיים דקות.,pending
+h11_m43,time,time/h11_m43.mp3,השעה אחת עשרה וארבעים ושלוש דקות.,pending
+h11_m44,time,time/h11_m44.mp3,השעה אחת עשרה וארבעים וארבע דקות.,pending
+h11_m45,time,time/h11_m45.mp3,השעה אחת עשרה וארבעים וחמש דקות.,pending
+h11_m46,time,time/h11_m46.mp3,השעה אחת עשרה וארבעים ושש דקות.,pending
+h11_m47,time,time/h11_m47.mp3,השעה אחת עשרה וארבעים ושבע דקות.,pending
+h11_m48,time,time/h11_m48.mp3,השעה אחת עשרה וארבעים ושמונה דקות.,pending
+h11_m49,time,time/h11_m49.mp3,השעה אחת עשרה וארבעים ותשע דקות.,pending
+h11_m50,time,time/h11_m50.mp3,השעה אחת עשרה וחמישים דקות.,pending
+h11_m51,time,time/h11_m51.mp3,השעה אחת עשרה וחמישים ואחת דקות.,pending
+h11_m52,time,time/h11_m52.mp3,השעה אחת עשרה וחמישים ושתיים דקות.,pending
+h11_m53,time,time/h11_m53.mp3,השעה אחת עשרה וחמישים ושלוש דקות.,pending
+h11_m54,time,time/h11_m54.mp3,השעה אחת עשרה וחמישים וארבע דקות.,pending
+h11_m55,time,time/h11_m55.mp3,השעה אחת עשרה וחמישים וחמש דקות.,pending
+h11_m56,time,time/h11_m56.mp3,השעה אחת עשרה וחמישים ושש דקות.,pending
+h11_m57,time,time/h11_m57.mp3,השעה אחת עשרה וחמישים ושבע דקות.,pending
+h11_m58,time,time/h11_m58.mp3,השעה אחת עשרה וחמישים ושמונה דקות.,pending
+h11_m59,time,time/h11_m59.mp3,השעה אחת עשרה וחמישים ותשע דקות.,pending
+h12_m00,time,time/h12_m00.mp3,השעה שתים עשרה.,pending
+h12_m01,time,time/h12_m01.mp3,השעה שתים עשרה ודקה אחת.,pending
+h12_m02,time,time/h12_m02.mp3,השעה שתים עשרה ושתי דקות.,pending
+h12_m03,time,time/h12_m03.mp3,השעה שתים עשרה ושלוש דקות.,pending
+h12_m04,time,time/h12_m04.mp3,השעה שתים עשרה וארבע דקות.,pending
+h12_m05,time,time/h12_m05.mp3,השעה שתים עשרה וחמש דקות.,pending
+h12_m06,time,time/h12_m06.mp3,השעה שתים עשרה ושש דקות.,pending
+h12_m07,time,time/h12_m07.mp3,השעה שתים עשרה ושבע דקות.,pending
+h12_m08,time,time/h12_m08.mp3,השעה שתים עשרה ושמונה דקות.,pending
+h12_m09,time,time/h12_m09.mp3,השעה שתים עשרה ותשע דקות.,pending
+h12_m10,time,time/h12_m10.mp3,השעה שתים עשרה ועשר דקות.,pending
+h12_m11,time,time/h12_m11.mp3,השעה שתים עשרה ואחת עשרה דקות.,pending
+h12_m12,time,time/h12_m12.mp3,השעה שתים עשרה ושתים עשרה דקות.,pending
+h12_m13,time,time/h12_m13.mp3,השעה שתים עשרה ושלוש עשרה דקות.,pending
+h12_m14,time,time/h12_m14.mp3,השעה שתים עשרה וארבע עשרה דקות.,pending
+h12_m15,time,time/h12_m15.mp3,השעה שתים עשרה וחמש עשרה דקות.,pending
+h12_m16,time,time/h12_m16.mp3,השעה שתים עשרה ושש עשרה דקות.,pending
+h12_m17,time,time/h12_m17.mp3,השעה שתים עשרה ושבע עשרה דקות.,pending
+h12_m18,time,time/h12_m18.mp3,השעה שתים עשרה ושמונה עשרה דקות.,pending
+h12_m19,time,time/h12_m19.mp3,השעה שתים עשרה ותשע עשרה דקות.,pending
+h12_m20,time,time/h12_m20.mp3,השעה שתים עשרה ועשרים דקות.,pending
+h12_m21,time,time/h12_m21.mp3,השעה שתים עשרה ועשרים ואחת דקות.,pending
+h12_m22,time,time/h12_m22.mp3,השעה שתים עשרה ועשרים ושתיים דקות.,pending
+h12_m23,time,time/h12_m23.mp3,השעה שתים עשרה ועשרים ושלוש דקות.,pending
+h12_m24,time,time/h12_m24.mp3,השעה שתים עשרה ועשרים וארבע דקות.,pending
+h12_m25,time,time/h12_m25.mp3,השעה שתים עשרה ועשרים וחמש דקות.,pending
+h12_m26,time,time/h12_m26.mp3,השעה שתים עשרה ועשרים ושש דקות.,pending
+h12_m27,time,time/h12_m27.mp3,השעה שתים עשרה ועשרים ושבע דקות.,pending
+h12_m28,time,time/h12_m28.mp3,השעה שתים עשרה ועשרים ושמונה דקות.,pending
+h12_m29,time,time/h12_m29.mp3,השעה שתים עשרה ועשרים ותשע דקות.,pending
+h12_m30,time,time/h12_m30.mp3,השעה שתים עשרה ושלושים דקות.,pending
+h12_m31,time,time/h12_m31.mp3,השעה שתים עשרה ושלושים ואחת דקות.,pending
+h12_m32,time,time/h12_m32.mp3,השעה שתים עשרה ושלושים ושתיים דקות.,pending
+h12_m33,time,time/h12_m33.mp3,השעה שתים עשרה ושלושים ושלוש דקות.,pending
+h12_m34,time,time/h12_m34.mp3,השעה שתים עשרה ושלושים וארבע דקות.,pending
+h12_m35,time,time/h12_m35.mp3,השעה שתים עשרה ושלושים וחמש דקות.,pending
+h12_m36,time,time/h12_m36.mp3,השעה שתים עשרה ושלושים ושש דקות.,pending
+h12_m37,time,time/h12_m37.mp3,השעה שתים עשרה ושלושים ושבע דקות.,pending
+h12_m38,time,time/h12_m38.mp3,השעה שתים עשרה ושלושים ושמונה דקות.,pending
+h12_m39,time,time/h12_m39.mp3,השעה שתים עשרה ושלושים ותשע דקות.,pending
+h12_m40,time,time/h12_m40.mp3,השעה שתים עשרה וארבעים דקות.,pending
+h12_m41,time,time/h12_m41.mp3,השעה שתים עשרה וארבעים ואחת דקות.,pending
+h12_m42,time,time/h12_m42.mp3,השעה שתים עשרה וארבעים ושתיים דקות.,pending
+h12_m43,time,time/h12_m43.mp3,השעה שתים עשרה וארבעים ושלוש דקות.,pending
+h12_m44,time,time/h12_m44.mp3,השעה שתים עשרה וארבעים וארבע דקות.,pending
+h12_m45,time,time/h12_m45.mp3,השעה שתים עשרה וארבעים וחמש דקות.,pending
+h12_m46,time,time/h12_m46.mp3,השעה שתים עשרה וארבעים ושש דקות.,pending
+h12_m47,time,time/h12_m47.mp3,השעה שתים עשרה וארבעים ושבע דקות.,pending
+h12_m48,time,time/h12_m48.mp3,השעה שתים עשרה וארבעים ושמונה דקות.,pending
+h12_m49,time,time/h12_m49.mp3,השעה שתים עשרה וארבעים ותשע דקות.,pending
+h12_m50,time,time/h12_m50.mp3,השעה שתים עשרה וחמישים דקות.,pending
+h12_m51,time,time/h12_m51.mp3,השעה שתים עשרה וחמישים ואחת דקות.,pending
+h12_m52,time,time/h12_m52.mp3,השעה שתים עשרה וחמישים ושתיים דקות.,pending
+h12_m53,time,time/h12_m53.mp3,השעה שתים עשרה וחמישים ושלוש דקות.,pending
+h12_m54,time,time/h12_m54.mp3,השעה שתים עשרה וחמישים וארבע דקות.,pending
+h12_m55,time,time/h12_m55.mp3,השעה שתים עשרה וחמישים וחמש דקות.,pending
+h12_m56,time,time/h12_m56.mp3,השעה שתים עשרה וחמישים ושש דקות.,pending
+h12_m57,time,time/h12_m57.mp3,השעה שתים עשרה וחמישים ושבע דקות.,pending
+h12_m58,time,time/h12_m58.mp3,השעה שתים עשרה וחמישים ושמונה דקות.,pending
+h12_m59,time,time/h12_m59.mp3,השעה שתים עשרה וחמישים ותשע דקות.,pending

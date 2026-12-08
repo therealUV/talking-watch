@@ -1,0 +1,12 @@
+vendor/
+.env
+**/.env
+watch-voice/raw/
+watch-voice/samples/
+watch-voice/qa/spotcheck/
+__pycache__/
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+.DS_Store
