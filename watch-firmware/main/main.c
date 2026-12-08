@@ -110,7 +110,7 @@ static void color_test(void)
 {
     const uint32_t colors[] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFFFF, 0x7C3AED, 0x000000};
     for (size_t i = 0; i < sizeof colors / sizeof colors[0]; i++) {
-        bsp_display_lock(0);
+        bsp_display_lock(UINT32_MAX);
         lv_obj_set_style_bg_color(lv_screen_active(), lv_color_hex(colors[i]), 0);
         bsp_display_unlock();
         vTaskDelay(pdMS_TO_TICKS(700));
@@ -119,7 +119,7 @@ static void color_test(void)
 
 static void build_test_screen(void)
 {
-    bsp_display_lock(0);
+    bsp_display_lock(UINT32_MAX);
     lv_obj_t *scr = lv_screen_active();
     lv_obj_set_style_bg_color(scr, lv_color_black(), 0);
     lv_obj_remove_flag(scr, LV_OBJ_FLAG_SCROLLABLE);
@@ -189,7 +189,7 @@ static void status_task(void *arg)
             snprintf(buf, sizeof buf, "BAT %d%% %umV %s\nRTC: %s\nIMU: %s\ntap = beep", st.percent, st.battery_mv,
                      st.charging ? "CHG" : (st.usb_present ? "USB" : ""), s_rtc_present ? "yes" : "no",
                      s_imu_ok ? "ok" : "FAIL");
-            bsp_display_lock(0);
+            bsp_display_lock(UINT32_MAX);
             lv_label_set_text(s_info, buf);
             bsp_display_unlock();
         }
