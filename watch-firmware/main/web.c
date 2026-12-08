@@ -7,6 +7,7 @@
 #include "app.h"
 #include "cJSON.h"
 #include "esp_log.h"
+#include "eventlog.h"
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "sched_store.h"
@@ -118,12 +119,14 @@ static esp_err_t index_get(httpd_req_t *req)
 // task pictures for the parent page: /icons/<name>.svg from LittleFS (same art as the watch)
 static esp_err_t icon_get(httpd_req_t *req)
 {
-    const char *name = req->uri + strlen("/icons/");
-    if (strlen(name) > 40 || strstr(name, "..") || strchr(name, '/')) {
+    // /icons/<name>.svg or /stickers/<name>.svg -> /fs/www/<dir>/<name>.svg
+    const char *dir = strncmp(req->uri, "/icons/", 7) == 0 ? "icons" : "stickers";
+    const char *name = req->uri + strlen(dir) + 2;
+    if (strlen(name) > 40 || strstr(name, "..") || strchr(name, '/') || strchr(name, '?')) {
         return httpd_resp_send_404(req);
     }
-    char path[80];
-    snprintf(path, sizeof path, FS_ROOT "/www/icons/%s", name);
+    char path[96];
+    snprintf(path, sizeof path, FS_ROOT "/www/%s/%s", dir, name);
     FILE *f = fopen(path, "rb");
     if (!f) {
         return httpd_resp_send_404(req);
@@ -302,11 +305,49 @@ static esp_err_t preview_post(httpd_req_t *req)
     return httpd_resp_sendstr(req, "{\"ok\":true}");
 }
 
+// history newest first + sticker collection
+static esp_err_t log_get(httpd_req_t *req)
+{
+    if (!authed(req)) {
+        return ESP_OK;
+    }
+    evlog_t *e = malloc(sizeof(evlog_t) * EVLOG_MAX);
+    int n = e ? evlog_get(e, EVLOG_MAX) : 0;
+    static const char *const out_names[] = {"done", "skipped", "missed"};
+    cJSON *root = cJSON_CreateObject();
+    cJSON *arr = cJSON_AddArrayToObject(root, "events");
+    for (int i = 0; i < n; i++) {
+        const task_info_t *t = taskdb_get(e[i].task);
+        cJSON *o = cJSON_CreateObject();
+        cJSON_AddNumberToObject(o, "scheduled", (double)e[i].scheduled);
+        cJSON_AddNumberToObject(o, "at", (double)e[i].at);
+        cJSON_AddStringToObject(o, "task", t ? t->id : "?");
+        cJSON_AddStringToObject(o, "outcome", e[i].outcome < 3 ? out_names[e[i].outcome] : "?");
+        if (e[i].sticker < STICKER_COUNT) {
+            cJSON_AddStringToObject(o, "sticker", STICKER_NAMES[e[i].sticker]);
+        }
+        cJSON_AddItemToArray(arr, o);
+    }
+    free(e);
+    uint16_t counts[STICKER_COUNT];
+    app_sticker_counts(counts);
+    cJSON *st = cJSON_AddArrayToObject(root, "stickers");
+    for (int i = 0; i < STICKER_COUNT; i++) {
+        cJSON *o = cJSON_CreateObject();
+        cJSON_AddStringToObject(o, "name", STICKER_NAMES[i]);
+        cJSON_AddNumberToObject(o, "count", counts[i]);
+        cJSON_AddItemToArray(st, o);
+    }
+    return send_json(req, root);
+}
+
 void web_register(httpd_handle_t server)
 {
     const httpd_uri_t uris[] = {
         {.uri = "/", .method = HTTP_GET, .handler = index_get},
         {.uri = "/icons/*", .method = HTTP_GET, .handler = icon_get},
+        {.uri = "/stickers/*", .method = HTTP_GET, .handler = icon_get},
+        {.uri = "/api/log", .method = HTTP_GET, .handler = log_get},
         {.uri = "/api/login", .method = HTTP_POST, .handler = login_post},
         {.uri = "/api/tasks", .method = HTTP_GET, .handler = tasks_get},
         {.uri = "/api/schedule", .method = HTTP_GET, .handler = schedule_get},

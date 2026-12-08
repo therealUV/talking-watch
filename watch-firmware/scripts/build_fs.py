@@ -38,6 +38,7 @@ def main():
     n_img = copy_tree(FW / "assets" / "img", OUT / "img")
     n_www = copy_tree(FW / "www", OUT / "www")
     n_www += copy_tree(FW / "assets" / "svg" / "icons", OUT / "www" / "icons", "*.svg")  # parent page pictures
+    n_www += copy_tree(FW / "assets" / "svg" / "stickers", OUT / "www" / "stickers", "*.svg")
     missing = [f"time/h{h:02d}_m{m:02d}.mp3" for h in range(1, 13) for m in range(60)
                if not (OUT / "audio" / f"time/h{h:02d}_m{m:02d}.mp3").exists()]
     missing += [f"task/{t['id']}_{k}.mp3" for t in tasks["tasks"] for k in ("soon", "now")

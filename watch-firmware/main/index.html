@@ -51,6 +51,16 @@ dialog::backdrop{background:#000a}
 #login{max-width:340px;margin:60px auto;text-align:center}
 #pin{font-size:32px;text-align:center;letter-spacing:12px;direction:ltr}
 .hidden{display:none!important}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.stk div{position:relative;aspect-ratio:1;background:var(--bg);border-radius:50%;display:grid;place-items:center}
+.stk img{width:78%;height:78%}
+.stk .none img{opacity:.12;filter:grayscale(1)}
+.stk b{position:absolute;bottom:-2px;left:-2px;background:var(--gold);color:#1b1826;border-radius:10px;font-size:12px;padding:0 5px}
+.ev{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev img{width:36px;height:36px}
+.tag{font-size:13px;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.t-done{background:#14532d;color:#86efac}.t-skipped{background:#3f3a4d;color:#ddd6fe}.t-missed{background:#4c1d1d;color:#fca5a5}
 </style>
 </head>
 <body>
@@ -66,6 +76,7 @@ dialog::backdrop{background:#000a}
   <div id="stat"></div>
   <nav>
     <button data-tab="tasks" class="on">משימות</button>
+    <button data-tab="log">יומן</button>
     <button data-tab="settings">הגדרות</button>
   </nav>
   <main>
@@ -73,6 +84,11 @@ dialog::backdrop{background:#000a}
       <div id="warns"></div>
       <div id="list"></div>
       <button class="btn sec full" id="add">+ הוספת משימה</button>
+    </section>
+    <section id="log" class="hidden">
+      <div class="card"><div class="row"><b class="grow">המדבקות שלה</b><span class="mut" id="stkn"></span></div>
+        <div class="stk" id="stk"></div></div>
+      <div id="days"></div>
     </section>
     <section id="settings" class="hidden">
       <div class="card">
@@ -266,6 +282,36 @@ async function status() {
   } catch (e) {}
 }
 
+const OUT = {done: "סיימה", skipped: "דילגה", missed: "פספסה"};
+const hm = t => new Date(t * 1000).toLocaleTimeString("he-IL", {hour: "2-digit", minute: "2-digit", hour12: false});
+
+async function loadLog() {
+  let d;
+  try { d = await api("/api/log"); } catch (e) { return; }
+  const have = d.stickers.filter(s => s.count > 0).length;
+  $("stkn").textContent = `${have} מתוך ${d.stickers.length}`;
+  $("stk").replaceChildren(...d.stickers.map(s => el("div", {class: s.count ? "" : "none"},
+    el("img", {src: "/stickers/" + s.name + ".svg", alt: ""}), s.count > 1 ? el("b", {}, "×" + s.count) : null)));
+  const byDay = new Map();
+  for (const e of d.events) {
+    const k = new Date(e.scheduled * 1000).toLocaleDateString("he-IL", {weekday: "long", day: "numeric", month: "numeric"});
+    if (!byDay.has(k)) byDay.set(k, []);
+    byDay.get(k).push(e);
+  }
+  const box = $("days"); box.replaceChildren();
+  if (!d.events.length) box.append(el("p", {class: "mut"}, "עדיין אין היסטוריה. היא תופיע כאן אחרי המשימה הראשונה."));
+  for (const [day, evs] of byDay) {
+    const done = evs.filter(e => e.outcome === "done").length;
+    box.append(el("div", {class: "card"},
+      el("div", {class: "row"}, el("b", {class: "grow"}, day), el("span", {class: "mut"}, `${done} מתוך ${evs.length} הושלמו`)),
+      ...evs.map(e => { const t = taskOf(e.task); return el("div", {class: "ev"},
+        el("img", {src: "/icons/" + t.icon + ".svg", alt: ""}),
+        el("div", {class: "grow"}, el("div", {}, t.he), el("div", {class: "mut"}, "מתוכנן " + hm(e.scheduled) + (e.outcome !== "missed" ? " · בפועל " + hm(e.at) : ""))),
+        e.sticker ? el("img", {src: "/stickers/" + e.sticker + ".svg", alt: ""}) : null,
+        el("span", {class: "tag t-" + e.outcome}, OUT[e.outcome] || e.outcome)); })));
+  }
+}
+
 async function loadSettings() {
   const s = await api("/api/settings");
   $("vol").value = s.volume; $("volv").textContent = s.volume;
@@ -283,7 +329,8 @@ $("pin").addEventListener("keyup", e => { if (e.key === "Enter" || $("pin").valu
 $("logout").onclick = () => { sessionStorage.removeItem("tok"); token = ""; location.reload(); };
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  for (const s of ["tasks", "settings"]) $(s).classList.toggle("hidden", s !== b.dataset.tab);
+  for (const s of ["tasks", "log", "settings"]) $(s).classList.toggle("hidden", s !== b.dataset.tab);
+  if (b.dataset.tab === "log") loadLog();
 });
 $("add").onclick = () => edit(-1);
 $("dok").onclick = dialogOk;

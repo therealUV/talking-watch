@@ -9,6 +9,7 @@
 #include "board.h"
 #include "clip_name.h"
 #include "esp_log.h"
+#include "eventlog.h"
 #include "esp_random.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -127,8 +128,12 @@ static void on_sched_event(const sched_event_t *ev, void *ctx)
     static const char *const names[] = {"DONE", "SKIPPED", "MISSED"};
     const task_info_t *t = taskdb_get(ev->task);
     ESP_LOGI(TAG, "outcome %s: %s (entry %d)", names[ev->outcome], t ? t->id : "?", ev->entry_id);
+    if (ev->outcome != SCHED_OUT_DONE) {  // DONE is logged with its sticker by update_schedule()
+        evlog_add(&(evlog_t){ev->scheduled, ev->at, ev->task, ev->outcome, EVLOG_NO_STICKER});
+    }
     // only animate outcomes of the instance on screen (a catch-up after sleep is silent)
-    if (ev->entry_id == s_shown_entry && ev->scheduled == s_shown_start) {
+    if (ev->outcome == SCHED_OUT_DONE ||  // DONE always comes from the button on screen
+        (ev->entry_id == s_shown_entry && ev->scheduled == s_shown_start)) {
         s_pending_ev = *ev;
         s_pending = true;
     }
@@ -184,7 +189,9 @@ static void update_schedule(void)
         s_pending = false;
         sched_outcome_t o = s_pending_ev.outcome;
         if (o == SCHED_OUT_DONE) {
-            ui_show_done(stickers_award());
+            int k = stickers_award();
+            evlog_add(&(evlog_t){s_pending_ev.scheduled, s_pending_ev.at, s_pending_ev.task, SCHED_OUT_DONE, k});
+            ui_show_done(k);
             s_outcome_until_ms = now_ms() + 8000;
         } else if (o == SCHED_OUT_SKIPPED) {
             ui_show_skipped();
@@ -328,6 +335,7 @@ void app_start(settings_t *settings)
     ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip};
     ui_init(&cb);
     stickers_load();
+    evlog_load();
     show_clock_if_needed();
     xTaskCreatePinnedToCore(app_task, "app", 6144, NULL, 4, NULL, 0);
 }
@@ -422,4 +430,11 @@ void app_preview(const char *task_id, int kind)
     } else if (taskdb_find(task_id) >= 0) {
         say(false, task_id, kind == 2);
     }
+}
+
+void app_sticker_counts(uint16_t out[STICKER_COUNT])
+{
+    lock();
+    memcpy(out, s_stickers, sizeof s_stickers);
+    unlock();
 }
