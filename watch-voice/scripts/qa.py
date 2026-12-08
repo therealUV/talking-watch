@@ -145,6 +145,11 @@ def main():
                 heard = mlx_whisper.transcribe(str(DEV / o["path"]), language="he",
                                                path_or_hf_repo="mlx-community/whisper-large-v3-turbo")["text"]
                 ok = stt_match(o["text"], heard)
+                if not ok:  # Whisper often writes "1 20 3" as "21.23": retry, nudged towards number words
+                    heard = mlx_whisper.transcribe(str(DEV / o["path"]), language="he",
+                                                   path_or_hf_repo="mlx-community/whisper-large-v3-turbo",
+                                                   initial_prompt="השעה שתים עשרה וחמישים ושבע דקות. השעה שלוש ועשרים ואחת דקות.")["text"]
+                    ok = stt_match(o["text"], heard)
                 w.writerow([o["id"], o["text"], heard.strip(), "yes" if ok else "NO"])
                 if not ok:
                     stt_bad.append(o["id"])
