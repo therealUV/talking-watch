@@ -26,11 +26,9 @@
 
 static const char *TAG = "app";
 
-typedef enum { EV_TAP_CLOCK, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP } app_event_t;
+typedef enum { EV_TAP_CLOCK, EV_PWR_SHORT, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP } app_event_t;
 
-#define NIGHT_BRIGHTNESS 10   // %
-#define NIGHT_TAPS 3          // taps needed to hear the time in sleep mode
-#define NIGHT_TAP_WINDOW_MS 1500
+#define NIGHT_BRIGHTNESS 20   // %
 
 typedef enum { SHOW_NONE, SHOW_CLOCK, SHOW_NOW, SHOW_DOING, SHOW_OUTCOME } shown_t;
 
@@ -52,7 +50,6 @@ static bool s_night;
 // manual sleep switch: holds until the automatic window flips (e.g. "off" at 21:00 lasts until 07:00)
 static int s_night_override = -1;  // -1 none, 0 forced day, 1 forced night
 static bool s_night_override_auto;  // automatic value when the override was set
-static int64_t s_tap_times[NIGHT_TAPS];
 
 // outcome reported by the schedule callback (runs under s_mtx), shown by the app task
 static volatile bool s_pending;
@@ -193,22 +190,6 @@ static bool night_auto_now(void)
     return net_time_valid() && in_night(&tm);
 }
 
-// sleep mode: only NIGHT_TAPS quick taps in a row speak the time
-static bool tap_counts(void)
-{
-    if (!s_night) {
-        return true;
-    }
-    int64_t t = now_ms();
-    memmove(s_tap_times, s_tap_times + 1, sizeof s_tap_times - sizeof s_tap_times[0]);
-    s_tap_times[NIGHT_TAPS - 1] = t;
-    if (s_tap_times[0] && t - s_tap_times[0] <= NIGHT_TAP_WINDOW_MS) {
-        memset(s_tap_times, 0, sizeof s_tap_times);
-        return true;
-    }
-    return false;
-}
-
 static void update_schedule(void)
 {
     time_t now = time(NULL);
@@ -299,11 +280,12 @@ static void handle_event(app_event_t ev)
     }
     const task_info_t *t = taskdb_get(v.task);
     switch (ev) {
-    case EV_TAP_CLOCK:  // time, plus "soon ..." while a task is coming up
+    case EV_TAP_CLOCK:  // screen taps no longer speak (accidental taps at night / when picking the watch up)
         unlock();
-        if (tap_counts()) {
-            say(true, v.phase == SCHED_SOON && t ? t->id : NULL, false);
-        }
+        return;
+    case EV_PWR_SHORT:  // short press on the power button: time, plus "soon ..." / "now ..." for the current task
+        unlock();
+        say(true, (v.phase == SCHED_SOON || v.phase == SCHED_NOW) && t ? t->id : NULL, v.phase == SCHED_NOW);
         return;
     case EV_NIGHT_TOGGLE: {
         unlock();
@@ -328,8 +310,7 @@ static void handle_event(app_event_t ev)
         if (s_sched_ready && v.phase == SCHED_NOW) {
             sched_start_doing(&s_sched, now);
         }
-        unlock();
-        say(true, v.phase == SCHED_NOW && t ? t->id : NULL, true);
+        unlock();  // silent: the power button is the only way to make her speak
         break;
     case EV_DONE:
     case EV_SKIP:
@@ -366,8 +347,11 @@ static void app_task(void *arg)
 {
     int tick = 0;
     for (;;) {
-        if (board_poll_buttons() == BTN_BOOT_LONG) {
+        board_button_t btn = board_poll_buttons();
+        if (btn == BTN_BOOT_LONG) {
             request_setup_and_restart();
+        } else if (btn == BTN_PWR_SHORT) {
+            handle_event(EV_PWR_SHORT);
         }
         app_event_t ev;
         while (xQueueReceive(s_events, &ev, 0)) {

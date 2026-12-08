@@ -315,7 +315,7 @@ static void tap_time(lv_event_t *e)
 static void build_doing(const char *icon, int total_s)
 {
     lv_obj_t *scr = begin_screen(SCR_DOING);
-    lv_obj_add_event_cb(scr, tap_time, LV_EVENT_CLICKED, NULL);  // tap outside the buttons: hear the time
+    lv_obj_add_event_cb(scr, tap_time, LV_EVENT_CLICKED, NULL);  // tap outside the buttons: ignored by the app (the power button speaks the time)
     s_doing_total = total_s > 0 ? total_s : 1;
     s_ring = lv_arc_create(scr);
     lv_obj_set_size(s_ring, 452, 452);

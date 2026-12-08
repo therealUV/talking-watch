@@ -1,4 +1,4 @@
-// Talking watch for a child who can't read yet: tap -> a Hebrew voice says the time (and the next task).
+// Talking watch for a child who can't read yet: a short press on the power button -> a Hebrew voice says the time (and the next task).
 // Boot: NVS -> settings -> board -> filesystem -> audio -> display -> app (schedule + screens) -> network.
 #include "app.h"
 #include "audio.h"

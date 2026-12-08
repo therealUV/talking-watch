@@ -1,4 +1,4 @@
-// Watch behaviour: schedule -> screens, taps -> voice, outcomes -> stickers. Sound only ever follows a tap.
+// Watch behaviour: schedule -> screens, power button -> voice, outcomes -> stickers. Sound only ever follows a button press or tap.
 #pragma once
 #include <stdbool.h>
 
