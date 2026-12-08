@@ -22,6 +22,21 @@
 static const char *TAG = "app";
 static settings_t s_settings;
 
+// Parent page "test speak" (milestone 4 adds the PIN check). Plays a fixed task clip.
+static esp_err_t test_speak_get(httpd_req_t *req)
+{
+    const char *seq[] = {"task/brush_teeth_now.mp3"};
+    bool ok = audio_play(seq, 1);
+    httpd_resp_sendstr(req, ok ? "speaking" : "busy");
+    return ESP_OK;
+}
+
+static void http_ready(httpd_handle_t server)
+{
+    httpd_uri_t u = {.uri = "/api/test_speak", .method = HTTP_GET, .handler = test_speak_get};
+    httpd_register_uri_handler(server, &u);
+}
+
 static void speak_time(void)
 {
     if (!net_time_valid()) {
@@ -113,6 +128,7 @@ void app_main(void)
              (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024));
 
     bool setup = take_force_setup_flag();
+    net_set_http_ready_cb(http_ready);
     net_start(setup);
     ESP_LOGI(TAG, "net started, state %d", net_state());
     if (net_state() == NET_SETUP_AP) {
