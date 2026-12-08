@@ -140,10 +140,33 @@ static esp_err_t demo_get(httpd_req_t *req)
     return ESP_OK;
 }
 
+// GET /demo: big buttons for the demo screens (the result shows on the watch, not the phone)
+static const char DEMO_PAGE[] =
+    "<!doctype html><html lang=he dir=rtl><meta charset=utf-8>"
+    "<meta name=viewport content='width=device-width,initial-scale=1'><title>הדגמה</title>"
+    "<style>body{font-family:system-ui;background:#111;color:#eee;margin:16px}h1{font-size:22px}"
+    "button{display:block;width:100%;margin:8px 0;padding:16px;font-size:20px;border:0;border-radius:14px;"
+    "background:#7C3AED;color:#fff}button:active{background:#A78BFA}#s{color:#A78BFA;min-height:1.4em}</style>"
+    "<h1>הדגמת מסכי השעון</h1><p>התוצאה מופיעה על מסך השעון.</p><p id=s></p>"
+    "<button data-s=clock>שעון</button><button data-s=soon>עוד מעט (מברשת שיניים)</button>"
+    "<button data-s=now>עכשיו</button><button data-s=doing>בביצוע (טבעת)</button>"
+    "<button data-s=done>סיימה! (מתנה ומדבקה)</button><button data-s=skipped>דילגה</button>"
+    "<button data-s=missed>פספסה</button><button data-s=night>מצב לילה</button><button data-s=day>מצב יום</button>"
+    "<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>fetch('/api/demo?s='+b.dataset.s)"
+    ".then(()=>{document.getElementById('s').textContent='נשלח: '+b.textContent}))</script></html>";
+
+static esp_err_t demo_page_get(httpd_req_t *req)
+{
+    httpd_resp_set_type(req, "text/html; charset=utf-8");
+    return httpd_resp_send(req, DEMO_PAGE, HTTPD_RESP_USE_STRLEN);
+}
+
 static void http_ready(httpd_handle_t server)
 {
     httpd_uri_t u = {.uri = "/api/demo", .method = HTTP_GET, .handler = demo_get};
     httpd_register_uri_handler(server, &u);
+    httpd_uri_t p = {.uri = "/demo", .method = HTTP_GET, .handler = demo_page_get};
+    httpd_register_uri_handler(server, &p);
 }
 
 static void speak_time(void)
