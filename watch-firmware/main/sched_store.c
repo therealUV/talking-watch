@@ -7,6 +7,7 @@
 #include "cJSON.h"
 #include "esp_log.h"
 #include "nvs.h"
+#include "storage.h"
 #include "taskdb.h"
 
 static const char *TAG = "sched_store";
@@ -113,10 +114,8 @@ int sched_store_load(sched_entry_t *out, int max)
     nvs_handle_t h;
     size_t len = 0;
     int n = 0;
-    if (nvs_open("watch", NVS_READONLY, &h) != ESP_OK) {
-        return 0;
-    }
-    if (nvs_get_blob(h, "schedule", NULL, &len) == ESP_OK && len > 0) {
+    bool opened = nvs_open("watch", NVS_READONLY, &h) == ESP_OK;
+    if (opened && nvs_get_blob(h, "schedule", NULL, &len) == ESP_OK && len > 0) {
         char *buf = malloc(len + 1);
         if (buf && nvs_get_blob(h, "schedule", buf, &len) == ESP_OK) {
             buf[len] = 0;
@@ -129,7 +128,26 @@ int sched_store_load(sched_entry_t *out, int max)
         }
         free(buf);
     }
-    nvs_close(h);
+    if (opened) {
+        nvs_close(h);
+    }
+    if (n == 0) {  // one-time migration from the first milestone-4 build, which used LittleFS
+        FILE *f = fopen(FS_ROOT "/data/schedule.json", "rb");
+        if (f) {
+            char *buf = calloc(1, 8193);
+            size_t got = buf ? fread(buf, 1, 8192, f) : 0;
+            fclose(f);
+            char err[48];
+            n = got ? sched_store_parse(buf, out, max, err, sizeof err) : 0;
+            free(buf);
+            if (n > 0 && sched_store_save(out, n)) {
+                remove(FS_ROOT "/data/schedule.json");
+                ESP_LOGI(TAG, "migrated %d entries from LittleFS", n);
+            } else if (n < 0) {
+                n = 0;
+            }
+        }
+    }
     ESP_LOGI(TAG, "%d schedule entries", n);
     return n;
 }
