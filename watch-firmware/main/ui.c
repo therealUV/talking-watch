@@ -303,9 +303,17 @@ static void round_button(lv_obj_t *scr, lv_color_t c, const char *img, int x, vo
     lv_obj_add_event_cb(b, btn_event, LV_EVENT_CLICKED, cb);
 }
 
+static void tap_time(lv_event_t *e)
+{
+    if (s_cb.on_clock_tap) {
+        s_cb.on_clock_tap();
+    }
+}
+
 static void build_doing(const char *icon, int total_s)
 {
     lv_obj_t *scr = begin_screen(SCR_DOING);
+    lv_obj_add_event_cb(scr, tap_time, LV_EVENT_CLICKED, NULL);  // tap outside the buttons: hear the time
     s_doing_total = total_s > 0 ? total_s : 1;
     s_ring = lv_arc_create(scr);
     lv_obj_set_size(s_ring, 452, 452);

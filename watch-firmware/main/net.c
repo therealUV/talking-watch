@@ -223,6 +223,7 @@ static void on_connected(void)
     mdns_service_add(NULL, "_http", "_tcp", 80, NULL, 0);
 
     httpd_config_t hc = HTTPD_DEFAULT_CONFIG();
+    hc.stack_size = 8192;
     hc.max_uri_handlers = 24;
     hc.max_open_sockets = 7;
     hc.lru_purge_enable = true;

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>השעון המדבר</title>
+<style>
+:root{--bg:#0f0d15;--card:#1b1826;--line:#2c2740;--txt:#eeeaf7;--mut:#9d95b5;--pur:#7C3AED;--lav:#A78BFA;--pink:#F472B6;--gold:#FBBF24;--grn:#22C55E;--red:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:17px}
+header{padding:14px 16px 8px;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;flex:1}
+#stat{font-size:14px;color:var(--mut);padding:0 16px 8px}
+nav{display:flex;gap:6px;padding:0 12px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+nav button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px}
+nav button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+main{padding:0 12px 100px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}
+.ico{width:52px;height:52px;flex:none}
+.grow{flex:1;min-width:0}
+.time{font-size:26px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.name{font-size:17px}
+.mut{color:var(--mut);font-size:14px}
+.days{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.day{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:15px;padding:0}
+.day.on{background:var(--lav);color:#1b1826;border-color:var(--lav);font-weight:700}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--pur);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:17px}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.small{padding:7px 10px;font-size:14px}
+.btn.red{background:transparent;color:var(--red);border:1px solid var(--red)}
+.full{width:100%}
+input,select{font:inherit;background:#0f0d15;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+input[type=range]{padding:0;height:36px;accent-color:var(--lav)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--lav)}
+label{display:block;margin:12px 0 4px;color:var(--mut);font-size:15px}
+.warn{background:#3b2410;border:1px solid #7c4a12;color:#fcd9a8;border-radius:12px;padding:10px;margin:10px 0;font-size:15px}
+.err{color:#fca5a5;min-height:1.2em}
+.ok{color:#86efac}
+#bar{position:fixed;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,var(--bg) 30%);display:none}
+#bar .btn{width:100%;max-width:640px;display:block;margin:auto;background:var(--gold);color:#1b1826;font-weight:700}
+.taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.taskgrid button{background:var(--bg);border:2px solid var(--line);border-radius:14px;color:var(--txt);padding:8px 4px;font-size:13px}
+.taskgrid button.on{border-color:var(--gold)}
+.taskgrid img{width:48px;height:48px;display:block;margin:0 auto 4px}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(560px,94vw);padding:16px}
+dialog::backdrop{background:#000a}
+.grid2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.off{opacity:.45}
+#login{max-width:340px;margin:60px auto;text-align:center}
+#pin{font-size:32px;text-align:center;letter-spacing:12px;direction:ltr}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <h2>קוד הורים</h2>
+  <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password">
+  <p class="err" id="lerr"></p>
+  <button class="btn full" id="lbtn">כניסה</button>
+</div>
+
+<div id="app" class="hidden">
+  <header><h1>השעון המדבר</h1><button class="btn sec small" id="logout">יציאה</button></header>
+  <div id="stat"></div>
+  <nav>
+    <button data-tab="tasks" class="on">משימות</button>
+    <button data-tab="settings">הגדרות</button>
+  </nav>
+  <main>
+    <section id="tasks">
+      <div id="warns"></div>
+      <div id="list"></div>
+      <button class="btn sec full" id="add">+ הוספת משימה</button>
+    </section>
+    <section id="settings" class="hidden">
+      <div class="card">
+        <label>עוצמת קול: <b id="volv"></b></label>
+        <input type="range" id="vol" min="30" max="100" step="5">
+        <button class="btn sec small" id="voltest">🔊 השמעת השעה</button>
+        <label>בהירות מסך: <b id="brv"></b></label>
+        <input type="range" id="bright" min="10" max="100" step="5">
+        <label>מצב לילה מ־ / עד</label>
+        <div class="row"><input type="time" id="ns"><input type="time" id="ne"></div>
+        <label>עמעום מסך אחרי (שניות)</label>
+        <input type="number" id="dim" min="5" max="120">
+        <p></p>
+        <button class="btn full" id="ssave">שמירת הגדרות</button>
+        <p class="ok" id="smsg"></p>
+      </div>
+      <div class="card">
+        <label>קוד הורים חדש (4 ספרות)</label>
+        <input id="newpin" inputmode="numeric" maxlength="4" style="direction:ltr;text-align:center">
+        <p></p>
+        <button class="btn sec full" id="pinsave">החלפת קוד</button>
+        <p class="err" id="pmsg"></p>
+      </div>
+    </section>
+  </main>
+  <div id="bar"><button class="btn" id="save">שמירת לוח המשימות בשעון</button></div>
+</div>
+
+<dialog id="dlg">
+  <h3 id="dtitle">משימה</h3>
+  <div class="taskgrid" id="tgrid"></div>
+  <label>שעה</label>
+  <input type="time" id="dtime" required>
+  <label>ימים</label>
+  <div class="days" id="ddays"></div>
+  <div class="row" style="gap:6px;margin-top:6px">
+    <button class="btn sec small" data-preset="31">א׳–ה׳</button>
+    <button class="btn sec small" data-preset="96">שישי–שבת</button>
+    <button class="btn sec small" data-preset="127">כל יום</button>
+  </div>
+  <details style="margin-top:12px"><summary class="mut">זמנים מתקדמים</summary>
+    <div class="grid2">
+      <div><label>"עוד מעט" (דק׳ לפני)</label><input type="number" id="dwarn" min="0" max="60"></div>
+      <div><label>טבעת (דקות)</label><input type="number" id="ddur" min="1" max="60"></div>
+      <div><label>זמן לתגובה (דקות)</label><input type="number" id="dexp" min="1" max="120"></div>
+    </div>
+  </details>
+  <p class="err" id="derr"></p>
+  <div class="row">
+    <button class="btn grow" id="dok">אישור</button>
+    <button class="btn sec" id="dcancel">ביטול</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAYS = ["א","ב","ג","ד","ה","ו","ש"];   // bit0 = Sunday
+let token = sessionStorage.getItem("tok") || "";
+let tasks = [], entries = [], dirty = false, editing = -1, pick = null, pdays = 0;
+
+async function api(path, body) {
+  const opt = {headers: {"X-Token": token}};
+  if (body !== undefined) { opt.method = "POST"; opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(path, opt);
+  if (r.status === 401) { showLogin(); throw new Error("login"); }
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) e.append(k);
+  return e;
+}
+
+function showLogin() { $("app").classList.add("hidden"); $("login").classList.remove("hidden"); $("pin").focus(); }
+
+async function login() {
+  $("lerr").textContent = "";
+  try {
+    const r = await fetch("/api/login", {method: "POST", body: JSON.stringify({pin: $("pin").value})});
+    if (r.status === 403) { $("lerr").textContent = (await r.text()).includes("locked") ? "יותר מדי ניסיונות, נסו שוב בעוד דקה" : "קוד שגוי"; return; }
+    token = (await r.json()).token; sessionStorage.setItem("tok", token);
+    start();
+  } catch (e) { $("lerr").textContent = "אין חיבור לשעון"; }
+}
+
+async function start() {
+  try {
+    tasks = await api("/api/tasks");
+    entries = (await api("/api/schedule")).entries || [];
+  } catch (e) { return; }
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  dirty = false; render(); loadSettings(); status(); setInterval(status, 15000);
+}
+
+const taskOf = id => tasks.find(t => t.id === id) || {he: id, icon: "moon"};
+const mins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+
+function overlaps() {
+  const out = [], on = entries.filter(e => e.enabled);
+  for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) {
+    const a = on[i], b = on[j];
+    if (!(a.days & b.days)) continue;
+    const a0 = mins(a.time) - a.warn, a1 = mins(a.time) + a.expire, b0 = mins(b.time) - b.warn, b1 = mins(b.time) + b.expire;
+    if (a0 < b1 && b0 < a1) out.push(`"${taskOf(a.task).he}" (${a.time}) ו"${taskOf(b.task).he}" (${b.time}) חופפות. השנייה תחכה עד שהראשונה תסתיים.`);
+  }
+  return out;
+}
+
+function render() {
+  entries.sort((a, b) => mins(a.time) - mins(b.time));
+  const list = $("list"); list.replaceChildren();
+  if (!entries.length) list.append(el("p", {class: "mut"}, "עדיין אין משימות. הוסיפו את הראשונה."));
+  entries.forEach((e, i) => {
+    const t = taskOf(e.task);
+    const days = el("div", {class: "days"}, ...DAYS.map((d, k) => el("span", {class: "day" + (e.days & (1 << k) ? " on" : ""), style: "display:inline-grid;place-items:center"}, d)));
+    const sw = el("input", {type: "checkbox", onchange: ev => { e.enabled = ev.target.checked; touch(); }});
+    sw.checked = e.enabled;
+    list.append(el("div", {class: "card" + (e.enabled ? "" : " off")},
+      el("div", {class: "row"},
+        el("img", {class: "ico", src: "/icons/" + t.icon + ".svg", alt: ""}),
+        el("div", {class: "grow"}, el("div", {class: "time"}, e.time), el("div", {class: "name"}, t.he)),
+        sw),
+      days,
+      el("div", {class: "row", style: "margin-top:10px;flex-wrap:wrap;gap:6px"},
+        el("button", {class: "btn sec small", onclick: () => edit(i)}, "עריכה"),
+        el("button", {class: "btn sec small", onclick: () => api("/api/preview", {task: e.task, kind: "soon"})}, "🔊 עוד מעט"),
+        el("button", {class: "btn sec small", onclick: () => api("/api/preview", {task: e.task, kind: "now"})}, "🔊 עכשיו"),
+        el("button", {class: "btn red small", onclick: () => { if (confirm("למחוק את המשימה?")) { entries.splice(i, 1); touch(); } }}, "מחיקה"))));
+  });
+  const w = $("warns"); w.replaceChildren(...overlaps().map(t => el("div", {class: "warn"}, t)));
+  $("bar").style.display = dirty ? "block" : "none";
+}
+
+function touch() { dirty = true; render(); }
+
+function edit(i) {
+  editing = i;
+  const e = i >= 0 ? entries[i] : {task: tasks[0].id, time: "07:30", days: 31, warn: 10, duration: tasks[0].duration, expire: 30, enabled: true};
+  pick = e.task; pdays = e.days;
+  $("dtitle").textContent = i >= 0 ? "עריכת משימה" : "משימה חדשה";
+  $("dtime").value = e.time; $("dwarn").value = e.warn; $("ddur").value = e.duration; $("dexp").value = e.expire;
+  $("derr").textContent = "";
+  drawPick(); drawDays();
+  $("dlg").showModal();
+}
+
+function drawPick() {
+  $("tgrid").replaceChildren(...tasks.map(t => el("button", {class: t.id === pick ? "on" : "", onclick: ev => {
+    ev.preventDefault();
+    if (editing < 0 && pick !== t.id) $("ddur").value = t.duration;
+    pick = t.id; drawPick();
+  }}, el("img", {src: "/icons/" + t.icon + ".svg", alt: ""}), t.he)));
+}
+
+function drawDays() {
+  $("ddays").replaceChildren(...DAYS.map((d, k) => el("button", {class: "day" + (pdays & (1 << k) ? " on" : ""), onclick: ev => { ev.preventDefault(); pdays ^= 1 << k; drawDays(); }}, d)));
+}
+
+function dialogOk() {
+  const time = $("dtime").value, warn = +$("dwarn").value, dur = +$("ddur").value, exp = +$("dexp").value;
+  if (!/^\d\d:\d\d$/.test(time)) return $("derr").textContent = "בחרו שעה";
+  if (!pdays) return $("derr").textContent = "בחרו לפחות יום אחד";
+  if (!(warn >= 0 && warn <= 60 && dur >= 1 && dur <= 60 && exp >= 1 && exp <= 120)) return $("derr").textContent = "ערכי זמן לא תקינים";
+  const e = {task: pick, time, days: pdays, warn, duration: dur, expire: exp, enabled: true};
+  if (editing >= 0) { e.id = entries[editing].id; e.enabled = entries[editing].enabled; entries[editing] = e; }
+  else { e.id = Math.max(0, ...entries.map(x => x.id)) + 1; entries.push(e); }
+  $("dlg").close(); touch();
+}
+
+async function saveSchedule() {
+  try {
+    await api("/api/schedule", {version: 1, entries});
+    dirty = false; render();
+    $("save").textContent = "נשמר ✓"; setTimeout(() => $("save").textContent = "שמירת לוח המשימות בשעון", 1500);
+  } catch (e) { if (e.message !== "login") alert("השמירה נכשלה: " + e.message); }
+}
+
+async function status() {
+  try {
+    const s = await api("/api/status");
+    const ph = {idle: "", soon: " · עוד מעט: ", now: " · עכשיו: ", doing: " · בביצוע: "}[s.phase] || "";
+    const bat = s.battery != null ? ` · סוללה ${s.battery}%${s.charging ? " ⚡" : ""}` : "";
+    $("stat").textContent = (s.time_valid ? "שעה בשעון: " + s.time.slice(11) : "השעון עוד לא סנכרן שעה") + bat +
+      ph + (s.task ? taskOf(s.task).he : "") + ` · מדבקות: ${s.stickers}`;
+  } catch (e) {}
+}
+
+async function loadSettings() {
+  const s = await api("/api/settings");
+  $("vol").value = s.volume; $("volv").textContent = s.volume;
+  $("bright").value = s.brightness; $("brv").textContent = s.brightness;
+  $("ns").value = s.night_start; $("ne").value = s.night_end; $("dim").value = s.dim;
+}
+
+async function saveSettings(extra) {
+  await api("/api/settings", Object.assign({volume: +$("vol").value, brightness: +$("bright").value,
+    night_start: $("ns").value, night_end: $("ne").value, dim: +$("dim").value}, extra || {}));
+}
+
+$("lbtn").onclick = login;
+$("pin").addEventListener("keyup", e => { if (e.key === "Enter" || $("pin").value.length === 4) login(); });
+$("logout").onclick = () => { sessionStorage.removeItem("tok"); token = ""; location.reload(); };
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  for (const s of ["tasks", "settings"]) $(s).classList.toggle("hidden", s !== b.dataset.tab);
+});
+$("add").onclick = () => edit(-1);
+$("dok").onclick = dialogOk;
+$("dcancel").onclick = () => $("dlg").close();
+document.querySelectorAll("[data-preset]").forEach(b => b.onclick = ev => { ev.preventDefault(); pdays = +b.dataset.preset; drawDays(); });
+$("save").onclick = saveSchedule;
+$("vol").oninput = () => $("volv").textContent = $("vol").value;
+$("vol").onchange = async () => { await saveSettings(); api("/api/preview", {kind: "time"}); };
+$("voltest").onclick = () => api("/api/preview", {kind: "time"});
+$("bright").oninput = () => $("brv").textContent = $("bright").value;
+$("bright").onchange = () => saveSettings();
+$("ssave").onclick = async () => { try { await saveSettings(); $("smsg").textContent = "נשמר ✓"; setTimeout(() => $("smsg").textContent = "", 1500); } catch (e) {} };
+$("pinsave").onclick = async () => {
+  const p = $("newpin").value;
+  if (!/^\d{4}$/.test(p)) return $("pmsg").textContent = "4 ספרות בדיוק";
+  try { await saveSettings({new_pin: p}); $("pmsg").textContent = ""; $("newpin").value = ""; alert("הקוד הוחלף"); } catch (e) { $("pmsg").textContent = "נכשל"; }
+};
+window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+if (token) start(); else showLogin();
+</script>
+</body>
+</html>

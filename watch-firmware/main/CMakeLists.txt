@@ -1,9 +1,9 @@
 idf_component_register(
-    SRCS "main.c" "board.c" "audio.c" "storage.c" "net.c" "settings.c" "ui.c" "assets.c" "character.c"
+    SRCS "main.c" "board.c" "audio.c" "storage.c" "net.c" "settings.c" "ui.c" "assets.c" "character.c" "app.c" "web.c" "taskdb.c" "sched_store.c"
          "drivers/axp2101.c" "drivers/qmi8658.c"
          "fonts/font_baloo_150.c" "fonts/font_baloo_64.c" "fonts/font_baloo_44.c"
     INCLUDE_DIRS "."
-    EMBED_TXTFILES "setup_page.html"
+    EMBED_TXTFILES "setup_page.html" "index.html"
     REQUIRES core dns_server esp_driver_gpio esp_driver_i2c esp_psram spi_flash nvs_flash esp_wifi esp_netif
              esp_http_server esp_timer app_update json)
 
