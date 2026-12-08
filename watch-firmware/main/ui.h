@@ -11,6 +11,8 @@ typedef struct {
     void (*on_now_tap)(void);    // tap on the NOW screen: start the task
     void (*on_done)(void);       // ✓ on the DOING screen
     void (*on_skip)(void);       // ⏭ on the DOING screen
+    void (*on_night_toggle)(void);   // 🌙/☀ on the controls screen
+    void (*on_volume)(int delta);    // 🔉/🔊 on the controls screen
 } ui_callbacks_t;
 
 void ui_init(const ui_callbacks_t *cb);
@@ -26,6 +28,7 @@ void ui_update_doing(int remaining_s);
 void ui_show_done(int sticker);      // gift opens, reveals STICKER_NAMES[sticker]
 void ui_show_skipped(void);
 void ui_show_missed(const char *icon);
+// Swipe left on the clock opens the controls screen (sleep toggle, stickers, volume).
 void ui_set_sticker_counts(const uint8_t counts[STICKER_COUNT]);  // shown by swiping left on the clock
 
 void ui_update_clock(bool time_valid, int hour24, int minute);

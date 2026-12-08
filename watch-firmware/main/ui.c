@@ -22,11 +22,12 @@ LV_FONT_DECLARE(font_baloo_44);
 #define C_NIGHT   lv_color_hex(0x5B4B8A)
 #define C_SLOT    lv_color_hex(0x1E1B29)
 
-typedef enum { SCR_NONE, SCR_SETUP, SCR_CLOCK, SCR_NOW, SCR_DOING, SCR_DONE, SCR_SKIPPED, SCR_MISSED, SCR_STICKERS } scr_t;
+typedef enum { SCR_NONE, SCR_SETUP, SCR_CLOCK, SCR_NOW, SCR_DOING, SCR_DONE, SCR_SKIPPED, SCR_MISSED, SCR_STICKERS, SCR_CONTROLS } scr_t;
 
 static ui_callbacks_t s_cb;
 static scr_t s_kind;
 // widgets of the current screen (NULL when the screen has none)
+static lv_obj_t *s_night_img;
 static lv_obj_t *s_scr, *s_digits, *s_char, *s_batt_fill, *s_bolt, *s_ring, *s_badge;
 static lv_timer_t *s_scr_timer;
 static int s_doing_total = 1;
@@ -107,7 +108,7 @@ static lv_obj_t *begin_screen(scr_t kind)
         lv_timer_delete(s_scr_timer);
         s_scr_timer = NULL;
     }
-    s_digits = s_char = s_batt_fill = s_bolt = s_ring = s_badge = NULL;
+    s_digits = s_char = s_batt_fill = s_bolt = s_ring = s_badge = s_night_img = NULL;
     s_shown_h = s_shown_m = -1;
     s_kind = kind;
     lv_obj_t *scr = lv_obj_create(NULL);
@@ -169,6 +170,7 @@ static void battery(lv_obj_t *scr)
 // ------------------------------------------------------------------ clock
 
 static void show_stickers(void);
+static void show_controls(void);
 
 static void clock_event(lv_event_t *e)
 {
@@ -179,7 +181,7 @@ static void clock_event(lv_event_t *e)
         s_gesture = true;
         if (lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
             lv_indev_wait_release(lv_indev_active());
-            show_stickers();
+            show_controls();
         }
     } else if (code == LV_EVENT_CLICKED && !s_gesture && s_cb.on_clock_tap) {
         s_cb.on_clock_tap();
@@ -475,6 +477,85 @@ static void show_stickers(void)
     lv_timer_set_repeat_count(s_scr_timer, 1);
 }
 
+// ------------------------------------------------------------------ controls (no text: pictures only)
+
+static void controls_event(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_GESTURE && lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
+        lv_indev_wait_release(lv_indev_active());
+        build_clock();
+    } else if (code == LV_EVENT_PRESSED && s_scr_timer) {
+        lv_timer_reset(s_scr_timer);
+    }
+}
+
+static void ctrl_clicked(lv_event_t *e)
+{
+    intptr_t what = (intptr_t)lv_event_get_user_data(e);
+    if (s_scr_timer) {
+        lv_timer_reset(s_scr_timer);
+    }
+    if (what == 0 && s_cb.on_night_toggle) {
+        s_cb.on_night_toggle();  // the app calls ui_set_night(), which swaps the icon
+    } else if (what == 1) {
+        show_stickers();
+    } else if ((what == 2 || what == 3) && s_cb.on_volume) {
+        s_cb.on_volume(what == 2 ? -10 : 10);
+    }
+}
+
+static lv_obj_t *ctrl_button(lv_obj_t *scr, lv_color_t c, int x, int y, intptr_t what)
+{
+    lv_obj_t *b = circle(scr, 132, c);
+    lv_obj_add_flag(b, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(b, LV_OBJ_FLAG_GESTURE_BUBBLE);
+    lv_obj_set_style_transform_scale(b, 230, LV_STATE_PRESSED);
+    lv_obj_set_style_transform_pivot_x(b, 66, 0);
+    lv_obj_set_style_transform_pivot_y(b, 66, 0);
+    lv_obj_align(b, LV_ALIGN_CENTER, x, y);
+    lv_obj_add_event_cb(b, ctrl_clicked, LV_EVENT_CLICKED, (void *)what);
+    return b;
+}
+
+static lv_obj_t *symbol(lv_obj_t *parent, const char *sym)
+{
+    lv_obj_t *l = lv_label_create(parent);
+    lv_obj_set_style_text_font(l, &lv_font_montserrat_28, 0);
+    lv_obj_set_style_text_color(l, lv_color_white(), 0);
+    lv_obj_set_style_transform_scale(l, 400, 0);
+    lv_label_set_text(l, sym);
+    lv_obj_center(l);
+    return l;
+}
+
+static void set_night_icon(void)
+{
+    if (s_night_img) {
+        lv_image_set_src(s_night_img, asset_get(s_night ? "stk_s/sun" : "icon_s/moon"));
+    }
+}
+
+static void show_controls(void)
+{
+    lv_obj_t *scr = begin_screen(SCR_CONTROLS);
+    lv_obj_add_event_cb(scr, controls_event, LV_EVENT_ALL, NULL);
+    // top row: sleep on/off, stickers. bottom row: volume down, volume up
+    lv_obj_t *b = ctrl_button(scr, lv_color_hex(0x2E1065), -76, -76, 0);
+    s_night_img = picture(b, s_night ? "stk_s/sun" : "icon_s/moon");
+    lv_obj_center(s_night_img);
+    b = ctrl_button(scr, lv_color_hex(0x3B2A05), 76, -76, 1);
+    lv_obj_center(picture(b, "stk_s/star"));
+    b = ctrl_button(scr, C_DIM, -76, 76, 2);
+    lv_obj_t *l = symbol(b, LV_SYMBOL_VOLUME_MID);
+    lv_obj_set_style_text_color(l, C_PURPLE, 0);
+    b = ctrl_button(scr, C_DIM, 76, 76, 3);
+    symbol(b, LV_SYMBOL_VOLUME_MAX);
+    end_screen(scr);
+    s_scr_timer = lv_timer_create(back_to_clock_timer, 20000, NULL);
+    lv_timer_set_repeat_count(s_scr_timer, 1);
+}
+
 // ------------------------------------------------------------------ public API
 
 void ui_init(const ui_callbacks_t *cb)
@@ -517,6 +598,7 @@ void ui_set_night(bool night)
     lock();
     if (night != s_night) {
         s_night = night;
+        set_night_icon();
         if (s_kind == SCR_CLOCK) {
             if (s_digits) {
                 lv_obj_set_style_text_color(s_digits, night ? C_NIGHT : lv_color_white(), 0);

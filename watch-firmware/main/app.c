@@ -26,7 +26,11 @@
 
 static const char *TAG = "app";
 
-typedef enum { EV_TAP_CLOCK, EV_TAP_NOW, EV_DONE, EV_SKIP } app_event_t;
+typedef enum { EV_TAP_CLOCK, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP } app_event_t;
+
+#define NIGHT_BRIGHTNESS 10   // %
+#define NIGHT_TAPS 3          // taps needed to hear the time in sleep mode
+#define NIGHT_TAP_WINDOW_MS 1500
 
 typedef enum { SHOW_NONE, SHOW_CLOCK, SHOW_NOW, SHOW_DOING, SHOW_OUTCOME } shown_t;
 
@@ -45,6 +49,10 @@ static int64_t s_shown_start;
 static sched_phase_t s_shown_phase;
 static int64_t s_outcome_until_ms;
 static bool s_night;
+// manual sleep switch: holds until the automatic window flips (e.g. "off" at 21:00 lasts until 07:00)
+static int s_night_override = -1;  // -1 none, 0 forced day, 1 forced night
+static bool s_night_override_auto;  // automatic value when the override was set
+static int64_t s_tap_times[NIGHT_TAPS];
 
 // outcome reported by the schedule callback (runs under s_mtx), shown by the app task
 static volatile bool s_pending;
@@ -159,6 +167,48 @@ static bool in_night(const struct tm *tm)
     return a == b ? false : (a < b ? (m >= a && m < b) : (m >= a || m < b));
 }
 
+static void set_night(bool night)
+{
+    if (night != s_night) {
+        s_night = night;
+        ui_set_night(night);
+        ui_set_brightness(night ? NIGHT_BRIGHTNESS : s_set->brightness);
+        ESP_LOGI(TAG, "sleep mode %s", night ? "on" : "off");
+    }
+}
+
+static void apply_night(bool automatic)
+{
+    if (s_night_override >= 0 && automatic != s_night_override_auto) {
+        s_night_override = -1;  // the schedule moved on: back to automatic
+    }
+    set_night(s_night_override >= 0 ? s_night_override : automatic);
+}
+
+static bool night_auto_now(void)
+{
+    time_t now = time(NULL);
+    struct tm tm;
+    localtime_r(&now, &tm);
+    return net_time_valid() && in_night(&tm);
+}
+
+// sleep mode: only NIGHT_TAPS quick taps in a row speak the time
+static bool tap_counts(void)
+{
+    if (!s_night) {
+        return true;
+    }
+    int64_t t = now_ms();
+    memmove(s_tap_times, s_tap_times + 1, sizeof s_tap_times - sizeof s_tap_times[0]);
+    s_tap_times[NIGHT_TAPS - 1] = t;
+    if (s_tap_times[0] && t - s_tap_times[0] <= NIGHT_TAP_WINDOW_MS) {
+        memset(s_tap_times, 0, sizeof s_tap_times);
+        return true;
+    }
+    return false;
+}
+
 static void update_schedule(void)
 {
     time_t now = time(NULL);
@@ -168,11 +218,7 @@ static void update_schedule(void)
     }
     struct tm tm;
     localtime_r(&now, &tm);
-    bool night = in_night(&tm);
-    if (night != s_night) {
-        s_night = night;
-        ui_set_night(night);
-    }
+    apply_night(in_night(&tm));
 
     sched_view_t v;
     lock();
@@ -255,8 +301,29 @@ static void handle_event(app_event_t ev)
     switch (ev) {
     case EV_TAP_CLOCK:  // time, plus "soon ..." while a task is coming up
         unlock();
-        say(true, v.phase == SCHED_SOON && t ? t->id : NULL, false);
+        if (tap_counts()) {
+            say(true, v.phase == SCHED_SOON && t ? t->id : NULL, false);
+        }
         return;
+    case EV_NIGHT_TOGGLE: {
+        unlock();
+        bool automatic = night_auto_now();
+        s_night_override = !s_night;
+        s_night_override_auto = automatic;
+        set_night(s_night_override);
+        return;
+    }
+    case EV_VOL_DOWN:
+    case EV_VOL_UP: {
+        int vol = s_set->volume + (ev == EV_VOL_UP ? 10 : -10);
+        s_set->volume = vol < 30 ? 30 : (vol > 100 ? 100 : vol);
+        settings_save(s_set);
+        unlock();
+        audio_set_volume(s_set->volume);
+        say(true, NULL, false);  // hear the new level
+        ESP_LOGI(TAG, "volume %d", s_set->volume);
+        return;
+    }
     case EV_TAP_NOW:
         if (s_sched_ready && v.phase == SCHED_NOW) {
             sched_start_doing(&s_sched, now);
@@ -280,6 +347,8 @@ static void cb_clock(void) { post(EV_TAP_CLOCK); }
 static void cb_now(void) { post(EV_TAP_NOW); }
 static void cb_done(void) { post(EV_DONE); }
 static void cb_skip(void) { post(EV_SKIP); }
+static void cb_night(void) { post(EV_NIGHT_TOGGLE); }
+static void cb_volume(int delta) { post(delta < 0 ? EV_VOL_DOWN : EV_VOL_UP); }
 
 static void request_setup_and_restart(void)
 {
@@ -332,7 +401,8 @@ void app_start(settings_t *settings)
     s_events = xQueueCreate(8, sizeof(app_event_t));
     taskdb_load();
     s_n_entries = sched_store_load(s_entries, SCHED_MAX_ENTRIES);
-    ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip};
+    ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip,
+                         .on_night_toggle = cb_night, .on_volume = cb_volume};
     ui_init(&cb);
     stickers_load();
     evlog_load();
@@ -417,7 +487,7 @@ bool app_set_settings(const settings_t *s)
     if (vol) {
         audio_set_volume(s->volume);
     }
-    if (bright) {
+    if (bright && !s_night) {
         ui_set_brightness(s->brightness);
     }
     return ok;
