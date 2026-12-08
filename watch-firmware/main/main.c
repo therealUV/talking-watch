@@ -1,5 +1,7 @@
 // Talking watch for a child who can't read yet: tap -> a Hebrew voice says the time.
 // Milestone 3: screens + princess moods, driven by a demo flow (milestone 4 drives them from the schedule).
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
@@ -140,6 +142,23 @@ static esp_err_t demo_get(httpd_req_t *req)
     return ESP_OK;
 }
 
+// GET /api/volume?v=0..100: set + save the speaker volume, then say the test clip at that level
+static esp_err_t volume_get(httpd_req_t *req)
+{
+    char q[24] = "", v[8] = "";
+    if (httpd_req_get_url_query_str(req, q, sizeof q) == ESP_OK && httpd_query_key_value(q, "v", v, sizeof v) == ESP_OK) {
+        int vol = atoi(v);
+        s_settings.volume = vol < 0 ? 0 : (vol > 100 ? 100 : vol);
+        audio_set_volume(s_settings.volume);
+        settings_save(&s_settings);
+        play_task_clip(DEMO_TASK, true);
+    }
+    char out[8];
+    snprintf(out, sizeof out, "%d", s_settings.volume);
+    httpd_resp_sendstr(req, out);
+    return ESP_OK;
+}
+
 // GET /demo: big buttons for the demo screens (the result shows on the watch, not the phone)
 static const char DEMO_PAGE[] =
     "<!doctype html><html lang=he dir=rtl><meta charset=utf-8>"
@@ -148,12 +167,17 @@ static const char DEMO_PAGE[] =
     "button{display:block;width:100%;margin:8px 0;padding:16px;font-size:20px;border:0;border-radius:14px;"
     "background:#7C3AED;color:#fff}button:active{background:#A78BFA}#s{color:#A78BFA;min-height:1.4em}</style>"
     "<h1>הדגמת מסכי השעון</h1><p>התוצאה מופיעה על מסך השעון.</p><p id=s></p>"
+    "<label>עוצמת קול: <b id=vv></b></label>"
+    "<input id=vol type=range min=40 max=100 step=5 style='width:100%;height:40px'>"
     "<button data-s=clock>שעון</button><button data-s=soon>עוד מעט (מברשת שיניים)</button>"
     "<button data-s=now>עכשיו</button><button data-s=doing>בביצוע (טבעת)</button>"
     "<button data-s=done>סיימה! (מתנה ומדבקה)</button><button data-s=skipped>דילגה</button>"
     "<button data-s=missed>פספסה</button><button data-s=night>מצב לילה</button><button data-s=day>מצב יום</button>"
     "<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>fetch('/api/demo?s='+b.dataset.s)"
-    ".then(()=>{document.getElementById('s').textContent='נשלח: '+b.textContent}))</script></html>";
+    ".then(()=>{document.getElementById('s').textContent='נשלח: '+b.textContent}));"
+    "const r=document.getElementById('vol'),vv=document.getElementById('vv');"
+    "fetch('/api/volume').then(x=>x.text()).then(t=>{r.value=t;vv.textContent=t});"
+    "r.onchange=()=>fetch('/api/volume?v='+r.value).then(x=>x.text()).then(t=>vv.textContent=t)</script></html>";
 
 static esp_err_t demo_page_get(httpd_req_t *req)
 {
@@ -165,6 +189,8 @@ static void http_ready(httpd_handle_t server)
 {
     httpd_uri_t u = {.uri = "/api/demo", .method = HTTP_GET, .handler = demo_get};
     httpd_register_uri_handler(server, &u);
+    httpd_uri_t vu = {.uri = "/api/volume", .method = HTTP_GET, .handler = volume_get};
+    httpd_register_uri_handler(server, &vu);
     httpd_uri_t p = {.uri = "/demo", .method = HTTP_GET, .handler = demo_page_get};
     httpd_register_uri_handler(server, &p);
 }

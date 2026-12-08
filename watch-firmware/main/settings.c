@@ -8,7 +8,7 @@
 
 void settings_load(settings_t *s)
 {
-    *s = (settings_t){.pin = "", .volume = 70, .brightness = 90, .dim_delay_s = 20, .night_start = 20 * 60 + 30,
+    *s = (settings_t){.pin = "", .volume = 90, .brightness = 90, .dim_delay_s = 20, .night_start = 20 * 60 + 30,
                       .night_end = 7 * 60};
     nvs_handle_t h;
     if (nvs_open(NS, NVS_READONLY, &h) != ESP_OK) {
