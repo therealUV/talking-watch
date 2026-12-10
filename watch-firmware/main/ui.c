@@ -37,6 +37,9 @@ static bool s_shown_valid, s_night;
 static int s_batt_pct = -1;
 static bool s_batt_charging;
 static char s_soon_icon[24];
+static char s_bl_icons[UI_BACKLOG_MAX][24];  // icon names are short (see tasks.json)
+static int s_bl_n;
+static lv_obj_t *s_bl_obj[UI_BACKLOG_MAX];
 static uint8_t s_stickers[STICKER_COUNT];
 static bool s_gesture;
 
@@ -109,6 +112,7 @@ static lv_obj_t *begin_screen(scr_t kind)
         s_scr_timer = NULL;
     }
     s_digits = s_char = s_batt_fill = s_bolt = s_ring = s_badge = s_night_img = NULL;
+    memset(s_bl_obj, 0, sizeof s_bl_obj);
     s_shown_h = s_shown_m = -1;
     s_kind = kind;
     lv_obj_t *scr = lv_obj_create(NULL);
@@ -212,6 +216,51 @@ static void apply_soon(void)
     anim(s_badge, anim_scale, 256, 290, 700, 0, -1, NULL);
 }
 
+static void backlog_clicked(lv_event_t *e)
+{
+    if (!s_gesture && s_cb.on_backlog) {
+        s_cb.on_backlog((int)(intptr_t)lv_event_get_user_data(e));
+    }
+}
+
+static void backlog_pressed(lv_event_t *e) { s_gesture = false; }
+
+// unfinished tasks: pink-ringed icons on the left of the princess (the "soon" badge is on the right)
+static void apply_backlog(void)
+{
+    if (s_kind != SCR_CLOCK) {
+        return;
+    }
+    static const int16_t pos[UI_BACKLOG_MAX][2] = {{-140, 105}, {-182, 25}, {182, 25}};
+    for (int i = 0; i < UI_BACKLOG_MAX; i++) {
+        if (s_bl_obj[i]) {
+            lv_obj_delete(s_bl_obj[i]);
+            s_bl_obj[i] = NULL;
+        }
+    }
+    for (int i = 0; i < s_bl_n; i++) {
+        char name[80];
+        snprintf(name, sizeof name, "icon_s/%s", s_bl_icons[i]);
+        lv_obj_t *b = circle(s_scr, 84, lv_color_hex(0x2E1065));
+        lv_obj_set_style_border_color(b, C_PINK, 0);
+        lv_obj_set_style_border_width(b, 4, 0);
+        lv_obj_add_flag(b, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_set_ext_click_area(b, 10);
+        lv_obj_set_style_transform_pivot_x(b, 42, 0);
+        lv_obj_set_style_transform_pivot_y(b, 42, 0);
+        lv_obj_set_style_transform_scale(b, 230, LV_STATE_PRESSED);
+        lv_obj_t *img = picture(b, name);
+        lv_image_set_scale(img, 230);  // icon_s is sized for the 96 px badge
+        lv_obj_center(img);
+        // the newest is the one most likely to be done next: first slot
+        int slot = s_bl_n - 1 - i;
+        lv_obj_align(b, LV_ALIGN_CENTER, pos[slot][0], pos[slot][1]);
+        lv_obj_add_event_cb(b, backlog_pressed, LV_EVENT_PRESSED, NULL);
+        lv_obj_add_event_cb(b, backlog_clicked, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        s_bl_obj[i] = b;
+    }
+}
+
 static void build_clock(void)
 {
     lv_obj_t *scr = begin_screen(SCR_CLOCK);
@@ -220,6 +269,7 @@ static void build_clock(void)
     digits(scr, &font_baloo_150, LV_ALIGN_CENTER, -75);
     character_at(scr, LV_ALIGN_BOTTOM_MID, 0, -8, s_night ? MOOD_SLEEPY : MOOD_IDLE);
     apply_soon();
+    apply_backlog();
     end_screen(scr);
 }
 
@@ -621,6 +671,17 @@ void ui_show_clock(void)
 {
     lock();
     build_clock();
+    unlock();
+}
+
+void ui_set_backlog(const char *const *icons, int n)
+{
+    lock();
+    s_bl_n = n < 0 ? 0 : (n > UI_BACKLOG_MAX ? UI_BACKLOG_MAX : n);
+    for (int i = 0; i < s_bl_n; i++) {
+        snprintf(s_bl_icons[i], sizeof s_bl_icons[i], "%s", icons[i]);
+    }
+    apply_backlog();
     unlock();
 }
 

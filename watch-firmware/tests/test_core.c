@@ -127,7 +127,11 @@ static void test_skip_and_missed(void)
     run(&s, L(2026, 12, 7, 7, 0), L(2026, 12, 7, 7, 59), 60);
     CHECK(g_nev == 0);
     CHECK(phase_at(&s, L(2026, 12, 7, 8, 0)) == SCHED_IDLE);
-    CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_MISSED && g_ev[0].at == L(2026, 12, 7, 8, 0));
+    CHECK(g_nev == 0 && s.n_backlog == 1);  // unfinished, not missed yet
+    run(&s, L(2026, 12, 7, 8, 0), L(2026, 12, 7, 8, 59), 60);
+    CHECK(g_nev == 0);
+    CHECK(phase_at(&s, L(2026, 12, 7, 9, 0)) == SCHED_IDLE);  // 90 min after the start
+    CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_MISSED && g_ev[0].at == L(2026, 12, 7, 9, 0) && s.n_backlog == 0);
 
     // DOING with no button press auto-closes after duration + expire
     g_nev = 0;
@@ -137,6 +141,8 @@ static void test_skip_and_missed(void)
     CHECK(sched_start_doing(&s, L(2026, 12, 7, 7, 30)));
     CHECK(phase_at(&s, L(2026, 12, 7, 8, 2)) == SCHED_DOING);
     CHECK(phase_at(&s, L(2026, 12, 7, 8, 3)) == SCHED_IDLE);
+    CHECK(g_nev == 0 && s.n_backlog == 1);
+    run(&s, L(2026, 12, 7, 8, 3), L(2026, 12, 7, 9, 0), 60);
     CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_MISSED);
 }
 
@@ -182,6 +188,7 @@ static void test_midnight(void)
     CHECK(phase_at(&s, L(2026, 12, 7, 23, 50)) == SCHED_NOW);
     CHECK(phase_at(&s, L(2026, 12, 8, 0, 10)) == SCHED_NOW);  // Tuesday, still yesterday's instance
     CHECK(phase_at(&s, L(2026, 12, 8, 0, 20)) == SCHED_IDLE);
+    run(&s, L(2026, 12, 8, 0, 20), L(2026, 12, 8, 1, 20), 60);
     CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_MISSED);
 }
 
@@ -207,18 +214,91 @@ static void test_overlap(void)
     CHECK(v.entry_id == 2 && v.phase_end == L(2026, 12, 7, 19, 50));
     CHECK(phase_at(&s, L(2026, 12, 7, 19, 45)) == SCHED_NOW);
     CHECK(phase_at(&s, L(2026, 12, 7, 19, 50)) == SCHED_IDLE);
-    CHECK(g_nev == 2 && g_ev[0].entry_id == 1 && g_ev[1].entry_id == 2 && g_ev[1].outcome == SCHED_OUT_MISSED);
+    CHECK(g_nev == 1 && g_ev[0].entry_id == 1 && s.n_backlog == 1 && s.backlog[0].entry_id == 2);
 
-    // nobody reacts: A missed at 19:30, then B active 19:30-20:00
+    // nobody reacts: B's start pushes A (never started) to the backlog
     g_nev = 0;
     sched_init(&s, L(2026, 12, 7, 18, 40), on_event, NULL);
     sched_set_entries(&s, es, 2);
-    run(&s, L(2026, 12, 7, 18, 40), L(2026, 12, 7, 19, 30), 60);
+    run(&s, L(2026, 12, 7, 18, 40), L(2026, 12, 7, 19, 9), 60);
     sched_view(&s, 0, &v);
-    CHECK(v.phase == SCHED_NOW && v.entry_id == 2);
-    CHECK(g_nev == 1 && g_ev[0].entry_id == 1);
-    run(&s, L(2026, 12, 7, 19, 30), L(2026, 12, 7, 20, 30), 60);
-    CHECK(g_nev == 2 && g_ev[1].entry_id == 2 && g_ev[1].at == L(2026, 12, 7, 20, 0));
+    CHECK(v.phase == SCHED_NOW && v.entry_id == 1);
+    run(&s, L(2026, 12, 7, 19, 9), L(2026, 12, 7, 19, 10), 60);
+    sched_view(&s, 0, &v);
+    CHECK(v.phase == SCHED_NOW && v.entry_id == 2 && v.phase_end == L(2026, 12, 7, 19, 40));
+    CHECK(g_nev == 0 && s.n_backlog == 1 && s.backlog[0].entry_id == 1);
+    run(&s, L(2026, 12, 7, 19, 10), L(2026, 12, 7, 20, 45), 60);
+    CHECK(g_nev == 2 && g_ev[0].entry_id == 1 && g_ev[0].at == L(2026, 12, 7, 20, 30));
+    CHECK(g_ev[1].entry_id == 2 && g_ev[1].at == L(2026, 12, 7, 20, 40) && g_ev[1].outcome == SCHED_OUT_MISSED);
+}
+
+static void test_backlog(void)
+{
+    sched_t s;
+    sched_view_t v;
+    sched_backlog_t b[SCHED_BACKLOG_MAX];
+    sched_entry_t es[2] = {E(1, 19, 0, SCHED_DAYS_ALL), E(2, 19, 10, SCHED_DAYS_ALL)};
+    es[1].task = 5;
+
+    // A is being done when B's time comes: A is not interrupted, B waits
+    g_nev = 0;
+    sched_init(&s, L(2026, 12, 7, 18, 40), on_event, NULL);
+    sched_set_entries(&s, es, 2);
+    run(&s, L(2026, 12, 7, 18, 40), L(2026, 12, 7, 19, 8), 60);
+    CHECK(sched_start_doing(&s, L(2026, 12, 7, 19, 8)));
+    CHECK(phase_at(&s, L(2026, 12, 7, 19, 12)) == SCHED_DOING);
+    sched_view(&s, 0, &v);
+    CHECK(v.entry_id == 1 && s.n_backlog == 0);
+
+    // A skipped by B, then done from the backlog after B
+    g_nev = 0;
+    sched_init(&s, L(2026, 12, 7, 18, 40), on_event, NULL);
+    sched_set_entries(&s, es, 2);
+    run(&s, L(2026, 12, 7, 18, 40), L(2026, 12, 7, 19, 10), 60);
+    CHECK(sched_get_backlog(&s, b, SCHED_BACKLOG_MAX) == 1 && b[0].entry_id == 1);
+    CHECK(!sched_start_backlog(&s, L(2026, 12, 7, 19, 11), 1, b[0].start));  // B is on screen
+    CHECK(sched_start_doing(&s, L(2026, 12, 7, 19, 11)));
+    CHECK(sched_finish(&s, L(2026, 12, 7, 19, 12), true));
+    CHECK(phase_at(&s, L(2026, 12, 7, 19, 13)) == SCHED_IDLE);
+    CHECK(!sched_start_backlog(&s, L(2026, 12, 7, 19, 13), 1, b[0].start + 60));  // wrong instance
+    CHECK(sched_start_backlog(&s, L(2026, 12, 7, 19, 13), 1, b[0].start));
+    sched_view(&s, 0, &v);
+    CHECK(v.phase == SCHED_DOING && v.entry_id == 1 && s.n_backlog == 0);
+    CHECK(sched_finish(&s, L(2026, 12, 7, 19, 14), true));
+    CHECK(g_nev == 2 && g_ev[1].entry_id == 1 && g_ev[1].outcome == SCHED_OUT_DONE &&
+          g_ev[1].scheduled == L(2026, 12, 7, 19, 0));
+    run(&s, L(2026, 12, 7, 19, 14), L(2026, 12, 7, 23, 0), 60);
+    CHECK(g_nev == 2);  // never comes back
+
+    // backlog item started while the next task is only announced (SOON): that one still comes
+    es[1].hour = 20;
+    es[1].minute = 0;
+    g_nev = 0;
+    sched_init(&s, L(2026, 12, 7, 18, 40), on_event, NULL);
+    sched_set_entries(&s, es, 2);
+    run(&s, L(2026, 12, 7, 18, 40), L(2026, 12, 7, 19, 55), 60);
+    CHECK(s.n_backlog == 1);
+    sched_view(&s, 0, &v);
+    CHECK(v.phase == SCHED_SOON && v.entry_id == 2);
+    CHECK(sched_start_backlog(&s, L(2026, 12, 7, 19, 55), 1, L(2026, 12, 7, 19, 0)));
+    CHECK(sched_finish(&s, L(2026, 12, 7, 19, 57), false));
+    CHECK(phase_at(&s, L(2026, 12, 7, 19, 58)) == SCHED_SOON);
+    CHECK(phase_at(&s, L(2026, 12, 7, 20, 0)) == SCHED_NOW);
+    CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_SKIPPED);
+
+    // full backlog: the oldest is given up; deleting an entry drops its backlog item
+    sched_entry_t many[5];
+    for (int i = 0; i < 5; i++) {
+        many[i] = E((uint16_t)(10 + i), 9, (uint8_t)(i * 5), SCHED_DAYS_ALL);
+    }
+    g_nev = 0;
+    sched_init(&s, L(2026, 12, 7, 8, 0), on_event, NULL);
+    sched_set_entries(&s, many, 5);
+    run(&s, L(2026, 12, 7, 8, 0), L(2026, 12, 7, 9, 21), 60);
+    CHECK(s.n_backlog == 3 && g_nev == 1 && g_ev[0].entry_id == 10);
+    CHECK(s.backlog[0].entry_id == 11 && s.backlog[2].entry_id == 13);
+    sched_set_entries(&s, many + 2, 3);  // 10 and 11 removed
+    CHECK(s.n_backlog == 2 && s.backlog[0].entry_id == 12);
 }
 
 static int count_run(sched_entry_t e, int64_t from, int64_t to)
@@ -325,6 +405,7 @@ int main(void)
     test_days_of_week();
     test_midnight();
     test_overlap();
+    test_backlog();
     test_dst();
     test_boot_and_edits();
     test_stickers();

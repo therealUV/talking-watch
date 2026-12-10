@@ -84,6 +84,50 @@ static void resolve_active(sched_t *s, int64_t at, sched_outcome_t out)
     s->active = false;
 }
 
+static int backlog_index(const sched_t *s, uint16_t id, int64_t start)
+{
+    for (int i = 0; i < s->n_backlog; i++) {
+        if (s->backlog[i].entry_id == id && s->backlog[i].start == start) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static void backlog_remove(sched_t *s, int i)
+{
+    memmove(&s->backlog[i], &s->backlog[i + 1], sizeof(s->backlog[0]) * (size_t)(s->n_backlog - i - 1));
+    s->n_backlog--;
+}
+
+// An unfinished instance: keep it for the child to do later, unless it is already too old.
+static void to_backlog(sched_t *s, uint16_t id, uint8_t task, int64_t start, int64_t at)
+{
+    if (at >= start + SCHED_BACKLOG_S) {
+        emit(s, id, task, start, at, SCHED_OUT_MISSED);
+        mark_resolved(s, id, start);
+        return;
+    }
+    if (s->n_backlog == SCHED_BACKLOG_MAX) {  // full: the oldest one is given up
+        sched_backlog_t *o = &s->backlog[0];
+        emit(s, o->entry_id, o->task, o->start, at, SCHED_OUT_MISSED);
+        mark_resolved(s, o->entry_id, o->start);
+        backlog_remove(s, 0);
+    }
+    s->backlog[s->n_backlog++] = (sched_backlog_t){.entry_id = id, .task = task, .start = start};
+}
+
+static void active_to_backlog(sched_t *s, int64_t at)
+{
+    const sched_entry_t *e = find_entry(s, s->a_entry);
+    s->prev_begin = s->a_begin;
+    s->prev_end = at;
+    s->active = false;
+    if (e) {
+        to_backlog(s, s->a_entry, e->task, s->a_start, at);
+    }
+}
+
 // Latest time an instance can still become active. Normally start + expire, but an
 // instance that was waiting behind another one gets its full window after that one ends.
 static int64_t eligible_until(const sched_t *s, const sched_entry_t *e, int64_t start, int64_t now)
@@ -131,6 +175,12 @@ void sched_set_entries(sched_t *s, const sched_entry_t *entries, int n)
             s->active = false;
         }
     }
+    for (int i = s->n_backlog - 1; i >= 0; i--) {
+        const sched_entry_t *e = find_entry(s, s->backlog[i].entry_id);
+        if (!e || !e->enabled) {
+            backlog_remove(s, i);
+        }
+    }
 }
 
 static void advance_active(sched_t *s, int64_t now)
@@ -147,12 +197,12 @@ static void advance_active(sched_t *s, int64_t now)
     if (s->a_phase == SCHED_NOW) {
         int64_t exp = s->a_now_since + (int64_t)e->expire_min * MIN_S;
         if (now >= exp) {
-            resolve_active(s, exp, SCHED_OUT_MISSED);
+            active_to_backlog(s, exp);
         }
     } else if (s->a_phase == SCHED_DOING) {
         int64_t exp = s->a_doing_since + (int64_t)(e->duration_min + e->expire_min) * MIN_S;
         if (now >= exp) {
-            resolve_active(s, exp, SCHED_OUT_MISSED);
+            active_to_backlog(s, exp);
         }
     }
 }
@@ -164,6 +214,16 @@ void sched_tick(sched_t *s, int64_t now)
     }
     if (s->active) {
         advance_active(s, now);
+    }
+    for (int i = 0; i < s->n_backlog;) {
+        sched_backlog_t b = s->backlog[i];
+        if (now >= b.start + SCHED_BACKLOG_S) {
+            backlog_remove(s, i);
+            emit(s, b.entry_id, b.task, b.start, b.start + SCHED_BACKLOG_S, SCHED_OUT_MISSED);
+            mark_resolved(s, b.entry_id, b.start);
+        } else {
+            i++;
+        }
     }
 
     const sched_entry_t *best = NULL;
@@ -178,7 +238,7 @@ void sched_tick(sched_t *s, int64_t now)
             if (!instance_start(now, off, e, &start)) {
                 continue;
             }
-            if (is_resolved(s, e->id, start)) {
+            if (is_resolved(s, e->id, start) || backlog_index(s, e->id, start) >= 0) {
                 continue;
             }
             if (s->active && s->a_entry == e->id && s->a_start == start) {
@@ -186,9 +246,8 @@ void sched_tick(sched_t *s, int64_t now)
             }
             int64_t until = eligible_until(s, e, start, now);
             if (now >= until) {
-                if (until > s->last_tick) {  // expired while we were watching: log it once
-                    emit(s, e->id, e->task, start, until, SCHED_OUT_MISSED);
-                    mark_resolved(s, e->id, start);
+                if (until > s->last_tick) {  // expired while we were watching: still doable for a while
+                    to_backlog(s, e->id, e->task, start, until);
                 }
                 continue;
             }
@@ -202,6 +261,10 @@ void sched_tick(sched_t *s, int64_t now)
         }
     }
 
+    // the next task's time has come and the current one was never started: it makes way
+    if (s->active && s->a_phase == SCHED_NOW && best && now >= best_start && best_start > s->a_start) {
+        active_to_backlog(s, now);
+    }
     if (!s->active && best) {
         s->active = true;
         s->a_entry = best->id;
@@ -222,6 +285,30 @@ bool sched_start_doing(sched_t *s, int64_t now)
     if (!s->active || s->a_phase != SCHED_NOW) {
         return false;
     }
+    s->a_phase = SCHED_DOING;
+    s->a_doing_since = now;
+    return true;
+}
+
+int sched_get_backlog(const sched_t *s, sched_backlog_t *out, int max)
+{
+    int n = s->n_backlog < max ? s->n_backlog : max;
+    memcpy(out, s->backlog, sizeof(out[0]) * (size_t)n);
+    return n;
+}
+
+bool sched_start_backlog(sched_t *s, int64_t now, uint16_t entry_id, int64_t start)
+{
+    int i = backlog_index(s, entry_id, start);
+    if (i < 0 || (s->active && s->a_phase != SCHED_SOON)) {
+        return false;
+    }
+    backlog_remove(s, i);
+    s->active = true;  // a task only announced (SOON) is not resolved: it comes back later
+    s->a_entry = entry_id;
+    s->a_start = start;
+    s->a_begin = now;
+    s->a_now_since = now;
     s->a_phase = SCHED_DOING;
     s->a_doing_since = now;
     return true;

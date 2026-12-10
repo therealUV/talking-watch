@@ -13,6 +13,7 @@ typedef struct {
     void (*on_skip)(void);       // ⏭ on the DOING screen
     void (*on_night_toggle)(void);   // 🌙/☀ on the controls screen
     void (*on_volume)(int delta);    // 🔉/🔊 on the controls screen
+    void (*on_backlog)(int index);   // tap on an unfinished task on the clock
     void (*on_wake)(void);           // touch while the screen is off (the touch only wakes)
 } ui_callbacks_t;
 
@@ -25,6 +26,9 @@ uint32_t ui_inactive_ms(void);
 
 void ui_show_setup(void);
 void ui_show_clock(void);
+// unfinished tasks on the clock (up to UI_BACKLOG_MAX icons, oldest first); n = 0 clears
+#define UI_BACKLOG_MAX 3
+void ui_set_backlog(const char *const *icons, int n);
 void ui_set_soon(const char *icon);  // badge next to the princess on the clock; NULL clears
 void ui_set_night(bool night);       // dim digits, sleeping princess
 void ui_show_now(const char *icon);

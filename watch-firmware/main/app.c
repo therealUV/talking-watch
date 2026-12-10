@@ -27,7 +27,7 @@
 
 static const char *TAG = "app";
 
-typedef enum { EV_TAP_CLOCK, EV_PWR_SHORT, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP, EV_WAKE } app_event_t;
+typedef enum { EV_TAP_CLOCK, EV_PWR_SHORT, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP, EV_WAKE, EV_BACKLOG } app_event_t;
 
 #define NIGHT_BRIGHTNESS 20   // %
 
@@ -48,6 +48,10 @@ static int64_t s_shown_start;
 static sched_phase_t s_shown_phase;
 static int64_t s_outcome_until_ms;
 static bool s_night;
+// unfinished tasks as last shown on the clock (app task only)
+static sched_backlog_t s_bl[SCHED_BACKLOG_MAX];
+static int s_nbl;
+static volatile int s_bl_pick;
 #define SCREEN_OFF_MS 30000  // no touch, button, voice or task change for this long: backlight off
 static bool s_screen_off;
 static int64_t s_last_activity_us;
@@ -248,7 +252,24 @@ static void update_schedule(void)
     }
     sched_tick(&s_sched, now);
     sched_view(&s_sched, now, &v);
+    sched_backlog_t bl[SCHED_BACKLOG_MAX];
+    int nbl = sched_get_backlog(&s_sched, bl, SCHED_BACKLOG_MAX);
     unlock();
+
+    bool bl_changed = nbl != s_nbl;
+    for (int i = 0; i < nbl && !bl_changed; i++) {
+        bl_changed = bl[i].entry_id != s_bl[i].entry_id || bl[i].start != s_bl[i].start;
+    }
+    if (bl_changed) {
+        const char *icons[SCHED_BACKLOG_MAX];
+        for (int i = 0; i < nbl; i++) {
+            s_bl[i] = bl[i];
+            icons[i] = icon_of(bl[i].task);
+        }
+        s_nbl = nbl;
+        ui_set_backlog(icons, nbl);
+        ESP_LOGI(TAG, "unfinished tasks: %d", nbl);
+    }
 
     if (s_pending) {
         s_pending = false;
@@ -354,6 +375,14 @@ static void handle_event(app_event_t ev)
         }
         unlock();  // silent: the power button is the only way to make her speak
         break;
+    case EV_BACKLOG: {  // tap on an unfinished task: straight to DOING
+        int i = s_bl_pick;
+        if (s_sched_ready && i >= 0 && i < s_nbl) {
+            sched_start_backlog(&s_sched, now, s_bl[i].entry_id, s_bl[i].start);
+        }
+        unlock();
+        break;
+    }
     case EV_DONE:
     case EV_SKIP:
         if (s_sched_ready) {
@@ -373,6 +402,11 @@ static void cb_skip(void) { post(EV_SKIP); }
 static void cb_night(void) { post(EV_NIGHT_TOGGLE); }
 static void cb_volume(int delta) { post(delta < 0 ? EV_VOL_DOWN : EV_VOL_UP); }
 static void cb_wake(void) { post(EV_WAKE); }
+static void cb_backlog(int i)
+{
+    s_bl_pick = i;
+    post(EV_BACKLOG);
+}
 
 static void request_setup_and_restart(void)
 {
@@ -433,7 +467,7 @@ void app_start(settings_t *settings)
     taskdb_load();
     s_n_entries = sched_store_load(s_entries, SCHED_MAX_ENTRIES);
     ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip,
-                         .on_night_toggle = cb_night, .on_volume = cb_volume, .on_wake = cb_wake};
+                         .on_night_toggle = cb_night, .on_volume = cb_volume, .on_wake = cb_wake, .on_backlog = cb_backlog};
     ui_init(&cb);
     stickers_load();
     evlog_load();

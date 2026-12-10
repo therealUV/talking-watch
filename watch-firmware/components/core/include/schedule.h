@@ -5,10 +5,13 @@
 //
 // Instance lifecycle (one scheduled occurrence of an entry on one date):
 //   IDLE -> SOON (start - warn) -> NOW (start) -> DOING (child taps icon) -> DONE / SKIPPED
-//                                   NOW --(expire_min with no reaction)--> MISSED
-//   DOING auto-closes as MISSED after duration_min + expire_min with no button press.
-// Only one instance is active at a time. Overlaps: the earliest start goes first and the
-// others wait; a waiting instance gets its full expire window once the previous one ends.
+//   NOW --(expire_min with no reaction, or the next task's start time)--> BACKLOG
+//   DOING --(duration_min + expire_min with no button press)--> BACKLOG
+//   BACKLOG --(child taps it on the clock)--> DOING
+//   BACKLOG --(SCHED_BACKLOG_S after the scheduled start)--> MISSED
+// Only one instance is active at a time. A task in DOING is never interrupted: a task whose
+// start arrives meanwhile waits and gets its full expire window once DOING ends. A task in
+// NOW that nobody started yet makes way for the next one and moves to the backlog.
 #pragma once
 #include <stdbool.h>
 #include <stdint.h>
@@ -19,6 +22,8 @@ extern "C" {
 
 #define SCHED_MAX_ENTRIES   32
 #define SCHED_RESOLVED_RING 64
+#define SCHED_BACKLOG_MAX   3           // unfinished tasks shown on the clock
+#define SCHED_BACKLOG_S     (90 * 60)   // ... until this long after their start, then MISSED
 
 #define SCHED_DAY_SUN (1u << 0)
 #define SCHED_DAY_MON (1u << 1)
@@ -53,6 +58,12 @@ typedef struct {
     sched_outcome_t outcome;
 } sched_event_t;
 
+typedef struct {
+    uint16_t entry_id;
+    uint8_t task;
+    int64_t start;  // scheduled instance start
+} sched_backlog_t;
+
 typedef void (*sched_event_cb_t)(const sched_event_t *ev, void *ctx);
 
 typedef struct {
@@ -85,6 +96,10 @@ typedef struct {
     int64_t res_start[SCHED_RESOLVED_RING];
     int res_head, res_count;
 
+    // unfinished instances the child can still do (oldest first)
+    sched_backlog_t backlog[SCHED_BACKLOG_MAX];
+    int n_backlog;
+
     int64_t last_tick;
     sched_event_cb_t cb;
     void *cb_ctx;
@@ -104,6 +119,13 @@ bool sched_start_doing(sched_t *s, int64_t now);
 
 // Child pressed done (true) or skip (false) in DOING. Returns true if accepted.
 bool sched_finish(sched_t *s, int64_t now, bool done);
+
+// Unfinished instances, oldest first. Returns the count.
+int sched_get_backlog(const sched_t *s, sched_backlog_t *out, int max);
+
+// Child tapped an unfinished task on the clock: it goes straight to DOING.
+// Refused while another task is in NOW or DOING. Returns true if accepted.
+bool sched_start_backlog(sched_t *s, int64_t now, uint16_t entry_id, int64_t start);
 
 // Current state for the UI.
 void sched_view(const sched_t *s, int64_t now, sched_view_t *out);
