@@ -345,6 +345,7 @@ static void handle_event(app_event_t ev)
     const task_info_t *t = taskdb_get(v.task);
     switch (ev) {
     case EV_WAKE:  // the touch only lit the screen
+        unlock();
         break;
     case EV_TAP_CLOCK:  // screen taps no longer speak (accidental taps at night / when picking the watch up)
         unlock();
