@@ -187,7 +187,7 @@ static void clock_event(lv_event_t *e)
             lv_indev_wait_release(lv_indev_active());
             show_controls();
         }
-    } else if (code == LV_EVENT_CLICKED && !s_gesture && s_cb.on_clock_tap) {
+    } else if (code == LV_EVENT_SHORT_CLICKED && !s_gesture && s_cb.on_clock_tap) {
         s_cb.on_clock_tap();
     }
 }
@@ -197,7 +197,7 @@ static void soon_event(lv_event_t *e)
     lv_event_code_t code = lv_event_get_code(e);
     if (code == LV_EVENT_PRESSED) {
         s_gesture = false;
-    } else if (code == LV_EVENT_CLICKED && !s_gesture && s_cb.on_now_tap) {
+    } else if (code == LV_EVENT_SHORT_CLICKED && !s_gesture && s_cb.on_now_tap) {
         s_cb.on_now_tap();
     }
 }
@@ -270,7 +270,7 @@ static void apply_backlog(void)
         int slot = s_bl_n - 1 - i;
         lv_obj_align(b, LV_ALIGN_CENTER, pos[slot][0], pos[slot][1]);
         lv_obj_add_event_cb(b, backlog_pressed, LV_EVENT_PRESSED, NULL);
-        lv_obj_add_event_cb(b, backlog_clicked, LV_EVENT_CLICKED, (void *)(intptr_t)i);
+        lv_obj_add_event_cb(b, backlog_clicked, LV_EVENT_SHORT_CLICKED, (void *)(intptr_t)i);
         s_bl_obj[i] = b;
     }
 }
@@ -335,7 +335,7 @@ static lv_obj_t *big_icon(lv_obj_t *parent, const char *icon, int y)
 static void build_now(const char *icon)
 {
     lv_obj_t *scr = begin_screen(SCR_NOW);
-    lv_obj_add_event_cb(scr, now_clicked, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_event_cb(scr, now_clicked, LV_EVENT_SHORT_CLICKED, NULL);
     lv_obj_t *halo = circle(scr, 210, lv_color_hex(0x2E1065));
     lv_obj_set_style_border_color(halo, C_GOLD, 0);
     lv_obj_set_style_border_width(halo, 8, 0);
@@ -366,7 +366,7 @@ static void round_button(lv_obj_t *scr, lv_color_t c, const char *img, int x, vo
     lv_obj_set_style_transform_pivot_y(b, 52, 0);
     lv_obj_center(picture(b, img));
     lv_obj_align(b, LV_ALIGN_CENTER, x, 128);
-    lv_obj_add_event_cb(b, btn_event, LV_EVENT_CLICKED, cb);
+    lv_obj_add_event_cb(b, btn_event, LV_EVENT_SHORT_CLICKED, cb);
 }
 
 static void tap_time(lv_event_t *e)
@@ -379,7 +379,7 @@ static void tap_time(lv_event_t *e)
 static void build_doing(const char *icon, int total_s)
 {
     lv_obj_t *scr = begin_screen(SCR_DOING);
-    lv_obj_add_event_cb(scr, tap_time, LV_EVENT_CLICKED, NULL);  // tap outside the buttons: ignored by the app (the power button speaks the time)
+    lv_obj_add_event_cb(scr, tap_time, LV_EVENT_SHORT_CLICKED, NULL);  // tap outside the buttons: ignored by the app (the power button speaks the time)
     s_doing_total = total_s > 0 ? total_s : 1;
     s_ring = lv_arc_create(scr);
     lv_obj_set_size(s_ring, 452, 452);
@@ -578,7 +578,7 @@ static lv_obj_t *ctrl_button(lv_obj_t *scr, lv_color_t c, int x, int y, intptr_t
     lv_obj_set_style_transform_pivot_x(b, 66, 0);
     lv_obj_set_style_transform_pivot_y(b, 66, 0);
     lv_obj_align(b, LV_ALIGN_CENTER, x, y);
-    lv_obj_add_event_cb(b, ctrl_clicked, LV_EVENT_CLICKED, (void *)what);
+    lv_obj_add_event_cb(b, ctrl_clicked, LV_EVENT_SHORT_CLICKED, (void *)what);
     return b;
 }
 
@@ -625,6 +625,13 @@ static void show_controls(void)
 void ui_init(const ui_callbacks_t *cb)
 {
     s_cb = *cb;
+    // a press held longer than this is a grip, not a tap: buttons react to short clicks only
+    lock();
+    lv_indev_t *in = bsp_display_get_input_dev();
+    if (in) {
+        lv_indev_set_long_press_time(in, 600);
+    }
+    unlock();
 }
 
 void ui_set_brightness(int percent)

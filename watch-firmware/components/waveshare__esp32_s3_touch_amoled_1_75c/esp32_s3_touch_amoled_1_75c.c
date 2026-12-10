@@ -5,6 +5,7 @@
 
 #include "esp_err.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "esp_check.h"
 #include "esp_spiffs.h"
 #include "driver/gpio.h"
@@ -426,6 +427,35 @@ esp_err_t bsp_display_new(const bsp_display_config_t *config, esp_lcd_panel_hand
     return ret;
 }
 
+/* Talking watch: ignore touches from the hand holding the watch.
+ * A touch sequence is rejected as a whole (until the finger lifts) when it starts in the
+ * outer rim of the round panel or when more than one point touches at once (palm, grip). */
+#define TOUCH_RIM_R    205  /* accept within this radius of the centre (panel radius 233) */
+#define TOUCH_GAP_US   120000  /* no report for this long: the previous touch ended */
+static void touch_filter(esp_lcd_touch_handle_t tp, uint16_t *x, uint16_t *y, uint16_t *strength,
+                         uint8_t *point_num, uint8_t max_point_num)
+{
+    static int64_t last_us;
+    static bool rejecting;
+    int64_t now = esp_timer_get_time();
+    bool fresh = now - last_us > TOUCH_GAP_US;
+    last_us = now;
+    if (*point_num == 0) {
+        rejecting = false;
+        return;
+    }
+    if (fresh) {
+        int dx = (int)x[0] - BSP_LCD_H_RES / 2, dy = (int)y[0] - BSP_LCD_V_RES / 2;
+        rejecting = dx * dx + dy * dy > TOUCH_RIM_R * TOUCH_RIM_R;
+    }
+    if (*point_num > 1) {
+        rejecting = true;
+    }
+    if (rejecting) {
+        *point_num = 0;
+    }
+}
+
 esp_err_t bsp_touch_new(const bsp_display_cfg_t *cfg, esp_lcd_touch_handle_t *ret_touch)
 {
     assert(cfg != NULL);
@@ -442,6 +472,7 @@ esp_err_t bsp_touch_new(const bsp_display_cfg_t *cfg, esp_lcd_touch_handle_t *re
             .reset = 0,
             .interrupt = 0,
         },
+        .process_coordinates = touch_filter,
         .flags = {
             .swap_xy = cfg->touch_flags.swap_xy,
             .mirror_x = cfg->touch_flags.mirror_x,
