@@ -14,3 +14,4 @@ sdkconfig.old
 watch-firmware/fs_image/
 watch-firmware/assets/img/
 watch-firmware/.venv/
+.cache/
