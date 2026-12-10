@@ -5,6 +5,7 @@
 //
 // Instance lifecycle (one scheduled occurrence of an entry on one date):
 //   IDLE -> SOON (start - warn) -> NOW (start) -> DOING (child taps icon) -> DONE / SKIPPED
+//   SOON --(child taps the badge: doing it early)--> DOING
 //   NOW --(expire_min with no reaction, or the next task's start time)--> BACKLOG
 //   DOING --(duration_min + expire_min with no button press)--> BACKLOG
 //   BACKLOG --(child taps it on the clock)--> DOING
@@ -114,7 +115,8 @@ void sched_set_entries(sched_t *s, const sched_entry_t *entries, int n);
 // Advance to `now`. Call every second or so (and right after waking). Emits MISSED events.
 void sched_tick(sched_t *s, int64_t now);
 
-// Child tapped the big task icon in NOW. Returns true if it moved to DOING.
+// Child tapped the big task icon in NOW, or the "soon" badge (doing it early).
+// Returns true if it moved to DOING.
 bool sched_start_doing(sched_t *s, int64_t now);
 
 // Child pressed done (true) or skip (false) in DOING. Returns true if accepted.

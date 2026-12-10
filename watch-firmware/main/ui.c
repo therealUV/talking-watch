@@ -192,6 +192,16 @@ static void clock_event(lv_event_t *e)
     }
 }
 
+static void soon_event(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_PRESSED) {
+        s_gesture = false;
+    } else if (code == LV_EVENT_CLICKED && !s_gesture && s_cb.on_now_tap) {
+        s_cb.on_now_tap();
+    }
+}
+
 static void apply_soon(void)
 {
     if (s_kind != SCR_CLOCK) {
@@ -207,6 +217,10 @@ static void apply_soon(void)
     char name[40];
     snprintf(name, sizeof name, "icon_s/%s", s_soon_icon);
     s_badge = circle(s_scr, 96, lv_color_hex(0x2E1065));
+    // tapping it starts the task early
+    lv_obj_add_flag(s_badge, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_ext_click_area(s_badge, 12);
+    lv_obj_add_event_cb(s_badge, soon_event, LV_EVENT_ALL, NULL);
     lv_obj_set_style_border_color(s_badge, C_GOLD, 0);
     lv_obj_set_style_border_width(s_badge, 4, 0);
     lv_obj_center(picture(s_badge, name));

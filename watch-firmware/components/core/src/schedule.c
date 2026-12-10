@@ -282,8 +282,11 @@ void sched_tick(sched_t *s, int64_t now)
 
 bool sched_start_doing(sched_t *s, int64_t now)
 {
-    if (!s->active || s->a_phase != SCHED_NOW) {
+    if (!s->active || (s->a_phase != SCHED_NOW && s->a_phase != SCHED_SOON)) {
         return false;
+    }
+    if (s->a_phase == SCHED_SOON) {  // done early: the child didn't wait for the start time
+        s->a_now_since = now;
     }
     s->a_phase = SCHED_DOING;
     s->a_doing_since = now;

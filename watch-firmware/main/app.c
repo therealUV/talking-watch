@@ -370,7 +370,7 @@ static void handle_event(app_event_t ev)
         return;
     }
     case EV_TAP_NOW:
-        if (s_sched_ready && v.phase == SCHED_NOW) {
+        if (s_sched_ready && (v.phase == SCHED_NOW || v.phase == SCHED_SOON)) {  // SOON: doing it early
             sched_start_doing(&s_sched, now);
         }
         unlock();  // silent: the power button is the only way to make her speak

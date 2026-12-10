@@ -93,7 +93,6 @@ static void test_basic_done(void)
     sched_view_t v;
     sched_view(&s, L(2026, 12, 7, 7, 20), &v);
     CHECK(v.phase_begin == L(2026, 12, 7, 7, 20) && v.phase_end == L(2026, 12, 7, 7, 30));
-    CHECK(!sched_start_doing(&s, L(2026, 12, 7, 7, 25)));  // not yet NOW
     CHECK(phase_at(&s, L(2026, 12, 7, 7, 30)) == SCHED_NOW);
     CHECK(sched_start_doing(&s, L(2026, 12, 7, 7, 31)));
     sched_view(&s, L(2026, 12, 7, 7, 31), &v);
@@ -106,6 +105,18 @@ static void test_basic_done(void)
     // next day fires again
     run(&s, L(2026, 12, 7, 9, 0), L(2026, 12, 8, 7, 21), 60);
     CHECK(phase_at(&s, L(2026, 12, 8, 7, 21)) == SCHED_SOON);
+
+    // done early: the badge is tapped during SOON; the instance never comes back
+    g_nev = 0;
+    CHECK(sched_start_doing(&s, L(2026, 12, 8, 7, 22)));
+    CHECK(phase_at(&s, L(2026, 12, 8, 7, 24)) == SCHED_DOING);
+    CHECK(phase_at(&s, L(2026, 12, 8, 7, 30)) == SCHED_DOING);  // the start time doesn't reset it
+    CHECK(sched_finish(&s, L(2026, 12, 8, 7, 31), true));
+    CHECK(g_nev == 1 && g_ev[0].outcome == SCHED_OUT_DONE && g_ev[0].scheduled == L(2026, 12, 8, 7, 30));
+    run(&s, L(2026, 12, 8, 7, 31), L(2026, 12, 8, 10, 0), 60);
+    CHECK(g_nev == 1 && s.n_backlog == 0);
+    // nothing to start while idle
+    CHECK(!sched_start_doing(&s, L(2026, 12, 8, 10, 0)));
 }
 
 static void test_skip_and_missed(void)

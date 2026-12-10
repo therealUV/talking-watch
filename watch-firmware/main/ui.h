@@ -8,7 +8,7 @@
 
 typedef struct {
     void (*on_clock_tap)(void);  // tap on the clock: speak the time
-    void (*on_now_tap)(void);    // tap on the NOW screen: start the task
+    void (*on_now_tap)(void);    // tap on the NOW screen or the "soon" badge: start the task
     void (*on_done)(void);       // ✓ on the DOING screen
     void (*on_skip)(void);       // ⏭ on the DOING screen
     void (*on_night_toggle)(void);   // 🌙/☀ on the controls screen
