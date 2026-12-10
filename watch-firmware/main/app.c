@@ -48,6 +48,8 @@ static int64_t s_shown_start;
 static sched_phase_t s_shown_phase;
 static int64_t s_outcome_until_ms;
 static bool s_night;
+#define TADA_DELAY_MS 1900  // when the gift's lid flies off (ui.c build_done)
+static int64_t s_tada_at_ms;  // 0: none pending
 // unfinished tasks as last shown on the clock (app task only)
 static sched_backlog_t s_bl[SCHED_BACKLOG_MAX];
 static int s_nbl;
@@ -279,6 +281,7 @@ static void update_schedule(void)
             evlog_add(&(evlog_t){s_pending_ev.scheduled, s_pending_ev.at, s_pending_ev.task, SCHED_OUT_DONE, k});
             ui_show_done(k);
             s_outcome_until_ms = now_ms() + 8000;
+            s_tada_at_ms = now_ms() + TADA_DELAY_MS;
         } else if (o == SCHED_OUT_SKIPPED) {
             ui_show_skipped();
             s_outcome_until_ms = now_ms() + 3000;
@@ -442,6 +445,11 @@ static void app_task(void *arg)
         }
         if (tick % 20 == 0) {  // 1 s: schedule
             update_schedule();
+        }
+        if (s_tada_at_ms && now_ms() >= s_tada_at_ms) {
+            s_tada_at_ms = 0;
+            const char *tada[] = {"sfx/tada.mp3"};
+            audio_play(tada, 1);
         }
         ui_set_speaking(audio_busy(), audio_level());
         if (tick % 5 == 0) {

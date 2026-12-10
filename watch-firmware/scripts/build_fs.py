@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage the LittleFS image contents into fs_image/ (flashed by `idf.py flash`):
-  fs_image/audio/  <- ../watch-voice/device/   (time/hHH_mMM.mp3, task/<id>_{soon,now}.mp3)
+  fs_image/audio/  <- ../watch-voice/device/   (time/hHH_mMM.mp3, task/<id>_{soon,now}.mp3, sfx/*.mp3)
   fs_image/img/    <- assets/img/              (LVGL binary images from scripts/render_assets.py)
   fs_image/www/    <- www/                     (parent web page)
   fs_image/data/tasks.json <- ../watch-voice/scripts/tasks.json (shared task ids)
