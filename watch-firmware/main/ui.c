@@ -571,6 +571,45 @@ void ui_set_brightness(int percent)
     unlock();
 }
 
+static lv_obj_t *s_shield;
+
+static void shield_event(lv_event_t *e)
+{
+    (void)e;
+    if (s_shield) {
+        lv_obj_delete_async(s_shield);
+        s_shield = NULL;
+        if (s_cb.on_wake) {
+            s_cb.on_wake();
+        }
+    }
+}
+
+void ui_set_screen_off(bool off)
+{
+    lock();
+    if (off && !s_shield) {
+        s_shield = lv_obj_create(lv_layer_top());
+        lv_obj_remove_style_all(s_shield);
+        lv_obj_set_size(s_shield, LV_PCT(100), LV_PCT(100));
+        lv_obj_add_flag(s_shield, LV_OBJ_FLAG_CLICKABLE);
+        lv_obj_add_event_cb(s_shield, shield_event, LV_EVENT_PRESSED, NULL);
+        bsp_display_brightness_set(0);
+    } else if (!off && s_shield) {
+        lv_obj_delete(s_shield);
+        s_shield = NULL;
+    }
+    unlock();
+}
+
+uint32_t ui_inactive_ms(void)
+{
+    lock();
+    uint32_t ms = lv_display_get_inactive_time(NULL);
+    unlock();
+    return ms;
+}
+
 void ui_show_setup(void)
 {
     lock();

@@ -9,6 +9,7 @@
 #include "board.h"
 #include "clip_name.h"
 #include "esp_log.h"
+#include "esp_timer.h"
 #include "eventlog.h"
 #include "esp_random.h"
 #include "esp_system.h"
@@ -26,7 +27,7 @@
 
 static const char *TAG = "app";
 
-typedef enum { EV_TAP_CLOCK, EV_PWR_SHORT, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP } app_event_t;
+typedef enum { EV_TAP_CLOCK, EV_PWR_SHORT, EV_TAP_NOW, EV_DONE, EV_SKIP, EV_NIGHT_TOGGLE, EV_VOL_DOWN, EV_VOL_UP, EV_WAKE } app_event_t;
 
 #define NIGHT_BRIGHTNESS 20   // %
 
@@ -47,6 +48,9 @@ static int64_t s_shown_start;
 static sched_phase_t s_shown_phase;
 static int64_t s_outcome_until_ms;
 static bool s_night;
+#define SCREEN_OFF_MS 30000  // no touch, button, voice or task change for this long: backlight off
+static bool s_screen_off;
+static int64_t s_last_activity_us;
 // manual sleep switch: holds until the automatic window flips (e.g. "off" at 21:00 lasts until 07:00)
 static int s_night_override = -1;  // -1 none, 0 forced day, 1 forced night
 static bool s_night_override_auto;  // automatic value when the override was set
@@ -169,8 +173,42 @@ static void set_night(bool night)
     if (night != s_night) {
         s_night = night;
         ui_set_night(night);
-        ui_set_brightness(night ? NIGHT_BRIGHTNESS : s_set->brightness);
+        if (!s_screen_off) {
+            ui_set_brightness(night ? NIGHT_BRIGHTNESS : s_set->brightness);
+        }
         ESP_LOGI(TAG, "sleep mode %s", night ? "on" : "off");
+    }
+}
+
+// ------------------------------------------------------------------ screen off (battery)
+
+static void note_activity(void)
+{
+    s_last_activity_us = esp_timer_get_time();
+    if (s_screen_off) {
+        s_screen_off = false;
+        ui_set_screen_off(false);
+        ui_set_brightness(s_night ? NIGHT_BRIGHTNESS : s_set->brightness);
+        ESP_LOGI(TAG, "screen on");
+    }
+}
+
+// a task on screen (NOW / DOING / its outcome) keeps the screen lit
+static void update_screen_power(void)
+{
+    if (s_shown != SHOW_CLOCK || audio_busy()) {
+        note_activity();
+        return;
+    }
+    uint32_t idle = ui_inactive_ms();
+    uint32_t since = (uint32_t)((esp_timer_get_time() - s_last_activity_us) / 1000);
+    if (since < idle) {
+        idle = since;
+    }
+    if (!s_screen_off && idle >= SCREEN_OFF_MS) {
+        s_screen_off = true;
+        ui_set_screen_off(true);
+        ESP_LOGI(TAG, "screen off");
     }
 }
 
@@ -241,6 +279,7 @@ static void update_schedule(void)
     bool changed = v.phase != s_shown_phase || v.entry_id != s_shown_entry || v.start != s_shown_start ||
                    s_shown == SHOW_NONE;
     if (changed) {
+        note_activity();  // a new phase (soon / now / ...) lights the screen
         s_shown_phase = v.phase;
         s_shown_entry = v.phase == SCHED_IDLE ? 0 : v.entry_id;
         s_shown_start = v.start;
@@ -272,6 +311,7 @@ static void update_schedule(void)
 
 static void handle_event(app_event_t ev)
 {
+    note_activity();
     time_t now = time(NULL);
     sched_view_t v = {0};
     lock();
@@ -280,6 +320,8 @@ static void handle_event(app_event_t ev)
     }
     const task_info_t *t = taskdb_get(v.task);
     switch (ev) {
+    case EV_WAKE:  // the touch only lit the screen
+        break;
     case EV_TAP_CLOCK:  // screen taps no longer speak (accidental taps at night / when picking the watch up)
         unlock();
         return;
@@ -330,6 +372,7 @@ static void cb_done(void) { post(EV_DONE); }
 static void cb_skip(void) { post(EV_SKIP); }
 static void cb_night(void) { post(EV_NIGHT_TOGGLE); }
 static void cb_volume(int delta) { post(delta < 0 ? EV_VOL_DOWN : EV_VOL_UP); }
+static void cb_wake(void) { post(EV_WAKE); }
 
 static void request_setup_and_restart(void)
 {
@@ -367,6 +410,9 @@ static void app_task(void *arg)
             update_schedule();
         }
         ui_set_speaking(audio_busy(), audio_level());
+        if (tick % 5 == 0) {
+            update_screen_power();
+        }
         if (tick % 200 == 0) {  // 10 s: battery
             axp2101_status_t st;
             if (board_battery(&st)) {
@@ -381,12 +427,13 @@ static void app_task(void *arg)
 void app_start(settings_t *settings)
 {
     s_set = settings;
+    s_last_activity_us = esp_timer_get_time();
     s_mtx = xSemaphoreCreateMutex();
     s_events = xQueueCreate(8, sizeof(app_event_t));
     taskdb_load();
     s_n_entries = sched_store_load(s_entries, SCHED_MAX_ENTRIES);
     ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip,
-                         .on_night_toggle = cb_night, .on_volume = cb_volume};
+                         .on_night_toggle = cb_night, .on_volume = cb_volume, .on_wake = cb_wake};
     ui_init(&cb);
     stickers_load();
     evlog_load();
@@ -471,7 +518,7 @@ bool app_set_settings(const settings_t *s)
     if (vol) {
         audio_set_volume(s->volume);
     }
-    if (bright && !s_night) {
+    if (bright && !s_night && !s_screen_off) {
         ui_set_brightness(s->brightness);
     }
     return ok;

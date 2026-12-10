@@ -13,10 +13,15 @@ typedef struct {
     void (*on_skip)(void);       // ⏭ on the DOING screen
     void (*on_night_toggle)(void);   // 🌙/☀ on the controls screen
     void (*on_volume)(int delta);    // 🔉/🔊 on the controls screen
+    void (*on_wake)(void);           // touch while the screen is off (the touch only wakes)
 } ui_callbacks_t;
 
 void ui_init(const ui_callbacks_t *cb);
 void ui_set_brightness(int percent);
+// screen off: backlight 0 and a touch shield that swallows the waking touch
+void ui_set_screen_off(bool off);
+// ms since the last touch
+uint32_t ui_inactive_ms(void);
 
 void ui_show_setup(void);
 void ui_show_clock(void);
