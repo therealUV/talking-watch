@@ -643,11 +643,28 @@ void ui_set_brightness(int percent)
 }
 
 static lv_obj_t *s_shield;
+static bool s_drawing_paused;
+
+// While the screen is dark, stop drawing to it: animations still tick, but no frame is rendered or
+// sent over QSPI. Touch input keeps running, so a tap on the shield still wakes the screen.
+// LVGL counts enable/disable calls, so this keeps them paired. Call with the LVGL lock held.
+static void set_drawing(bool on)
+{
+    if (on == !s_drawing_paused) {
+        return;
+    }
+    s_drawing_paused = !on;
+    lv_display_enable_invalidation(NULL, on);
+    if (on) {
+        lv_obj_invalidate(lv_screen_active());  // redraw what changed while dark (clock digits, battery)
+    }
+}
 
 static void shield_event(lv_event_t *e)
 {
     (void)e;
     if (s_shield) {
+        set_drawing(true);
         lv_obj_delete_async(s_shield);
         s_shield = NULL;
         if (s_cb.on_wake) {
@@ -666,7 +683,9 @@ void ui_set_screen_off(bool off)
         lv_obj_add_flag(s_shield, LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(s_shield, shield_event, LV_EVENT_PRESSED, NULL);
         bsp_display_brightness_set(0);
+        set_drawing(false);
     } else if (!off && s_shield) {
+        set_drawing(true);
         lv_obj_delete(s_shield);
         s_shield = NULL;
     }
