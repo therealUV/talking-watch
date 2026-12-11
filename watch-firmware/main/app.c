@@ -9,6 +9,7 @@
 #include "board.h"
 #include "clip_name.h"
 #include "esp_log.h"
+#include "esp_pm.h"
 #include "esp_timer.h"
 #include "eventlog.h"
 #include "esp_random.h"
@@ -56,6 +57,14 @@ static int s_nbl;
 static volatile int s_bl_pick;
 #define SCREEN_OFF_MS 30000  // no touch, button, voice or task change for this long: backlight off
 static bool s_screen_off;
+static esp_pm_lock_handle_t s_pm_screen;  // full CPU speed while the screen is lit (smooth animations)
+
+static void screen_pm(bool lit)
+{
+    if (s_pm_screen) {
+        lit ? esp_pm_lock_acquire(s_pm_screen) : esp_pm_lock_release(s_pm_screen);
+    }
+}
 static int64_t s_last_activity_us;
 // manual sleep switch: holds until the automatic window flips (e.g. "off" at 21:00 lasts until 07:00)
 static int s_night_override = -1;  // -1 none, 0 forced day, 1 forced night
@@ -193,6 +202,7 @@ static void note_activity(void)
     s_last_activity_us = esp_timer_get_time();
     if (s_screen_off) {
         s_screen_off = false;
+        screen_pm(true);
         ui_set_screen_off(false);
         ui_set_brightness(s_night ? NIGHT_BRIGHTNESS : s_set->brightness);
         ESP_LOGI(TAG, "screen on");
@@ -214,6 +224,7 @@ static void update_screen_power(void)
     if (!s_screen_off && idle >= SCREEN_OFF_MS) {
         s_screen_off = true;
         ui_set_screen_off(true);
+        screen_pm(false);
         ESP_LOGI(TAG, "screen off");
     }
 }
@@ -477,6 +488,9 @@ void app_start(settings_t *settings)
     s_last_activity_us = esp_timer_get_time();
     s_mtx = xSemaphoreCreateMutex();
     s_events = xQueueCreate(8, sizeof(app_event_t));
+    if (esp_pm_lock_create(ESP_PM_CPU_FREQ_MAX, 0, "screen", &s_pm_screen) == ESP_OK) {
+        esp_pm_lock_acquire(s_pm_screen);  // the screen starts lit
+    }
     taskdb_load();
     s_n_entries = sched_store_load(s_entries, SCHED_MAX_ENTRIES);
     ui_callbacks_t cb = {.on_clock_tap = cb_clock, .on_now_tap = cb_now, .on_done = cb_done, .on_skip = cb_skip,

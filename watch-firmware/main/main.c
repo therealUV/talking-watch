@@ -7,6 +7,7 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_ota_ops.h"
+#include "esp_pm.h"
 #include "net.h"
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -33,8 +34,22 @@ static bool take_force_setup_flag(void)
     return v != 0;
 }
 
+// Battery: let the CPU drop from 240 to 80 MHz whenever nothing holds an ESP_PM_CPU_FREQ_MAX lock
+// (the app holds one while the screen is lit, audio while it plays). 80 MHz keeps the APB clock
+// unchanged, so the display QSPI, I2S and I2C timings stay as they are. No light sleep yet: that
+// needs a test on the device (octal PSRAM, QSPI panel, USB console).
+static void power_init(void)
+{
+    esp_pm_config_t pm = {.max_freq_mhz = 240, .min_freq_mhz = 80, .light_sleep_enable = false};
+    esp_err_t err = esp_pm_configure(&pm);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "power management off: %s", esp_err_to_name(err));
+    }
+}
+
 void app_main(void)
 {
+    power_init();
     esp_err_t err = nvs_flash_init();
     if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
         ESP_ERROR_CHECK(nvs_flash_erase());

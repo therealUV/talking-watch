@@ -14,6 +14,7 @@
 #include "esp_heap_caps.h"
 #include "decoder/esp_audio_dec_default.h"
 #include "esp_log.h"
+#include "esp_pm.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -34,7 +35,8 @@ static esp_codec_dev_handle_t s_spk;
 static atomic_bool s_busy;
 static _Atomic float s_level;
 static int s_open_rate, s_open_ch;
-static volatile int s_volume = 90;  // kept here: the codec drops volume changes while it is closed
+static volatile int s_volume = 90;
+static esp_pm_lock_handle_t s_pm;  // full CPU speed while decoding  // kept here: the codec drops volume changes while it is closed
 
 static void update_level(const int16_t *pcm, int samples)
 {
@@ -139,6 +141,9 @@ static void audio_task(void *arg)
         if (!xQueueReceive(s_q, &job, portMAX_DELAY)) {
             continue;
         }
+        if (s_pm) {
+            esp_pm_lock_acquire(s_pm);
+        }
         for (int i = 0; i < job.n; i++) {
             ESP_LOGI(TAG, "play %s", job.paths[i]);
             play_file(job.paths[i], in, &out, &out_len);
@@ -153,6 +158,9 @@ static void audio_task(void *arg)
         }
         atomic_store(&s_level, 0.0f);
         atomic_store(&s_busy, false);
+        if (s_pm) {
+            esp_pm_lock_release(s_pm);
+        }
     }
 }
 
@@ -166,6 +174,7 @@ void audio_init(int volume_percent)
         return;
     }
     audio_set_volume(volume_percent);
+    esp_pm_lock_create(ESP_PM_CPU_FREQ_MAX, 0, "audio", &s_pm);
     s_q = xQueueCreate(2, sizeof(job_t));
     xTaskCreatePinnedToCore(audio_task, "audio", 6144, NULL, 6, NULL, 1);
 }
