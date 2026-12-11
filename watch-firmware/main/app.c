@@ -433,6 +433,10 @@ static void app_task(void *arg)
             request_setup_and_restart();
         } else if (btn == BTN_PWR_SHORT) {
             handle_event(EV_PWR_SHORT);
+        } else if (btn == BTN_PWR_DOUBLE) {  // parent: Wi-Fi on for 10 min so watch.local works
+            net_wifi_on_for_parent();
+            const char *ok[] = {"sfx/tada.mp3"};
+            audio_play(ok, 1);
         }
         app_event_t ev;
         while (xQueueReceive(s_events, &ev, 0)) {

@@ -14,6 +14,11 @@ net_state_t net_state(void);
 bool net_time_valid(void);
 bool net_has_credentials(void);
 
+// Battery: the radio is off except for a short clock sync every 30 min. This turns it on for 10 min
+// so the parent page (watch.local) can be used. No-op in the setup portal.
+void net_wifi_on_for_parent(void);
+bool net_radio_on(void);
+
 // Hook for the parent web page: called once the station HTTP server is up.
 typedef void (*net_http_ready_cb_t)(httpd_handle_t server);
 void net_set_http_ready_cb(net_http_ready_cb_t cb);
