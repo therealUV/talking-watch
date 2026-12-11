@@ -34,6 +34,7 @@ static esp_codec_dev_handle_t s_spk;
 static atomic_bool s_busy;
 static _Atomic float s_level;
 static int s_open_rate, s_open_ch;
+static volatile int s_volume = 90;  // kept here: the codec drops volume changes while it is closed
 
 static void update_level(const int16_t *pcm, int samples)
 {
@@ -68,6 +69,7 @@ static bool ensure_open(int rate, int ch)
     }
     s_open_rate = rate;
     s_open_ch = ch;
+    esp_codec_dev_set_out_vol(s_spk, s_volume);
     return true;
 }
 
@@ -143,6 +145,12 @@ static void audio_task(void *arg)
         }
         // let the I2S DMA drain before the mouth closes
         vTaskDelay(pdMS_TO_TICKS(120));
+        if (uxQueueMessagesWaiting(s_q) == 0 && s_open_rate) {
+            // battery: closing powers down the ES8311 and its speaker amp (PA pin) until the next
+            // clip; esp_codec_dev_open re-applies the volume
+            esp_codec_dev_close(s_spk);
+            s_open_rate = 0;
+        }
         atomic_store(&s_level, 0.0f);
         atomic_store(&s_busy, false);
     }
@@ -158,15 +166,15 @@ void audio_init(int volume_percent)
         return;
     }
     audio_set_volume(volume_percent);
-    ensure_open(22050, 1);  // what watch-voice/scripts/process_audio.py produces
     s_q = xQueueCreate(2, sizeof(job_t));
     xTaskCreatePinnedToCore(audio_task, "audio", 6144, NULL, 6, NULL, 1);
 }
 
 void audio_set_volume(int volume_percent)
 {
-    if (s_spk) {
-        esp_codec_dev_set_out_vol(s_spk, volume_percent < 0 ? 0 : (volume_percent > 100 ? 100 : volume_percent));
+    s_volume = volume_percent < 0 ? 0 : (volume_percent > 100 ? 100 : volume_percent);
+    if (s_spk && s_open_rate) {
+        esp_codec_dev_set_out_vol(s_spk, s_volume);
     }
 }
 
