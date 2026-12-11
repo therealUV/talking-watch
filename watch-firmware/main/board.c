@@ -82,6 +82,11 @@ bool board_poll_motion(void)
     if (!s_imu_ok) {
         return false;
     }
+    static bool accel_on;
+    if (!accel_on) {  // off after board_init to save battery; on from the first caller
+        accel_on = qmi8658_enable_accel(true) == ESP_OK;
+        return false;
+    }
     int16_t x, y, z;
     if (qmi8658_read_accel(&x, &y, &z) != ESP_OK) {
         return false;

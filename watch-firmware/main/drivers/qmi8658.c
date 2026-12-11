@@ -38,8 +38,14 @@ esp_err_t qmi8658_init(i2c_master_bus_handle_t bus)
     vTaskDelay(pdMS_TO_TICKS(20));
     ESP_RETURN_ON_ERROR(wr(REG_CTRL1, 0x40), TAG, "ctrl1");
     ESP_RETURN_ON_ERROR(wr(REG_CTRL2, CTRL2_2G_ODR_LOW), TAG, "ctrl2");
-    ESP_RETURN_ON_ERROR(wr(REG_CTRL7, 0x01), TAG, "ctrl7");
+    // battery: the accelerometer stays off until someone needs it (qmi8658_enable_accel)
+    ESP_RETURN_ON_ERROR(wr(REG_CTRL7, 0x00), TAG, "ctrl7");
     return ESP_OK;
+}
+
+esp_err_t qmi8658_enable_accel(bool on)
+{
+    return wr(REG_CTRL7, on ? 0x01 : 0x00);
 }
 
 esp_err_t qmi8658_read_accel(int16_t *x_mg, int16_t *y_mg, int16_t *z_mg)
