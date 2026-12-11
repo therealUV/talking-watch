@@ -80,6 +80,39 @@ static int64_t now_ms(void) { return esp_timer_get_time() / 1000; }
 static void lock(void) { xSemaphoreTake(s_mtx, portMAX_DELAY); }
 static void unlock(void) { xSemaphoreGive(s_mtx); }
 
+// Battery drain log: one sample every 10 min, last 24 h, RAM only (lost on restart). The AXP2101 has
+// no battery-current ADC, so % and voltage over time is the real measure. Shown in /api/status.
+#define BATT_LOG_EVERY_US (10LL * 60 * 1000000)
+#define BATT_LOG_MAX      144
+typedef struct {
+    uint16_t minute;  // since boot
+    uint16_t mv;
+    uint8_t percent;
+    uint8_t charging;
+} batt_sample_t;
+static batt_sample_t s_batt_log[BATT_LOG_MAX];
+static int s_batt_n, s_batt_head;  // ring buffer: s_batt_head is the next slot
+static int64_t s_batt_next_us;
+
+static void batt_log(const axp2101_status_t *st)
+{
+    int64_t now = esp_timer_get_time();
+    if (now < s_batt_next_us) {
+        return;
+    }
+    s_batt_next_us = now + BATT_LOG_EVERY_US;
+    batt_sample_t b = {.minute = (uint16_t)(now / 60000000), .mv = st->battery_mv,
+                       .percent = (uint8_t)(st->percent < 0 ? 0 : st->percent), .charging = st->charging};
+    lock();
+    s_batt_log[s_batt_head] = b;
+    s_batt_head = (s_batt_head + 1) % BATT_LOG_MAX;
+    if (s_batt_n < BATT_LOG_MAX) {
+        s_batt_n++;
+    }
+    unlock();
+    ESP_LOGI(TAG, "battery %d%% %u mV%s", b.percent, b.mv, b.charging ? " charging" : "");
+}
+
 // ------------------------------------------------------------------ stickers (NVS blob)
 
 static void stickers_load(void)
@@ -475,6 +508,7 @@ static void app_task(void *arg)
             axp2101_status_t st;
             if (board_battery(&st)) {
                 ui_update_battery(st.percent, st.charging);
+                batt_log(&st);
             }
         }
         tick++;
@@ -551,6 +585,15 @@ void app_status_json(cJSON *o)
     unlock();
     static const char *const ph[] = {"idle", "soon", "now", "doing"};
     cJSON_AddStringToObject(o, "phase", ph[v.phase]);
+    // [[minutes since boot, %, mV, charging], ...] oldest first
+    cJSON *bl = cJSON_AddArrayToObject(o, "battery_log");
+    lock();
+    for (int i = 0; i < s_batt_n; i++) {
+        const batt_sample_t *b = &s_batt_log[(s_batt_head - s_batt_n + i + BATT_LOG_MAX) % BATT_LOG_MAX];
+        int row[4] = {b->minute, b->percent, b->mv, b->charging};
+        cJSON_AddItemToArray(bl, cJSON_CreateIntArray(row, 4));
+    }
+    unlock();
     const task_info_t *t = taskdb_get(v.task);
     if (v.phase != SCHED_IDLE && t) {
         cJSON_AddStringToObject(o, "task", t->id);
