@@ -11,7 +11,7 @@ It tells the time out loud, reminds them what's next (brush teeth, get dressed, 
 [![Works offline](https://img.shields.io/badge/works-offline-2563EB)](#-privacy-and-offline)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/yuvalh)
 
-[עברית](README.he.md) · [How it works](#-how-it-works) · [What to buy](#-what-to-buy) · [Build and flash](#-build-and-flash)
+[עברית](README.he.md) · [How it works](#-how-it-works) · [What to buy](#-what-to-buy) · [Build and flash](#-build-and-flash) · [Disclaimer](DISCLAIMER.md)
 
 <img src="docs/images/figures.png" alt="The two Ticko figures on the round watch screen: a princess and a superhero kid" width="640">
 
@@ -75,6 +75,8 @@ If Ticko helps your family and you'd like to say thanks, you can [buy me a coffe
 - [ESP-IDF 5.5](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/get-started/) (tested on 5.5.6)
 - Python 3 with Pillow, and `rsvg-convert` (`brew install librsvg` on macOS)
 
+> ⚠️ Flashing can make a board unusable or erase it, and you do it at your own risk. See the [Disclaimer](DISCLAIMER.md).
+
 **Flash** (watch connected by USB):
 
 ```bash
@@ -129,10 +131,18 @@ Ticko works without the internet. Wi-Fi is used only at setup and for a short cl
 
 ---
 
+## ⚠️ Disclaimer
+
+**Ticko is a free hobby project, provided "as is", with no warranty of any kind, and you use it entirely at your own risk.** The author is not responsible for any damage to any hardware, device, battery, property or data, for any injury, or for any result of building, flashing, wearing or using it. It is not a toy, not a certified children's product, and not a safety, medical or alarm device: reminders and times can be wrong or missed. Lithium batteries and small parts are dangerous for children, so an adult must always supervise.
+
+By using the project you accept the full [Disclaimer and Limitation of Liability](DISCLAIMER.md). Please read it before you start.
+
+---
+
 ## 📝 Credits
 
 - **Font:** [Baloo 2](https://github.com/EkType/Baloo2), under the SIL Open Font License.
-- **License:** [MIT](LICENSE).
+- **License:** [MIT](LICENSE). Use is also subject to the [Disclaimer](DISCLAIMER.md).
 
 <div align="center">
 
