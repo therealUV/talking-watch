@@ -404,7 +404,11 @@ static void build_doing(const char *icon, int total_s)
 
 static void confetti(lv_obj_t *scr, int delay)
 {
+#if CONFIG_WATCH_EDITION_BOY
+    static const uint32_t colors[] = {0xFACC15, 0xDC2626, 0x2563EB, 0x22C55E, 0x60A5FA, 0xF97316};
+#else
     static const uint32_t colors[] = {0xFBBF24, 0xF472B6, 0xA78BFA, 0x22C55E, 0x60A5FA, 0xFB923C};
+#endif
     for (int i = 0; i < 14; i++) {
         lv_obj_t *c = plain(scr);
         lv_obj_set_size(c, 12, 7 + (i % 3) * 3);

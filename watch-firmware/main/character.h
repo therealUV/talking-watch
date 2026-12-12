@@ -1,4 +1,4 @@
-// The princess: layered images (body, eyes, mouth, arm, floating extras) with mood animations.
+// The figure (princess, or Hero Kid in the boy edition): layered images (body, eyes, mouth, arm, floating extras) with mood animations.
 // All calls need the LVGL lock.
 #pragma once
 #include "lvgl.h"
