@@ -7,6 +7,7 @@
 #include "app.h"
 #include "cJSON.h"
 #include "esp_log.h"
+#include "sdkconfig.h"
 #include "eventlog.h"
 #include "esp_random.h"
 #include "esp_timer.h"
@@ -315,6 +316,12 @@ static esp_err_t log_get(httpd_req_t *req)
     int n = e ? evlog_get(e, EVLOG_MAX) : 0;
     static const char *const out_names[] = {"done", "skipped", "missed"};
     cJSON *root = cJSON_CreateObject();
+    // the page words outcomes and "her/his stickers" to match the edition
+#if CONFIG_WATCH_EDITION_BOY
+    cJSON_AddStringToObject(root, "edition", "boy");
+#else
+    cJSON_AddStringToObject(root, "edition", "girl");
+#endif
     cJSON *arr = cJSON_AddArrayToObject(root, "events");
     for (int i = 0; i < n; i++) {
         const task_info_t *t = taskdb_get(e[i].task);

@@ -86,7 +86,7 @@ dialog::backdrop{background:#000a}
       <button class="btn sec full" id="add">+ הוספת משימה</button>
     </section>
     <section id="log" class="hidden">
-      <div class="card"><div class="row"><b class="grow">המדבקות שלה</b><span class="mut" id="stkn"></span></div>
+      <div class="card"><div class="row"><b class="grow" id="stkh">המדבקות שלה</b><span class="mut" id="stkn"></span></div>
         <div class="stk" id="stk"></div></div>
       <div id="days"></div>
     </section>
@@ -282,12 +282,19 @@ async function status() {
   } catch (e) {}
 }
 
-const OUT = {done: "סיימה", skipped: "דילגה", missed: "פספסה"};
+// wording follows the watch's edition (from /api/log): feminine for the girl edition, masculine for the boy edition
+const WORDS = {
+  girl: {done: "סיימה", skipped: "דילגה", missed: "פספסה", stickers: "המדבקות שלה"},
+  boy: {done: "סיים", skipped: "דילג", missed: "פספס", stickers: "המדבקות שלו"},
+};
+let OUT = WORDS.girl;
 const hm = t => new Date(t * 1000).toLocaleTimeString("he-IL", {hour: "2-digit", minute: "2-digit", hour12: false});
 
 async function loadLog() {
   let d;
   try { d = await api("/api/log"); } catch (e) { return; }
+  OUT = WORDS[d.edition] || WORDS.girl;
+  $("stkh").textContent = OUT.stickers;
   const have = d.stickers.filter(s => s.count > 0).length;
   $("stkn").textContent = `${have} מתוך ${d.stickers.length}`;
   $("stk").replaceChildren(...d.stickers.map(s => el("div", {class: s.count ? "" : "none"},
