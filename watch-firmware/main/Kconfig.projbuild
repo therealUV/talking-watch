@@ -1,0 +1,17 @@
+menu "Talking watch"
+
+choice WATCH_EDITION
+    prompt "Edition (figure, voice, stickers, parent page wording)"
+    default WATCH_EDITION_GIRL
+    help
+        Girl: the princess, her voice, feminine wording on the parent page.
+        Boy: Hero Kid, his voice, boys' stickers, masculine wording.
+        Build the boy edition with: scripts/flash_all.sh --edition boy
+
+config WATCH_EDITION_GIRL
+    bool "Girl (princess)"
+config WATCH_EDITION_BOY
+    bool "Boy (Hero Kid)"
+endchoice
+
+endmenu

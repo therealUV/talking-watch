@@ -17,3 +17,6 @@ watch-firmware/.venv/
 .cache/
 watch-voice/voices/*/raw/
 watch-voice/voices/*/errors.log
+watch-firmware/fs_image_boy/
+watch-firmware/assets/img_boy/
+watch-firmware/build_boy/

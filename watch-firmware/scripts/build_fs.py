@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Stage the LittleFS image contents into fs_image/ (flashed by `idf.py flash`):
-  fs_image/audio/  <- ../watch-voice/device/   (time/hHH_mMM.mp3, task/<id>_{soon,now}.mp3, sfx/*.mp3)
-  fs_image/img/    <- assets/img/              (LVGL binary images from scripts/render_assets.py)
-  fs_image/www/    <- www/                     (parent web page)
-  fs_image/data/tasks.json <- ../watch-voice/scripts/tasks.json (shared task ids)
+"""Stage the LittleFS image contents (flashed by `idf.py flash`).
+
+  build_fs.py [--edition girl|boy]
+    girl (default) -> fs_image/       voice ../watch-voice/device/,          images assets/img/
+    boy            -> fs_image_boy/   voice ../watch-voice/voices/hero/device/, images assets/img_boy/
+  OUT/audio/  <- voice clips (time/hHH_mMM.mp3, task/<id>_{soon,now}.mp3); sfx/ always from ../watch-voice/device/sfx
+  OUT/img/    <- LVGL binary images from scripts/render_assets.py --edition
+  OUT/www/    <- www/ plus icon and sticker SVGs for the parent page
+  OUT/data/tasks.json <- ../watch-voice/scripts/tasks.json (shared task ids)
 """
+import argparse
 import json
 import shutil
 import sys
@@ -12,7 +17,12 @@ from pathlib import Path
 
 FW = Path(__file__).resolve().parent.parent
 VOICE = FW.parent / "watch-voice"
-OUT = FW / "fs_image"
+EDITIONS = {
+    # edition: (output, voice clips, rendered images, sticker SVGs)
+    "girl": (FW / "fs_image", VOICE / "device", FW / "assets" / "img", FW / "assets" / "svg" / "stickers"),
+    "boy": (FW / "fs_image_boy", VOICE / "voices" / "hero" / "device", FW / "assets" / "img_boy",
+            FW / "assets" / "svg" / "boy" / "stickers"),
+}
 PART_BYTES = 0x17E0000  # partitions.csv "storage"
 
 
@@ -30,21 +40,27 @@ def copy_tree(src: Path, dst: Path, pattern="*"):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--edition", choices=EDITIONS, default="girl")
+    edition = ap.parse_args().edition
+    OUT, voice, img, stickers = EDITIONS[edition]
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "data").mkdir(parents=True)
     tasks = json.loads((VOICE / "scripts" / "tasks.json").read_text("utf-8"))
     (OUT / "data" / "tasks.json").write_text(json.dumps(tasks, ensure_ascii=False), "utf-8")
-    n_audio = copy_tree(VOICE / "device", OUT / "audio", "*.mp3")
-    n_img = copy_tree(FW / "assets" / "img", OUT / "img")
+    n_audio = copy_tree(voice / "time", OUT / "audio" / "time", "*.mp3")
+    n_audio += copy_tree(voice / "task", OUT / "audio" / "task", "*.mp3")
+    n_audio += copy_tree(VOICE / "device" / "sfx", OUT / "audio" / "sfx", "*.mp3")  # sound effects: shared
+    n_img = copy_tree(img, OUT / "img")
     n_www = copy_tree(FW / "www", OUT / "www")
     n_www += copy_tree(FW / "assets" / "svg" / "icons", OUT / "www" / "icons", "*.svg")  # parent page pictures
-    n_www += copy_tree(FW / "assets" / "svg" / "stickers", OUT / "www" / "stickers", "*.svg")
+    n_www += copy_tree(stickers, OUT / "www" / "stickers", "*.svg")
     missing = [f"time/h{h:02d}_m{m:02d}.mp3" for h in range(1, 13) for m in range(60)
                if not (OUT / "audio" / f"time/h{h:02d}_m{m:02d}.mp3").exists()]
     missing += [f"task/{t['id']}_{k}.mp3" for t in tasks["tasks"] for k in ("soon", "now")
                 if not (OUT / "audio" / f"task/{t['id']}_{k}.mp3").exists()]
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-    print(f"fs_image: {n_audio} audio, {n_img} images, {n_www} web files, {size / 1e6:.2f} MB "
+    print(f"{OUT.name} ({edition}): {n_audio} audio, {n_img} images, {n_www} web files, {size / 1e6:.2f} MB "
           f"of {PART_BYTES / 1e6:.1f} MB partition")
     if missing:
         print(f"WARNING: {len(missing)} of 742 clips missing (e.g. {missing[0]}); those taps stay silent")
