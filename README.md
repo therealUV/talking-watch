@@ -57,6 +57,8 @@ Everything is saved on the watch itself and survives power-off.
 
 > Buy exactly the **1.75C** model. The code is written for this board's pin wiring.
 
+> Ticko is an independent project. It is not affiliated with, sponsored or endorsed by Waveshare, Espressif, AliExpress or any seller. The author does not make or sell any hardware and is not responsible for its quality, safety or anything else about it. See the [Disclaimer](DISCLAIMER.md).
+
 ---
 
 ## 💛 Free, and an honest note
@@ -133,7 +135,7 @@ Ticko works without the internet. Wi-Fi is used only at setup and for a short cl
 
 ## ⚠️ Disclaimer
 
-**Ticko is a free hobby project, provided "as is", with no warranty of any kind, and you use it entirely at your own risk.** The author is not responsible for any damage to any hardware, device, battery, property or data, for any injury, or for any result of building, flashing, wearing or using it. It is not a toy, not a certified children's product, and not a safety, medical or alarm device: reminders and times can be wrong or missed. Lithium batteries and small parts are dangerous for children, so an adult must always supervise.
+**Ticko is a free hobby project, provided "as is", with no warranty of any kind, and you use it entirely at your own risk.** The author is not responsible for any damage to any hardware, device, battery, property or data, for any injury, or for any result of building, flashing, wearing or using it. The author has no connection to the hardware or its makers and sellers, and is not responsible for its quality, safety or impact. It is not a toy, not a certified children's product, and not a safety, medical or alarm device: reminders and times can be wrong or missed. Lithium batteries and small parts are dangerous for children, so an adult must always supervise.
 
 By using the project you accept the full [Disclaimer and Limitation of Liability](DISCLAIMER.md). Please read it before you start.
 
