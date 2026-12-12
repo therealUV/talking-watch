@@ -1,73 +1,97 @@
-<div dir="rtl">
+<div align="center">
 
-# ⌚ שעון מדבר לילדים
+# ⌚ Ticko
 
-**גרסה 1.0**
+**A talking Hebrew watch that helps little kids get through their day.**
 
-שעון יד שמדבר עברית ועוזר לילדים קטנים לעבור את היום: הוא אומר מה השעה, מזכיר מה המשימה הבאה (לצחצח שיניים, להתלבש, לנעול נעליים…), ונותן מדבקה במתנה כשמסיימים.
+It tells the time out loud, reminds them what's next (brush teeth, get dressed, shoes on…), and gives a sticker when they're done.
 
-השעון עובד בלי אינטרנט. צריך Wi-Fi רק פעם אחת בהתקנה, ואחר כך רק כדי לכוון את השעה. ההורים מגדירים את המשימות מדף אינטרנט קטן שהשעון עצמו מגיש, בלי אפליקציה ובלי ענן.
+[![Version](https://img.shields.io/badge/version-1.0-7C3AED)](https://github.com/therealUV/talking-watch/releases/tag/v1.0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22C55E)](LICENSE)
+[![Works offline](https://img.shields.io/badge/works-offline-2563EB)](#-privacy-and-offline)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/yuvalh)
+
+[עברית](README.he.md) · [How it works](#-how-it-works) · [What to buy](#-what-to-buy) · [Build and flash](#-build-and-flash)
+
+<img src="docs/images/figures.png" alt="The two Ticko figures on the round watch screen: a princess and a superhero kid" width="640">
+
+</div>
 
 ---
 
-## 🛒 מה צריך לקנות
+## ✨ What Ticko does
 
-| רכיב | קישור |
+- **Says the time.** A short press on the PWR button and the watch says the time in Hebrew ("השעה שבע ועשרים", "it's seven twenty").
+- **Reminds about tasks.** Before each task a "soon" icon appears. When it's time, the watch says what to do and shows the task.
+- **Celebrates when it's done.** The child taps ✓, a gift box opens with a "ta-da" and a new sticker for the collection.
+- **Lets kids start early.** Tapping the "soon" icon starts the task before its time.
+- **Keeps unfinished tasks.** If a new task arrives before the last one is done, the old one stays as a small icon (up to 3, for 90 minutes) so it can still be finished.
+- **Night mode.** The screen dims during the hours the parents choose.
+- **Made for small hands.** Multi-finger touches and long presses are ignored, so holding the watch doesn't press buttons by accident.
+- **Two editions.** A princess for girls and **Hero Kid**, an original little superhero, for boys. Each has its own voice, animations and sticker set.
+
+<div align="center">
+<img src="docs/images/stickers.png" alt="Some of the reward stickers: star, rocket, dinosaur, crown, rainbow, robot, owl, ball, heart, car, sun, planet" width="720">
+</div>
+
+---
+
+## 🧭 How it works
+
+1. **Get the board.** One ready-made round watch board, no soldering (see [What to buy](#-what-to-buy)).
+2. **Flash Ticko onto it.** Connect it with USB and run one script. It writes the app plus all the voice clips and pictures. Choose the girl or boy edition.
+3. **Connect it to home Wi-Fi.** On first start the watch opens a Wi-Fi network called `Watch-Setup`. Join it from your phone, pick your home network, and choose a 4-digit parent code.
+4. **Plan the day.** Open **`http://watch.local`** on a phone or computer at home (or the watch's IP address). Set which tasks happen when, plus volume, brightness and night hours.
+5. **Hand it over.** The watch does the rest: it speaks, reminds, celebrates, and logs what was done, skipped or missed, so you can see it on the parent page.
+
+Everything is saved on the watch itself and survives power-off.
+
+---
+
+## 🛒 What to buy
+
+| Part | Where |
 |---|---|
-| Waveshare ESP32-S3-Touch-AMOLED-1.75C: לוח עגול עם מסך מגע AMOLED בגודל 1.75 אינץ', רמקול, מיקרופון ושקע לסוללה | [לקנייה ב-AliExpress](https://s.click.aliexpress.com/e/_c3JcezvR) |
-| כבל USB-C להעברת נתונים (לא רק כבל טעינה) | כל כבל כזה מתאים |
+| **Waveshare ESP32-S3-Touch-AMOLED-1.75C**: round 1.75" AMOLED touch board with speaker, microphone and battery socket | [AliExpress](https://s.click.aliexpress.com/e/_c3JcezvR) (affiliate link, see below) |
+| A USB-C **data** cable (not a charge-only cable) | Any |
 
-> חשוב לקנות בדיוק את הדגם **1.75C**. הקוד כתוב לפי חיבורי הפינים של הלוח הזה.
-
----
-
-## ✨ מה השעון עושה
-
-- **אומר את השעה בקול:** לחיצה קצרה על כפתור ה-PWR, והשעון אומר את השעה בעברית ("השעה שבע ועשרים").
-- **מזכיר משימות:** לפני כל משימה מופיע אייקון "עוד מעט". כשמגיע הזמן השעון אומר מה לעשות ומציג את המשימה.
-- **הילד מסמן "סיימתי":** לחיצה על ✓ פותחת מתנה עם צליל "טה-דה" ומדבקה חדשה.
-- **מותר להתחיל מוקדם:** אפשר ללחוץ על אייקון ה"עוד מעט" ולהתחיל את המשימה לפני הזמן.
-- **משימות שלא הסתיימו לא הולכות לאיבוד:** אם הגיעה משימה חדשה לפני שהקודמת הסתיימה, הקודמת נשארת כאייקון קטן על השעון, עד 3 משימות ולמשך 90 דקות. אפשר ללחוץ עליה ולסיים אותה.
-- **מצב לילה:** המסך מתעמעם בשעות שההורים בוחרים.
-- **חוסך סוללה:** המסך נכבה אחרי 30 שניות בלי פעילות, אבל אף פעם לא באמצע משימה.
-- **עמיד לידיים קטנות:** מגע בשולי המסך, מגע בכמה אצבעות ולחיצה ארוכה לא נחשבים, כדי שהחזקת השעון לא תלחץ על כפתורים בטעות.
-- **מסך הגדרות:** בהחלקה שמאלה יש מצב לילה, אלבום מדבקות ועוצמת קול.
+> Buy exactly the **1.75C** model. The code is written for this board's pin wiring.
 
 ---
 
-## 👨‍👩‍👧 איך משתמשים (להורים)
+## 💛 Free, and an honest note
 
-1. **הדלקה ראשונה:** השעון פותח רשת Wi-Fi בשם `Watch-Setup`.
-2. **חיבור לרשת:** מתחברים אליה מהטלפון. נפתח דף שבו בוחרים את רשת ה-Wi-Fi של הבית ומקלידים סיסמה.
-3. **קוד הורים:** בוחרים קוד בן 4 ספרות. הוא מגן על דף ההגדרות.
-4. **דף ההורים:** מהטלפון או מהמחשב באותה רשת נכנסים אל **`http://watch.local`** (אם זה לא עובד — לכתובת ה-IP של השעון ברשת הביתית).
-5. **הגדרת היום:** בדף בונים את הלו"ז, כלומר אילו משימות ובאיזו שעה, וקובעים עוצמת קול, בהירות ושעות לילה.
+**Ticko is free.** The code, art and voice clips are all here under the MIT license. There's no app, no account and no subscription.
 
-כל ההגדרות נשמרות בשעון עצמו ונשארות גם אחרי כיבוי.
+**The AliExpress link above is an affiliate link.** If you buy through it, I may earn a small commission at no extra cost to you. You don't have to use it: the same board from any seller works exactly the same.
+
+If Ticko helps your family and you'd like to say thanks, you can [buy me a coffee ☕](https://buymeacoffee.com/yuvalh). It's never required.
 
 ---
 
-## 🔧 התקנה על השעון (למפתחים)
+## 🔧 Build and flash
 
-**דרישות:**
-- [ESP-IDF 5.5](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/get-started/) (נבדק על 5.5.6)
-- Python 3 עם הספרייה Pillow
+**You need:**
+- [ESP-IDF 5.5](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/get-started/) (tested on 5.5.6)
+- Python 3 with Pillow, and `rsvg-convert` (`brew install librsvg` on macOS)
 
-**צריבה:** מחברים את השעון ב-USB ומריצים:
+**Flash** (watch connected by USB):
 
 ```bash
 cd watch-firmware
-./scripts/flash_all.sh
+./scripts/flash_all.sh                  # girl edition (princess)
+./scripts/flash_all.sh --edition boy    # boy edition (Hero Kid)
+./scripts/flash_all.sh --edition boy --build-only   # build without flashing
 ```
 
-הסקריפט בונה את קובץ מערכת הקבצים עם כל ההקלטות והתמונות, בונה את הקוד וצורב את שניהם לשעון.
+The script renders the pictures, packs the voice clips into the storage image, builds the app, and flashes both.
 
-**כשהצריבה נכשלת:** אם מופיעה השגיאה "No serial data received", מכניסים את השעון למצב הורדה ומריצים שוב:
-1. לוחצים על **BOOT** וממשיכים להחזיק.
-2. לוחצים לחיצה קצרה על **PWR**.
-3. משחררים את **BOOT**.
+**If flashing fails** with "No serial data received", put the board in download mode and try again:
+1. Press and hold **BOOT**.
+2. Press **PWR** briefly.
+3. Release **BOOT**.
 
-**בדיקות** (רצות על המחשב, בלי שעון):
+**Tests** run on your computer, no watch needed:
 
 ```bash
 make -C watch-firmware/tests
@@ -75,23 +99,45 @@ make -C watch-firmware/tests
 
 ---
 
-## 📁 מה יש בפרויקט
+## 🛠️ How it was made
 
-| תיקייה | מה יש בה |
-|---|---|
-| `watch-firmware/main` | הקוד של השעון: מסך (LVGL 9), שמע, Wi-Fi ודף ההורים |
-| `watch-firmware/components/core` | לוגיקת הלו"ז והמשימות, עם בדיקות יחידה |
-| `watch-firmware/components/waveshare__…` | הדרייבר של הלוח מ-Waveshare, עם תיקונים קטנים (מפורטים ב-`PATCHED.md`) |
-| `watch-firmware/assets` | אייקונים, מדבקות וגופן (כולם מקוריים או ברישיון חופשי) |
-| `watch-voice/device` | 743 הקלטות קול בעברית: שעות, משימות וצלילים |
-| `watch-voice/scripts` | הסקריפטים שיצרו את ההקלטות ובדקו אותן |
+- **Hardware:** an ESP32-S3 with a 466×466 round AMOLED screen, the CST9217 touch chip, the ES8311 audio codec and speaker, and the AXP2101 battery chip.
+- **Software:** ESP-IDF and LVGL 9. The schedule and task logic live in a small core library covered by host unit tests (9,000+ checks).
+- **Art:** every figure, icon and sticker is original, drawn as code-generated SVG (`scripts/make_svgs.py`, `scripts/make_boy_svgs.py`) and rendered for the screen. No copyrighted characters.
+- **Voices:** 742 Hebrew clips per edition (every minute of a 12-hour clock plus each task's "soon" and "now"). They were made with a text-to-speech service (ElevenLabs voices), then trimmed and evened out in volume by our own scripts. The finished clips are in the repo, so building needs no API key.
+- **Battery:** the screen really sleeps, Wi-Fi wakes only for a short clock sync every 30 minutes, and the speaker and CPU rest between uses.
 
 ---
 
-## 📝 הערות
+## 🔒 Privacy and offline
 
-- **האיורים:** כל האיורים מקוריים, בלי דמויות מוגנות בזכויות יוצרים.
-- **ההקלטות:** הקולות נוצרו בעזרת שירות קול (TTS). את ההקלטות המוכנות כבר שמרנו בפרויקט, אז לא צריך מפתח API כדי לבנות ולצרוב.
-- **הגופן:** [Baloo 2](https://github.com/EkType/Baloo2), ברישיון OFL.
+Ticko works without the internet. Wi-Fi is used only at setup and for a short clock sync every 30 minutes. The parent page is served by the watch itself on your home network: no cloud, no tracking, no data leaves the house.
+
+---
+
+## 📁 What's in the repo
+
+| Folder | What's in it |
+|---|---|
+| `watch-firmware/main` | The watch app: screen (LVGL 9), audio, Wi-Fi and the parent page |
+| `watch-firmware/components/core` | Schedule and task logic, with unit tests |
+| `watch-firmware/components/waveshare__…` | Waveshare's board driver, with small fixes (listed in `PATCHED.md`) |
+| `watch-firmware/assets` | Figures, icons and stickers for both editions |
+| `watch-voice/device` | The princess voice: 742 Hebrew clips plus sound effects |
+| `watch-voice/voices/hero` | The Hero Kid voice |
+| `watch-voice/scripts` | Scripts that made and checked the clips |
+
+---
+
+## 📝 Credits
+
+- **Font:** [Baloo 2](https://github.com/EkType/Baloo2), under the SIL Open Font License.
+- **License:** [MIT](LICENSE).
+
+<div align="center">
+
+Made with ❤️ for little kids and their parents.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/yuvalh)
 
 </div>
