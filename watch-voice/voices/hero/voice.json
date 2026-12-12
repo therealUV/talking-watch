@@ -1,0 +1,10 @@
+{
+  "name": "Hero Kid (talking watch)",
+  "provider": "elevenlabs",
+  "voice_id": "KQ0jIrlWYIhXkAa6TE37",
+  "model_id": "eleven_v3",
+  "language_code": "he",
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "tempo": 0.85
+}

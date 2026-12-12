@@ -15,3 +15,5 @@ watch-firmware/fs_image/
 watch-firmware/assets/img/
 watch-firmware/.venv/
 .cache/
+watch-voice/voices/*/raw/
+watch-voice/voices/*/errors.log
